@@ -1,0 +1,461 @@
+/* ─────────────────────────────────────────────────────────────
+   ELARIS Teen Safety Centre Modal Styling
+   Theme: Purple (#7C18D4, #5B16A8), White & Orange (#EA580C, #F97316)
+   ───────────────────────────────────────────────────────────── */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  padding: 20px;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.modalBox {
+  background: #FFFFFF;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 960px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 50px -12px rgba(124, 24, 212, 0.25);
+  overflow: hidden;
+  border: 1.5px solid #EDE9FE;
+}
+
+/* Header */
+.modalHeader {
+  background: linear-gradient(135deg, #7C18D4 0%, #5B16A8 100%);
+  padding: 20px 24px;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.headerIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+}
+
+.headerTitle {
+  font-size: 1.35rem;
+  font-weight: 900;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.headerSub {
+  font-size: 0.8rem;
+  color: #EDE9FE;
+  margin: 3px 0 0;
+}
+
+.closeBtn {
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  color: #FFFFFF;
+  font-size: 1.4rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.closeBtn:hover {
+  background: rgba(255, 255, 255, 0.28);
+  transform: scale(1.05);
+}
+
+/* 6 Tabs Bar */
+.tabsBar {
+  display: flex;
+  gap: 6px;
+  padding: 12px 20px;
+  background: #FAF8FF;
+  border-bottom: 1px solid #EDE9FE;
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+
+.tabBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #64748B;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.tabBtn:hover {
+  background: #F1EDFD;
+  color: #7C18D4;
+}
+
+.tabBtnActive {
+  background: #FFFFFF;
+  color: #7C18D4;
+  border-color: #DDD6FE;
+  box-shadow: 0 2px 6px rgba(124, 24, 212, 0.08);
+}
+
+.tabHighlightBadge {
+  background: #FFEDD5;
+  color: #C2410C;
+  font-size: 0.65rem;
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-weight: 800;
+}
+
+/* Modal Body */
+.modalBody {
+  padding: 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* Notice / Banner */
+.privacyNotice {
+  background: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.82rem;
+  color: #166534;
+}
+
+.orangeAlert {
+  background: #FFF7ED;
+  border: 1px solid #FED7AA;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.82rem;
+  color: #9A3412;
+}
+
+/* Grid & Cards */
+.cardsGrid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.cardItem {
+  background: #FFFFFF;
+  border: 1px solid #EDE9FE;
+  border-radius: 14px;
+  padding: 18px;
+  transition: all 0.2s;
+}
+
+.cardItem:hover {
+  border-color: #C4B5FD;
+  box-shadow: 0 4px 14px rgba(124, 24, 212, 0.06);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.cardIcon {
+  font-size: 1.35rem;
+}
+
+.cardTitle {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #1E293B;
+  margin: 0;
+}
+
+.cardBodyText {
+  font-size: 0.8rem;
+  color: #475569;
+  line-height: 1.5;
+  margin: 0 0 10px;
+}
+
+.keyPointsList {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.78rem;
+  color: #334155;
+}
+
+.keyPointsList li {
+  margin-bottom: 4px;
+}
+
+/* Form Styles */
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.formLabel {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #334155;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.formInput, .formSelect, .formTextarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  color: #1E293B;
+  font-family: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+
+.formInput:focus, .formSelect:focus, .formTextarea:focus {
+  outline: none;
+  border-color: #7C18D4;
+  box-shadow: 0 0 0 3px rgba(124, 24, 212, 0.12);
+}
+
+.formRow2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.anonymousBox {
+  background: #FAF5FF;
+  border: 1.5px solid #DDD6FE;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btnPrimary {
+  background: linear-gradient(135deg, #7C18D4 0%, #5B16A8 100%);
+  color: #FFFFFF;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btnPrimary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(124, 24, 212, 0.3);
+}
+
+.btnOrange {
+  background: linear-gradient(135deg, #EA580C 0%, #C2410C 100%);
+  color: #FFFFFF;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btnOrange:hover {
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.3);
+}
+
+.btnOutline {
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  color: #475569;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btnOutline:hover {
+  border-color: #7C18D4;
+  color: #7C18D4;
+}
+
+/* Emergency Helplines */
+.helplineCard {
+  background: #FFFFFF;
+  border: 2px solid #FED7AA;
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  transition: all 0.2s;
+}
+
+.helplineCard:hover {
+  border-color: #F97316;
+  box-shadow: 0 6px 16px rgba(249, 115, 22, 0.12);
+}
+
+.helplineNumber {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #C2410C;
+  font-family: monospace;
+}
+
+.helplineTitle {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #1E293B;
+  margin: 0 0 2px;
+}
+
+.helplineDesc {
+  font-size: 0.78rem;
+  color: #64748B;
+  margin: 0;
+}
+
+/* Scanner Results */
+.scannerResultBox {
+  background: #FAF8FF;
+  border: 1.5px solid #EDE9FE;
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-top: 18px;
+}
+
+.scoreMeter {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.verdictBadge {
+  padding: 4px 12px;
+  border-radius: 8px;
+  font-weight: 900;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.verdictSafe {
+  background: #ECFDF5;
+  color: #059669;
+  border: 1.5px solid #A7F3D0;
+}
+
+.verdictSuspicious {
+  background: #FFF7ED;
+  color: #EA580C;
+  border: 1.5px solid #FDBA74;
+}
+
+.verdictDangerous {
+  background: #FEF2F2;
+  color: #DC2626;
+  border: 1.5px solid #FECACA;
+}
+
+/* Modal Footer */
+.modalFooter {
+  background: #FAF8FF;
+  border-top: 1px solid #EDE9FE;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.aiPillBtn {
+  background: #FAF5FF;
+  border: 1.5px solid #DDD6FE;
+  color: #7C18D4;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+
+.aiPillBtn:hover {
+  background: #7C18D4;
+  color: #FFFFFF;
+  border-color: #7C18D4;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .cardsGrid2, .formRow2 {
+    grid-template-columns: 1fr;
+  }
+  .modalBox {
+    max-height: 95vh;
+  }
+}

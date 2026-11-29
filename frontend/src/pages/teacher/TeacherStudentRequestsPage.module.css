@@ -1,0 +1,483 @@
+/* =====================================================================
+   ELARIS STUDENT REQUESTS — SIMPLIFIED PURPLE & WHITE THEME
+   ===================================================================== */
+
+.pageContainer {
+  min-height: 100vh;
+  background-color: #F8FAFC;
+  padding: 32px 40px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #1E293B;
+}
+
+/* HEADER */
+.pageHeader {
+  margin-bottom: 24px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.pageTitle {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #581C87;
+  margin: 0 0 6px 0;
+  letter-spacing: -0.02em;
+  word-break: break-word;
+}
+
+.pageDesc {
+  font-size: 0.95rem;
+  color: #64748B;
+  margin: 0;
+  max-width: 760px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+/* 3 TEACHER-WISE STUDENT COUNT CARDS */
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.summaryCard {
+  background: #FFFFFF;
+  border: 1.5px solid #E9D5FF;
+  border-radius: 14px;
+  padding: 18px 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 2px 8px rgba(124, 24, 212, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.summaryCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(124, 24, 212, 0.1);
+}
+
+.summaryCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #7C18D4, #C084FC);
+}
+
+.summaryIcon {
+  font-size: 1.8rem;
+  background: #FAF5FF;
+  border: 1px solid #E9D5FF;
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.summaryContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.summaryValue {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: #581C87;
+  line-height: 1.1;
+  margin-bottom: 2px;
+}
+
+.summaryLabel {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #64748B;
+  letter-spacing: 0.02em;
+}
+
+/* TWO MAIN TABS */
+.mainTabsContainer {
+  display: flex;
+  gap: 12px;
+  border-bottom: 2px solid #E2E8F0;
+  margin-bottom: 24px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.mainTabBtn {
+  background: transparent;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #64748B;
+  padding: 10px 18px;
+  border-radius: 10px 10px 0 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s;
+  white-space: nowrap;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.mainTabBtn:hover {
+  color: #7C18D4;
+  background: #FAF5FF;
+}
+
+.mainTabBtnActive {
+  color: #7C18D4;
+  background: #FAF5FF;
+  font-weight: 800;
+}
+
+.mainTabBtnActive::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #7C18D4;
+  border-radius: 3px 3px 0 0;
+}
+
+.tabBadge {
+  background: #E9D5FF;
+  color: #581C87;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.mainTabBtnActive .tabBadge {
+  background: #7C18D4;
+  color: #FFFFFF;
+}
+
+/* REQUESTS TABLE CARD */
+.tableCard {
+  background: #FFFFFF;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  margin-bottom: 32px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.tableHeaderBar {
+  padding: 16px 20px;
+  border-bottom: 1.5px solid #F1F5F9;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.tableHeaderTitle {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #1E293B;
+  margin: 0;
+}
+
+.tableContainer {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  display: block;
+  box-sizing: border-box;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.86rem;
+  min-width: 800px;
+}
+
+.table th {
+  background: #F8FAFC;
+  color: #475569;
+  font-weight: 700;
+  padding: 12px 16px;
+  border-bottom: 1.5px solid #E2E8F0;
+  white-space: nowrap;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #F1F5F9;
+  color: #334155;
+  vertical-align: middle;
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+.table tr:hover td {
+  background: #FAF5FF;
+}
+
+.studentCell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 140px;
+}
+
+.studentName {
+  font-weight: 700;
+  color: #1E293B;
+}
+
+.studentMessage {
+  font-size: 0.76rem;
+  color: #64748B;
+  background: #F1F5F9;
+  padding: 4px 8px;
+  border-radius: 6px;
+  max-width: 260px;
+  line-height: 1.4;
+  margin-top: 4px;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.studentIdCode {
+  font-family: monospace;
+  font-size: 0.78rem;
+  color: #64748B;
+  background: #F8FAFC;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid #E2E8F0;
+  white-space: nowrap;
+}
+
+/* BADGES */
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.statusPending {
+  background: #FEF3C7;
+  color: #B45309;
+  border: 1px solid #FCD34D;
+}
+
+.statusApproved {
+  background: #DCFCE7;
+  color: #15803D;
+  border: 1px solid #86EFAC;
+}
+
+.statusDenied {
+  background: #FEE2E2;
+  color: #B91C1C;
+  border: 1px solid #FCA5A5;
+}
+
+/* ACTION BUTTONS */
+.actionsCell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.btnApprove {
+  background: #16A34A;
+  color: #FFFFFF;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 7px;
+  font-weight: 700;
+  font-size: 0.78rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);
+}
+
+.btnApprove:hover:not(:disabled) {
+  background: #15803D;
+  transform: translateY(-1px);
+}
+
+.btnApprove:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btnDeny {
+  background: #FFFFFF;
+  color: #DC2626;
+  border: 1.5px solid #FCA5A5;
+  padding: 5px 11px;
+  border-radius: 7px;
+  font-weight: 700;
+  font-size: 0.78rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.2s ease;
+}
+
+.btnDeny:hover:not(:disabled) {
+  background: #FEE2E2;
+  border-color: #DC2626;
+  transform: translateY(-1px);
+}
+
+.btnDeny:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* EMPTY STATES */
+.emptyStateContainer {
+  padding: 50px 20px;
+  text-align: center;
+  background: #FAF5FF;
+  border: 2px dashed #D8B4FE;
+  border-radius: 14px;
+  margin: 16px;
+  box-sizing: border-box;
+}
+
+.emptyStateIcon {
+  font-size: 2.8rem;
+  margin-bottom: 10px;
+}
+
+.emptyStateTitle {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #581C87;
+  margin: 0 0 6px 0;
+}
+
+.emptyStateDesc {
+  font-size: 0.88rem;
+  color: #64748B;
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+/* ALERT MESSAGES */
+.alertMessage {
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.alertSuccess {
+  background: #DCFCE7;
+  color: #15803D;
+  border: 1px solid #86EFAC;
+}
+
+.alertError {
+  background: #FEE2E2;
+  color: #B91C1C;
+  border: 1px solid #FCA5A5;
+}
+
+/* RESPONSIVE BREAKPOINTS */
+@media (max-width: 1024px) {
+  .summaryGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .pageContainer {
+    padding: 16px 12px;
+  }
+  .summaryGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pageContainer {
+    padding: 14px 10px;
+  }
+  .summaryCard {
+    padding: 14px 12px;
+  }
+  .summaryIcon {
+    width: 44px;
+    height: 44px;
+    font-size: 1.5rem;
+  }
+  .summaryValue {
+    font-size: 1.65rem;
+  }
+  .mainTabBtn {
+    padding: 8px 14px;
+    font-size: 0.88rem;
+  }
+}

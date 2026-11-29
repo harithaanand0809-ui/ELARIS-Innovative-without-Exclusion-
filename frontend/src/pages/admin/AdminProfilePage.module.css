@@ -1,0 +1,792 @@
+/* Admin Profile & Security Page Styles - ELARIS Theme */
+
+.pageContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+}
+
+/* ─────────── SECTION A: PAGE HEADER ─────────── */
+.headerContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  background: #FFFFFF;
+  padding: 20px 24px;
+  border-radius: 16px;
+  border: 1.5px solid #EDE9FE;
+  box-shadow: 0 2px 12px rgba(124, 24, 212, 0.04);
+}
+
+.headerTextGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #64748B;
+}
+
+.breadcrumbLink {
+  color: #7C18D4;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.breadcrumbLink:hover {
+  color: #5B16A8;
+  text-decoration: underline;
+}
+
+.breadcrumbSeparator {
+  color: #CBD5E1;
+}
+
+.pageTitle {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #1E1B4B;
+  margin: 0;
+  letter-spacing: -0.3px;
+}
+
+.pageSubtitle {
+  font-size: 0.86rem;
+  color: #64748B;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ─────────── NOTIFICATIONS ─────────── */
+.alertSuccess {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ECFDF5;
+  border: 1.5px solid #10B981;
+  color: #065F46;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  animation: fadeIn 0.2s ease;
+}
+
+.alertError {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #FEF2F2;
+  border: 1.5px solid #EF4444;
+  color: #991B1B;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─────────── SECTION B: PROFILE MAIN CARD ─────────── */
+.profileCard {
+  background: #FFFFFF;
+  border-radius: 18px;
+  border: 1.5px solid #EDE9FE;
+  box-shadow: 0 4px 20px rgba(124, 24, 212, 0.05);
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  overflow: hidden;
+}
+
+/* Left Identity Column */
+.identityCol {
+  background: linear-gradient(180deg, #FAF8FF 0%, #F5F0FF 100%);
+  border-right: 1.5px solid #EDE9FE;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.avatarWrapper {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.avatarCircle {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7C18D4 0%, #5B16A8 100%);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.3rem;
+  font-weight: 800;
+  box-shadow: 0 8px 24px rgba(124, 24, 212, 0.28);
+  border: 3.5px solid #FFFFFF;
+  object-fit: cover;
+}
+
+.onlineBadge {
+  position: absolute;
+  bottom: 4px;
+  right: 6px;
+  width: 18px;
+  height: 18px;
+  background: #10B981;
+  border: 3px solid #FFFFFF;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.avatarUploadBtn {
+  background: #FFFFFF;
+  color: #7C18D4;
+  border: 1.5px solid #DDD6FE;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 16px;
+  transition: all 0.15s ease;
+  box-shadow: 0 2px 6px rgba(124, 24, 212, 0.08);
+}
+
+.avatarUploadBtn:hover:not(:disabled) {
+  background: #EDE9FE;
+  border-color: #7C18D4;
+}
+
+.avatarUploadBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.adminName {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #1E1B4B;
+  margin: 0 0 4px 0;
+  line-height: 1.3;
+}
+
+.adminEmail {
+  font-size: 0.82rem;
+  color: #64748B;
+  word-break: break-all;
+  margin-bottom: 14px;
+}
+
+.badgeRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.roleBadge {
+  background: #EDE9FE;
+  color: #6B21A8;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  border: 1px solid #DDD6FE;
+}
+
+.statusBadge {
+  background: #ECFDF5;
+  color: #059669;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid #A7F3D0;
+}
+
+.idBox {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.76rem;
+  color: #475569;
+  font-family: 'Consolas', monospace;
+  font-weight: 600;
+  width: 100%;
+  max-width: 220px;
+  margin-bottom: 18px;
+}
+
+.editToggleBtn {
+  background: linear-gradient(135deg, #7C18D4 0%, #5B16A8 100%);
+  color: #FFFFFF;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(124, 24, 212, 0.25);
+  width: 100%;
+  justify-content: center;
+}
+
+.editToggleBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(124, 24, 212, 0.35);
+}
+
+.cancelEditBtn {
+  background: #F1F5F9;
+  color: #475569;
+  border: 1px solid #CBD5E1;
+  padding: 9px 18px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.15s ease;
+  width: 100%;
+  justify-content: center;
+}
+
+.cancelEditBtn:hover {
+  background: #E2E8F0;
+  color: #1E293B;
+}
+
+/* Right Details / Edit Column */
+.detailsCol {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+.colHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1.5px solid #F1F5F9;
+  padding-bottom: 14px;
+  margin-bottom: 24px;
+}
+
+.colTitle {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #1E1B4B;
+  margin: 0;
+}
+
+.colSubtitle {
+  font-size: 0.78rem;
+  color: #64748B;
+  margin: 0;
+}
+
+/* 2-Column Info Grid */
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px 24px;
+}
+
+.infoField {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: #FAF8FF;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid #EDE9FE;
+}
+
+.infoLabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #6B21A8;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.infoValue {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #1E293B;
+  word-break: break-word;
+}
+
+/* ─────────── SECTION C: EDIT FORM ─────────── */
+.editForm {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px 20px;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.formGroupFull {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.inputLabel {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.inputField {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #CBD5E1;
+  font-size: 0.88rem;
+  color: #1E293B;
+  background: #FFFFFF;
+  outline: none;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+
+.inputField:focus {
+  border-color: #7C18D4;
+  box-shadow: 0 0 0 3px rgba(124, 24, 212, 0.12);
+}
+
+.formActions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.btnPrimary {
+  background: linear-gradient(135deg, #7C18D4 0%, #5B16A8 100%);
+  color: #FFFFFF;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.15s ease;
+  box-shadow: 0 4px 12px rgba(124, 24, 212, 0.25);
+}
+
+.btnPrimary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(124, 24, 212, 0.35);
+}
+
+.btnPrimary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btnSecondary {
+  background: #F1F5F9;
+  color: #475569;
+  border: 1px solid #CBD5E1;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btnSecondary:hover {
+  background: #E2E8F0;
+  color: #1E293B;
+}
+
+/* ─────────── SECTION 3: ACCOUNT SECURITY (PASSWORD) ─────────── */
+.securityCard {
+  background: #FFFFFF;
+  border-radius: 18px;
+  border: 1.5px solid #EDE9FE;
+  padding: 28px 32px;
+  box-shadow: 0 4px 20px rgba(124, 24, 212, 0.05);
+}
+
+.securityHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1.5px solid #F1F5F9;
+  padding-bottom: 16px;
+  margin-bottom: 22px;
+}
+
+.securityTitleCol h3 {
+  margin: 0 0 4px 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #1E1B4B;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.securityTitleCol p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #64748B;
+}
+
+.passwordGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.passwordInputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.passwordInput {
+  width: 100%;
+  padding: 10px 42px 10px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #CBD5E1;
+  font-size: 0.88rem;
+  color: #1E293B;
+  background: #FFFFFF;
+  outline: none;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+
+.passwordInput:focus {
+  border-color: #7C18D4;
+  box-shadow: 0 0 0 3px rgba(124, 24, 212, 0.12);
+}
+
+.eyeBtn {
+  position: absolute;
+  right: 10px;
+  background: transparent;
+  border: none;
+  color: #94A3B8;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: color 0.15s ease;
+}
+
+.eyeBtn:hover {
+  color: #7C18D4;
+}
+
+.passwordHint {
+  font-size: 0.72rem;
+  color: #64748B;
+  margin-top: 4px;
+}
+
+/* Password Strength Indicator */
+.strengthBox {
+  background: #FAF8FF;
+  border: 1px solid #EDE9FE;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+}
+
+.strengthTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.strengthTitle {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.strengthBadge {
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.strengthBarTrack {
+  width: 100%;
+  height: 6px;
+  background: #E2E8F0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.strengthBarFill {
+  height: 100%;
+  transition: width 0.3s ease, background 0.3s ease;
+  border-radius: 999px;
+}
+
+.requirementsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 16px;
+}
+
+.reqItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  transition: color 0.2s ease;
+}
+
+.reqMet {
+  color: #059669;
+  font-weight: 600;
+}
+
+.reqUnmet {
+  color: #94A3B8;
+}
+
+/* Security Audit Metadata Inside Security Card */
+.securityAuditRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 22px;
+  padding-top: 16px;
+  border-top: 1px solid #F1F5F9;
+}
+
+.secAuditItem {
+  background: #F8FAFC;
+  padding: 10px 14px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.secAuditLabel {
+  font-size: 0.7rem;
+  color: #64748B;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.secAuditVal {
+  font-size: 0.8rem;
+  color: #1E293B;
+  font-weight: 700;
+  font-family: 'Consolas', monospace;
+}
+
+/* ─────────── 2-COLUMN LOWER CARDS (PERMISSIONS & METADATA) ─────────── */
+.bottomGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.contentCard {
+  background: #FFFFFF;
+  border-radius: 18px;
+  border: 1.5px solid #EDE9FE;
+  padding: 24px 28px;
+  box-shadow: 0 4px 20px rgba(124, 24, 212, 0.05);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1.5px solid #F1F5F9;
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #1E1B4B;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cardCountBadge {
+  background: #EDE9FE;
+  color: #6B21A8;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.permissionsWrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.permissionBadge {
+  background: #FAF8FF;
+  border: 1px solid #DDD6FE;
+  color: #6B21A8;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.permissionBadge:hover {
+  background: #EDE9FE;
+  border-color: #C4B5FD;
+}
+
+.metadataList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: #F8FAFC;
+  border-radius: 8px;
+  font-size: 0.8rem;
+}
+
+.metaLabel {
+  color: #64748B;
+  font-weight: 600;
+}
+
+.metaVal {
+  color: #1E293B;
+  font-weight: 700;
+  font-family: 'Consolas', monospace;
+}
+
+/* ─────────── RESPONSIVE BREAKPOINTS ─────────── */
+@media (max-width: 960px) {
+  .profileCard {
+    grid-template-columns: 1fr;
+  }
+
+  .identityCol {
+    border-right: none;
+    border-bottom: 1.5px solid #EDE9FE;
+    padding: 24px;
+  }
+
+  .passwordGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .securityAuditRow {
+    grid-template-columns: 1fr;
+  }
+
+  .bottomGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .headerContainer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .headerActions {
+    width: 100%;
+  }
+
+  .detailsCol {
+    padding: 20px;
+  }
+
+  .infoGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .editForm {
+    grid-template-columns: 1fr;
+  }
+
+  .requirementsGrid {
+    grid-template-columns: 1fr;
+  }
+}

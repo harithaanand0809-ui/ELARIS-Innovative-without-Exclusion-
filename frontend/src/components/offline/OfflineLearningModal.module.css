@@ -1,0 +1,816 @@
+/* ELARIS Offline Learning Mode - Purple & White Theme */
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1200;
+  padding: 16px;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.modalContainer {
+  width: 95%;
+  max-width: 1180px;
+  height: 92vh;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 25px 60px -15px rgba(124, 24, 212, 0.35);
+  overflow: hidden;
+  border: 1px solid rgba(124, 24, 212, 0.15);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   STICKY HEADER
+   ───────────────────────────────────────────────────────────── */
+.modalHeader {
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #6B11B0 0%, #7C18D4 50%, #581C87 100%);
+  color: #ffffff;
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 12px rgba(107, 17, 176, 0.15);
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.headerIcon {
+  font-size: 2.2rem;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.2);
+}
+
+.headerTitle {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bplBadgeHeader {
+  background-color: #10B981;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.35);
+}
+
+.headerSubtitle {
+  margin: 4px 0 0 0;
+  font-size: 0.88rem;
+  color: #E9D5FF;
+  font-weight: 400;
+}
+
+.closeButton {
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  color: #ffffff;
+  font-size: 1.6rem;
+  line-height: 1;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.closeButton:hover {
+  background: rgba(255, 255, 255, 0.28);
+  transform: rotate(90deg);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   STICKY CONTROLS & FILTER BAR
+   ───────────────────────────────────────────────────────────── */
+.controlsBar {
+  flex-shrink: 0;
+  background-color: #FAF5FF;
+  border-bottom: 1px solid #E9D5FF;
+  padding: 14px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.controlsTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.searchBox {
+  flex: 1;
+  min-width: 260px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 14px;
+  font-size: 0.95rem;
+  color: #7C18D4;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 10px 14px 10px 38px;
+  border-radius: 10px;
+  border: 1.5px solid #DDD6FE;
+  background-color: #ffffff;
+  font-size: 0.88rem;
+  color: #1F2937;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.searchInput:focus {
+  border-color: #7C18D4;
+  box-shadow: 0 0 0 3px rgba(124, 24, 212, 0.12);
+}
+
+.viewModeToggle {
+  display: flex;
+  background-color: #EDE9FE;
+  padding: 3px;
+  border-radius: 10px;
+  gap: 2px;
+}
+
+.modeTab {
+  border: none;
+  background: transparent;
+  padding: 7px 16px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #6B21A8;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.modeTabActive {
+  background-color: #7C18D4;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(124, 24, 212, 0.25);
+}
+
+.storageIndicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #ffffff;
+  border: 1px solid #DDD6FE;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #6B21A8;
+}
+
+/* Category Pills Bar */
+.categoryPillsRow {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: thin;
+}
+
+.categoryPill {
+  border: 1px solid #DDD6FE;
+  background-color: #ffffff;
+  color: #6B21A8;
+  padding: 5px 14px;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.18s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.categoryPill:hover {
+  background-color: #F3E8FF;
+  border-color: #C084FC;
+}
+
+.categoryPillActive {
+  background-color: #7C18D4 !important;
+  border-color: #7C18D4 !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(124, 24, 212, 0.25);
+}
+
+.categoryPillActive span {
+  color: #ffffff !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   SCROLLABLE CONTENT BODY (MANDATORY VERTICAL SCROLLING)
+   ───────────────────────────────────────────────────────────── */
+.contentBody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 24px 28px 48px 28px;
+  background-color: #FAF5FF;
+  scrollbar-gutter: stable;
+}
+
+/* Custom Scrollbar */
+.contentBody::-webkit-scrollbar {
+  width: 8px;
+}
+.contentBody::-webkit-scrollbar-track {
+  background: #F3E8FF;
+}
+.contentBody::-webkit-scrollbar-thumb {
+  background: #C084FC;
+  border-radius: 4px;
+}
+.contentBody::-webkit-scrollbar-thumb:hover {
+  background: #7C18D4;
+}
+
+.syncBanner {
+  background: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  color: #065F46;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.resourceGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   RESOURCE CARD
+   ───────────────────────────────────────────────────────────── */
+.card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  border: 1.5px solid #EDE9FE;
+  box-shadow: 0 4px 14px rgba(124, 24, 212, 0.06);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(124, 24, 212, 0.12);
+  border-color: #C084FC;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.cardBadgeGroup {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.categoryTag {
+  background-color: #F3E8FF;
+  color: #6D28D9;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.formatTag {
+  background-color: #EDE9FE;
+  color: #4C1D95;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.downloadedPill {
+  background-color: #D1FAE5;
+  color: #065F46;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.cardTitle {
+  margin: 0 0 6px 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1F2937;
+  line-height: 1.35;
+}
+
+.cardFaculty {
+  font-size: 0.78rem;
+  color: #6B7280;
+  margin: 0 0 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cardDescription {
+  font-size: 0.82rem;
+  color: #4B5563;
+  line-height: 1.45;
+  margin: 0 0 14px 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cardMetaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px dashed #EDE9FE;
+  margin-bottom: 14px;
+  font-size: 0.78rem;
+  color: #6D28D9;
+  font-weight: 600;
+}
+
+/* Download Progress Bar */
+.progressContainer {
+  margin-bottom: 12px;
+}
+
+.progressLabelRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #7C18D4;
+  margin-bottom: 4px;
+}
+
+.progressBarBg {
+  background-color: #E9D5FF;
+  border-radius: 9999px;
+  height: 6px;
+  overflow: hidden;
+}
+
+.progressBarFill {
+  background: linear-gradient(90deg, #7C18D4, #9333EA);
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.3s ease;
+}
+
+/* Card Action Buttons */
+.cardActions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.downloadButton {
+  flex: 1;
+  background-color: #7C18D4;
+  color: #ffffff;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s;
+  box-shadow: 0 2px 6px rgba(124, 24, 212, 0.25);
+}
+
+.downloadButton:hover {
+  background-color: #6B11B0;
+  transform: translateY(-1px);
+}
+
+.openOfflineButton {
+  flex: 1;
+  background-color: #059669;
+  color: #ffffff;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s;
+  box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+}
+
+.openOfflineButton:hover {
+  background-color: #047857;
+  transform: translateY(-1px);
+}
+
+.deleteButton {
+  background-color: #FEE2E2;
+  color: #DC2626;
+  border: 1px solid #FECACA;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+}
+
+.deleteButton:hover {
+  background-color: #FCA5A5;
+  color: #991B1B;
+}
+
+/* Empty State */
+.emptyState {
+  background-color: #ffffff;
+  border: 2px dashed #DDD6FE;
+  border-radius: 16px;
+  padding: 48px 24px;
+  text-align: center;
+  color: #6B7280;
+}
+
+.emptyStateIcon {
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
+
+.emptyStateTitle {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.emptyStateSub {
+  font-size: 0.85rem;
+  color: #6B7280;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   OFFLINE VIEWER / READER VIEW (FULL CONTAINER OVERLAY)
+   ───────────────────────────────────────────────────────────── */
+.readerContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ffffff;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.25s ease-out;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.readerHeader {
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #7C18D4 0%, #581C87 100%);
+  color: #ffffff;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.readerBackBtn {
+  background: rgba(255, 255, 255, 0.18);
+  border: none;
+  color: #ffffff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+
+.readerBackBtn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.readerHeaderInfo {
+  text-align: center;
+  flex: 1;
+  padding: 0 16px;
+}
+
+.readerTitle {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.readerSub {
+  margin: 2px 0 0 0;
+  font-size: 0.78rem;
+  color: #E9D5FF;
+}
+
+.offlineNoticePill {
+  background-color: #10B981;
+  color: #ffffff;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.readerProgressBarRow {
+  flex-shrink: 0;
+  background-color: #FAF5FF;
+  border-bottom: 1px solid #E9D5FF;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.readerProgressLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.readerProgressText {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #6B21A8;
+  white-space: nowrap;
+}
+
+.readerProgressSlider {
+  flex: 1;
+  max-width: 280px;
+  accent-color: #7C18D4;
+}
+
+.syncCloudBtn {
+  background-color: #7C18D4;
+  color: #ffffff;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+
+.syncCloudBtn:hover {
+  background-color: #581C87;
+}
+
+.readerScrollContent {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 28px;
+  background-color: #FAF5FF;
+}
+
+.readerPaper {
+  background-color: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #E9D5FF;
+  padding: 32px;
+  box-shadow: 0 4px 16px rgba(124, 24, 212, 0.05);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #1F2937;
+  line-height: 1.7;
+}
+
+.readerContentPre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: inherit;
+  font-size: 0.92rem;
+  line-height: 1.8;
+  margin: 0;
+  color: #374151;
+}
+
+/* Audio Player Component */
+.audioPlayerBox {
+  background: linear-gradient(135deg, #FAF5FF 0%, #EDE9FE 100%);
+  border: 1.5px solid #DDD6FE;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.audioTrackTitle {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #4C1D95;
+  margin: 0 0 6px 0;
+}
+
+.audioTrackSub {
+  font-size: 0.84rem;
+  color: #6D28D9;
+  margin: 0 0 16px 0;
+}
+
+.audioControlsRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.playPauseBtn {
+  background-color: #7C18D4;
+  color: #ffffff;
+  border: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(124, 24, 212, 0.3);
+  transition: transform 0.2s;
+}
+
+.playPauseBtn:hover {
+  transform: scale(1.05);
+}
+
+.timelineScrubber {
+  width: 80%;
+  max-width: 500px;
+  margin: 0 auto;
+  accent-color: #7C18D4;
+}
+
+.audioTimeRow {
+  display: flex;
+  justify-content: space-between;
+  width: 80%;
+  max-width: 500px;
+  margin: 4px auto 0 auto;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #6D28D9;
+}
+
+/* Slide Deck Viewer Component */
+.slideViewerBox {
+  background-color: #ffffff;
+  border: 1.5px solid #DDD6FE;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 6px 20px rgba(124, 24, 212, 0.08);
+}
+
+.slideNavRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #EDE9FE;
+}
+
+.slideNavBtn {
+  background-color: #7C18D4;
+  color: #ffffff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.slideNavBtn:disabled {
+  background-color: #DDD6FE;
+  cursor: not-allowed;
+}
+
+.slideIndicator {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #6D28D9;
+}

@@ -1,0 +1,716 @@
+/* ELARIS Private Classroom Modal - Purple & White Theme */
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 16px;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.modalContainer {
+  width: 95%;
+  max-width: 1150px;
+  height: 92vh;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 25px 60px -15px rgba(124, 24, 212, 0.35);
+  overflow: hidden;
+  border: 1px solid rgba(124, 24, 212, 0.15);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   STICKY HEADER (FIXED AT TOP)
+   ───────────────────────────────────────────────────────────── */
+.modalHeader {
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #6B11B0 0%, #7C18D4 50%, #581C87 100%);
+  color: #ffffff;
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 14px rgba(107, 17, 176, 0.18);
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.headerIcon {
+  font-size: 2.2rem;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.2);
+}
+
+.headerTitle {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.authBadgeHeader {
+  background-color: #10B981;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.35);
+}
+
+.headerSubtitle {
+  margin: 4px 0 0 0;
+  font-size: 0.88rem;
+  color: #E9D5FF;
+  font-weight: 400;
+}
+
+.closeButton {
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  color: #ffffff;
+  font-size: 1.6rem;
+  line-height: 1;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.closeButton:hover {
+  background: rgba(255, 255, 255, 0.28);
+  transform: rotate(90deg);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   STICKY INVITATION CODE FORM & QUICK ACTIONS
+   ───────────────────────────────────────────────────────────── */
+.inviteSection {
+  flex-shrink: 0;
+  background-color: #FAF5FF;
+  border-bottom: 1px solid #E9D5FF;
+  padding: 18px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.inviteForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.inviteInputRow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.inviteInputContainer {
+  flex: 1;
+  min-width: 280px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inviteIcon {
+  position: absolute;
+  left: 14px;
+  font-size: 1.1rem;
+  color: #7C18D4;
+}
+
+.inviteInput {
+  width: 100%;
+  padding: 12px 14px 12px 42px;
+  border-radius: 12px;
+  border: 1.5px solid #DDD6FE;
+  background-color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #1F2937;
+  outline: none;
+  letter-spacing: 0.05em;
+  transition: all 0.2s;
+}
+
+.inviteInput:focus {
+  border-color: #7C18D4;
+  box-shadow: 0 0 0 3px rgba(124, 24, 212, 0.15);
+}
+
+.joinButton {
+  background: linear-gradient(135deg, #7C18D4 0%, #6D28D9 100%);
+  color: #ffffff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s;
+  box-shadow: 0 4px 12px rgba(124, 24, 212, 0.25);
+  white-space: nowrap;
+}
+
+.joinButton:hover {
+  background: linear-gradient(135deg, #6B11B0 0%, #581C87 100%);
+  transform: translateY(-1px);
+}
+
+.joinButton:disabled {
+  background: #CBD5E1;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Alert Notification Banners */
+.alertSuccess {
+  background-color: #ECFDF5;
+  border: 1.5px solid #A7F3D0;
+  color: #065F46;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.alertWarning {
+  background-color: #FEF3C7;
+  border: 1.5px solid #FDE68A;
+  color: #92400E;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.alertError {
+  background-color: #FEF2F2;
+  border: 1.5px solid #FECACA;
+  color: #991B1B;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.alertInfo {
+  background-color: #F5EEFD;
+  border: 1.5px solid #D8B4FE;
+  color: #6B21A8;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Quick test badges bar */
+.testCodesRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: #6B7280;
+  flex-wrap: wrap;
+}
+
+.testCodeChip {
+  background-color: #ffffff;
+  border: 1px dashed #C084FC;
+  color: #7C18D4;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-family: monospace;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.testCodeChip:hover {
+  background-color: #EDE9FE;
+  border-style: solid;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   SCROLLABLE CONTENT BODY (MANDATORY VERTICAL SCROLLING)
+   ───────────────────────────────────────────────────────────── */
+.contentBody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 24px 28px 48px 28px;
+  background-color: #FAF5FF;
+  scrollbar-gutter: stable;
+}
+
+/* Custom Scrollbar */
+.contentBody::-webkit-scrollbar {
+  width: 8px;
+}
+.contentBody::-webkit-scrollbar-track {
+  background: #F3E8FF;
+}
+.contentBody::-webkit-scrollbar-thumb {
+  background: #C084FC;
+  border-radius: 4px;
+}
+.contentBody::-webkit-scrollbar-thumb:hover {
+  background: #7C18D4;
+}
+
+.sectionHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #1F2937;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.classroomCountPill {
+  background-color: #7C18D4;
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 9999px;
+}
+
+.classroomGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   PRIVATE CLASSROOM CARD
+   ───────────────────────────────────────────────────────────── */
+.card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  border: 1.5px solid #EDE9FE;
+  box-shadow: 0 4px 14px rgba(124, 24, 212, 0.06);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(124, 24, 212, 0.12);
+  border-color: #C084FC;
+}
+
+.cardTopRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.subjectPill {
+  background-color: #F3E8FF;
+  color: #6D28D9;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.enrolledBadge {
+  background-color: #D1FAE5;
+  color: #065F46;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cardTitle {
+  margin: 0 0 6px 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #1F2937;
+  line-height: 1.35;
+}
+
+.teacherRow {
+  font-size: 0.84rem;
+  color: #4B5563;
+  margin: 0 0 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.teacherName {
+  font-weight: 700;
+  color: #6D28D9;
+}
+
+.departmentText {
+  font-size: 0.78rem;
+  color: #6B7280;
+  margin: 0 0 10px 0;
+}
+
+.cardDescription {
+  font-size: 0.82rem;
+  color: #4B5563;
+  line-height: 1.5;
+  margin: 0 0 14px 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cardMetaBox {
+  background-color: #FAF5FF;
+  border: 1px solid #EDE9FE;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: #4B5563;
+}
+
+.metaLabel {
+  font-weight: 600;
+  color: #6B7280;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.metaValue {
+  font-weight: 700;
+  color: #1F2937;
+}
+
+/* Quick counts pills row */
+.quickChipsRow {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.quickChip {
+  background-color: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  color: #475569;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.quickChip:hover {
+  background-color: #EDE9FE;
+  border-color: #C084FC;
+  color: #6D28D9;
+}
+
+/* Card Action Buttons */
+.cardActions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.cardButtonsRow {
+  display: flex;
+  gap: 8px;
+}
+
+.btnPrimary {
+  flex: 1;
+  background-color: #7C18D4;
+  color: #ffffff;
+  border: none;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s;
+  box-shadow: 0 2px 6px rgba(124, 24, 212, 0.2);
+}
+
+.btnPrimary:hover {
+  background-color: #6B11B0;
+  transform: translateY(-1px);
+}
+
+.btnSecondary {
+  flex: 1;
+  background-color: #EDE9FE;
+  color: #6B21A8;
+  border: 1px solid #DDD6FE;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+
+.btnSecondary:hover {
+  background-color: #DDD6FE;
+  color: #581C87;
+}
+
+.btnMeet {
+  background-color: #059669;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s;
+  box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+}
+
+.btnMeet:hover {
+  background-color: #047857;
+  transform: translateY(-1px);
+}
+
+/* Empty State */
+.emptyState {
+  background-color: #ffffff;
+  border: 2px dashed #DDD6FE;
+  border-radius: 16px;
+  padding: 48px 24px;
+  text-align: center;
+  color: #6B7280;
+}
+
+.emptyStateIcon {
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
+
+.emptyStateTitle {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.emptyStateSub {
+  font-size: 0.85rem;
+  color: #6B7280;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   SUB-MODAL DRAWER (FOR MATERIALS & ASSIGNMENTS)
+   ───────────────────────────────────────────────────────────── */
+.drawerOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 20;
+  display: flex;
+  justify-content: flex-end;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.drawerBox {
+  width: 90%;
+  max-width: 580px;
+  height: 100%;
+  background-color: #ffffff;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  animation: slideInRight 0.25s ease-out;
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.drawerHeader {
+  background: linear-gradient(135deg, #7C18D4 0%, #581C87 100%);
+  color: #ffffff;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.drawerTitle {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.drawerSub {
+  margin: 2px 0 0 0;
+  font-size: 0.78rem;
+  color: #E9D5FF;
+}
+
+.drawerCloseBtn {
+  background: rgba(255, 255, 255, 0.18);
+  border: none;
+  color: #ffffff;
+  font-size: 1.4rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.drawerBody {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  background-color: #FAF5FF;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.drawerItemCard {
+  background-color: #ffffff;
+  border: 1px solid #EDE9FE;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(124, 24, 212, 0.04);
+}
+
+.drawerItemHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 6px;
+}
+
+.drawerItemTitle {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1F2937;
+}
+
+.drawerItemDesc {
+  font-size: 0.82rem;
+  color: #4B5563;
+  line-height: 1.45;
+  margin: 0 0 10px 0;
+}

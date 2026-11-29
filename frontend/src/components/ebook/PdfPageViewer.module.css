@@ -1,0 +1,190 @@
+/* PDF Canvas Viewer Styles */
+
+.viewerContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background-color: #525659;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Reader Toolbar */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #2A2D32;
+  color: #FFFFFF;
+  padding: 8px 14px;
+  font-size: 0.8rem;
+  z-index: 10;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  flex-shrink: 0;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.toolbarGroup {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.toolButton {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #FFFFFF;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.15s ease;
+}
+
+.toolButton:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.toolButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.zoomLabel {
+  color: #D1D5DB;
+  font-size: 0.75rem;
+  min-width: 44px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Page Input in Toolbar */
+.pageInputContainer {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #D1D5DB;
+  font-size: 0.76rem;
+}
+
+.pageNumberInput {
+  width: 52px;
+  padding: 3px 6px;
+  background: #1F2937;
+  border: 1px solid #4B5563;
+  color: #FFFFFF;
+  border-radius: 4px;
+  text-align: center;
+  font-size: 0.8rem;
+  outline: none;
+}
+
+.pageNumberInput:focus {
+  border-color: #8B5CF6;
+  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.3);
+}
+
+/* Scroll Area & Canvas Canvas */
+.canvasScrollArea {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+  background-color: #4B5563;
+}
+
+.canvasWrapper {
+  position: relative;
+  background: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  border-radius: 2px;
+  overflow: hidden;
+  transition: transform 0.15s ease;
+  margin: auto;
+}
+
+.pdfCanvas {
+  display: block;
+  max-width: none;
+}
+
+/* Loading & Error Overlays */
+.overlaySpinner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(42, 45, 50, 0.65);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  gap: 12px;
+  font-size: 0.82rem;
+  z-index: 20;
+  backdrop-filter: blur(2px);
+}
+
+.spinner {
+  width: 34px;
+  height: 34px;
+  border: 3.5px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #A855F7;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.errorBanner {
+  background: #FEE2E2;
+  border: 1.5px solid #F87171;
+  color: #991B1B;
+  padding: 16px 22px;
+  border-radius: 10px;
+  max-width: 440px;
+  text-align: center;
+  margin: auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.errorBanner h4 {
+  margin: 0 0 6px 0;
+  font-size: 0.92rem;
+}
+
+.errorBanner p {
+  margin: 0 0 12px 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.retryBtn {
+  background: #DC2626;
+  color: #FFFFFF;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.retryBtn:hover {
+  background: #B91C1C;
+}

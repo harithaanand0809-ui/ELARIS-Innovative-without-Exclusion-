@@ -1,0 +1,602 @@
+/* ───────────────────────────────────────────────────────────── */
+/* ELARIS TEACHER PORTAL SINGLE-SCREEN DASHBOARD                */
+/* Target Resolutions: 1600x900 & 1366x768 (Zero Desktop Scroll) */
+/* Purple-and-white theme with subtle orange accents            */
+/* ───────────────────────────────────────────────────────────── */
+
+.dashboardContainer {
+  height: 100%;
+  max-height: 100%;
+  display: flex;
+  gap: 12px;
+  padding: 10px 14px;
+  background-color: #FAF8FD;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* ───────────────────────────────────────────────────────────── */
+/* CENTRE COLUMN – Main Dashboard (approx 68%-72% width)         */
+/* ───────────────────────────────────────────────────────────── */
+.centreColumn {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Welcome Banner */
+.welcomeBanner {
+  background: linear-gradient(135deg, #581C87 0%, #7C18D4 70%, #9333EA 100%);
+  border-radius: 12px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #FFFFFF;
+  box-shadow: 0 3px 12px rgba(124, 24, 212, 0.2);
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.welcomeBanner::after {
+  content: '';
+  position: absolute;
+  right: -20px;
+  top: -20px;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.22) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.bannerContent {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 1;
+}
+
+.bannerTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bannerHeading {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #FFFFFF;
+}
+
+/* Subtle Orange Accent Badge */
+.bannerAccentBadge {
+  background: linear-gradient(135deg, #FFEDD5 0%, #FED7AA 100%);
+  color: #C2410C;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+  box-shadow: 0 1px 4px rgba(194, 65, 12, 0.2);
+  border: 1px solid rgba(251, 146, 60, 0.4);
+}
+
+.bannerSubtitle {
+  margin: 0;
+  font-size: 14.5px;
+  color: #E9D5FF;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.bannerTeacherPill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #FFFFFF;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+/* Feature Groups Grid (2x2) */
+.featureGroupsGrid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 10px;
+  overflow: hidden;
+}
+
+/* Individual Feature Group Card */
+.featureGroupCard {
+  background: #FFFFFF;
+  border: 1.5px solid #E9D5FF;
+  border-radius: 12px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 2px 8px rgba(124, 24, 212, 0.04);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  overflow: hidden;
+}
+
+.featureGroupCard:hover {
+  border-color: #C084FC;
+  box-shadow: 0 4px 14px rgba(124, 24, 212, 0.08);
+}
+
+.groupHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #F3E8FF;
+  flex-shrink: 0;
+}
+
+.groupTitleWrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.groupIconBadge {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: #F3E8FF;
+  color: #7C18D4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+}
+
+.groupTitle {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #581C87;
+  letter-spacing: -0.01em;
+}
+
+.groupCountPill {
+  font-size: 13px;
+  font-weight: 700;
+  color: #EA580C;
+  background: #FFF7ED;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid #FFEDD5;
+}
+
+/* Feature Shortcuts Container */
+.shortcutsGrid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  align-content: start;
+}
+
+.shortcutsGridSingleCol {
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+/* Shortcut Tile */
+.shortcutTile {
+  background: #FAF8FD;
+  border: 1px solid #EDE9FE;
+  border-radius: 8px;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-decoration: none;
+  color: inherit;
+  user-select: none;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.shortcutTile:hover {
+  background: #F5EEFD;
+  border-color: #C084FC;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(124, 24, 212, 0.09);
+}
+
+.tileLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.tileIcon {
+  font-size: 1.15rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.tileLabel {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #334155;
+  white-space: normal;
+  line-height: 1.25;
+  overflow: hidden;
+  letter-spacing: -0.01em;
+}
+
+.shortcutTile:hover .tileLabel {
+  color: #6B21A8;
+}
+
+.tileArrow {
+  font-size: 14px;
+  color: #C084FC;
+  transition: transform 0.15s ease, color 0.15s ease;
+  flex-shrink: 0;
+  margin-left: 2px;
+}
+
+.shortcutTile:hover .tileArrow {
+  transform: translateX(2px);
+  color: #EA580C;
+}
+
+/* ───────────────────────────────────────────────────────────── */
+/* RIGHT COLUMN – Dashboard Information (2 Info Panels)          */
+/* ───────────────────────────────────────────────────────────── */
+.rightColumn {
+  width: 340px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  overflow: hidden;
+}
+
+@media (min-width: 1500px) {
+  .rightColumn {
+    width: 355px;
+  }
+}
+
+/* Info Panel Card */
+.infoPanel {
+  background: #FFFFFF;
+  border: 1.5px solid #E9D5FF;
+  border-radius: 12px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 2px 8px rgba(124, 24, 212, 0.04);
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #F3E8FF;
+  flex-shrink: 0;
+  gap: 6px;
+}
+
+.panelTitleWrap {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.panelIcon {
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.panelHeading {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #581C87;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* 1. Professional Verification Panel Content */
+.verificationTracksList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.verificationTrackRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #FAF8FD;
+  font-size: 14.5px;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.18s ease-in-out;
+  border: 1px solid transparent;
+}
+
+.verificationTrackRow:hover {
+  background: #F3EEFB;
+  border-color: #DDD6FE;
+  color: #5B21B6;
+  transform: translateX(3px);
+}
+
+.trackNameWrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.trackActiveBadge {
+  font-size: 13px;
+  color: #16A34A;
+  background: #DCFCE7;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.trackDot {
+  font-size: 13px;
+  color: #94A3B8;
+}
+
+.verificationStatusBox {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #FAF5FF 0%, #F5EEFD 100%);
+  border: 1px solid #DDD6FE;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.verificationStatusText {
+  color: #6B21A8;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.statusPillVerified {
+  background: #DCFCE7;
+  color: #15803D;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  border: 1px solid #BBF7D0;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.statusPillPending {
+  background: #FEF3C7;
+  color: #B45309;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  border: 1px solid #FDE68A;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.statusPillDraft {
+  background: #F1F5F9;
+  color: #475569;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  border: 1px solid #E2E8F0;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.btnVerifyAction {
+  background: transparent;
+  border: none;
+  color: #7C18D4;
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btnVerifyAction:hover {
+  color: #EA580C;
+  text-decoration: underline;
+}
+
+/* 2. Quick Overview Panel Content (Authoritative Single Stats) */
+.overviewStatsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.overviewStatBox {
+  background: #FAF8FD;
+  border: 1px solid #EDE9FE;
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: all 0.15s ease;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.overviewStatBox:hover {
+  background: #F5EEFD;
+  border-color: #C084FC;
+}
+
+.overviewStatNum {
+  font-size: 26px;
+  font-weight: 800;
+  color: #581C87;
+  line-height: 1.1;
+}
+
+.numAccentOrange {
+  color: #EA580C;
+}
+
+.overviewStatLabel {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #64748B;
+  margin-top: 3px;
+  line-height: 1.2;
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* ───────────────────────────────────────────────────────────── */
+/* CERTIFICATE MODAL STYLES (Preserved Inner Feature)             */
+/* ───────────────────────────────────────────────────────────── */
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: fadeIn 0.15s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.certModalBox {
+  background: #FFFFFF;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 780px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+}
+
+.certModalHeader {
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #7C18D4 0%, #581C87 100%);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 14px 14px 0 0;
+}
+
+.certModalHeader h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.certModalClose {
+  background: transparent;
+  border: none;
+  color: #FFFFFF;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+}
+
+.certModalBody {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ───────────────────────────────────────────────────────────── */
+/* RESPONSIVE FALLBACK (Mobile / Small Screens)                  */
+/* Allow natural scroll on narrow screens below 1024px           */
+/* ───────────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .dashboardContainer {
+    height: auto;
+    max-height: none;
+    overflow-y: auto;
+    flex-direction: column;
+  }
+
+  .centreColumn {
+    height: auto;
+    overflow: visible;
+  }
+
+  .featureGroupsGrid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    height: auto;
+    overflow: visible;
+  }
+
+  .rightColumn {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+}

@@ -1,0 +1,586 @@
+/* Public Certificate Verification Page */
+.pageWrap {
+  min-height: 100vh;
+  background: #F8FAFC;
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Navbar */
+.navbar {
+  background: #FFFFFF;
+  border-bottom: 1px solid #E2E8F0;
+  padding: 12px 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.navContainer {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brandLogo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.logoBadge {
+  background: #7C18D4;
+  color: #FFFFFF;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 1.3rem;
+  box-shadow: 0 4px 10px rgba(124, 24, 212, 0.25);
+}
+
+.logoText {
+  display: flex;
+  flex-direction: column;
+}
+
+.appName {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #0F172A;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.appSub {
+  font-size: 0.7rem;
+  color: #7C18D4;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.navRight {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.securityPill {
+  background: #F1F5F9;
+  color: #475569;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #CBD5E1;
+}
+
+.loginBtn {
+  background: #7C18D4;
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.loginBtn:hover {
+  background: #6D28D9;
+}
+
+/* Main Container */
+.mainContainer {
+  max-width: 1080px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 32px 16px;
+  flex: 1;
+}
+
+/* Search Box */
+.searchBox {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 28px;
+  text-align: center;
+  margin-bottom: 28px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+}
+
+.registryTitle {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #0F172A;
+  margin: 0 0 6px 0;
+}
+
+.registrySubtitle {
+  font-size: 0.9rem;
+  color: #64748B;
+  margin: 0 0 20px 0;
+}
+
+.searchForm {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.idInput {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-family: monospace;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.idInput:focus {
+  border-color: #7C18D4;
+  box-shadow: 0 0 0 4px rgba(124, 24, 212, 0.1);
+}
+
+.verifyBtn {
+  background: #7C18D4;
+  color: #FFFFFF;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.verifyBtn:hover {
+  background: #6D28D9;
+}
+
+/* Status Cards */
+.validBanner {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  color: #FFFFFF;
+  padding: 20px 28px;
+  border-radius: 16px 16px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.validBadge {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.checkIcon {
+  width: 44px;
+  height: 44px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid #FFFFFF;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: 900;
+}
+
+.validTitle {
+  font-size: 1.2rem;
+  font-weight: 900;
+  margin: 0;
+  letter-spacing: 0.04em;
+}
+
+.validSub {
+  font-size: 0.78rem;
+  opacity: 0.9;
+  margin: 4px 0 0 0;
+}
+
+.certNumberBlock {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 8px 16px;
+  border-radius: 10px;
+  text-align: right;
+}
+
+.certNoLabel {
+  display: block;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.85;
+}
+
+.certNo {
+  font-size: 1.05rem;
+  font-weight: 900;
+  font-family: monospace;
+}
+
+.resultCard {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.contentGrid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 28px;
+  padding: 28px;
+}
+
+.sectionHeader h3 {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #1E293B;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0 0 12px 0;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid #F1F5F9;
+}
+
+.infoTable {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.infoRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px dashed #F1F5F9;
+}
+
+.infoLabel {
+  font-size: 0.82rem;
+  color: #64748B;
+  font-weight: 600;
+}
+
+.infoValue {
+  font-size: 0.88rem;
+  color: #0F172A;
+  font-weight: 700;
+  text-align: right;
+}
+
+.rankPill {
+  background: #FEF3C7;
+  color: #B45309;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 6px;
+  border: 1px solid #FDE68A;
+}
+
+/* Security Box */
+.securityBox {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
+.securityBox h4 {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #1E293B;
+  margin: 0 0 10px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.tokenLine {
+  font-size: 0.75rem;
+  color: #475569;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tokenLine code {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 0.72rem;
+  color: #0F172A;
+  word-break: break-all;
+}
+
+.authorityLine {
+  font-size: 0.78rem;
+  color: #334155;
+  display: flex;
+  flex-direction: column;
+}
+
+.authorityTitle {
+  font-size: 0.7rem;
+  color: #64748B;
+}
+
+/* Skills Card */
+.skillsCard {
+  background: #FAF5FF;
+  border: 1px solid #E9D5FF;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.skillsCard h4 {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #7C18D4;
+  margin: 0 0 10px 0;
+  text-transform: uppercase;
+}
+
+.skillTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.skillTag {
+  background: #FFFFFF;
+  border: 1px solid #D8B4FE;
+  color: #6B21A8;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+/* Action Block */
+.actionBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.viewDocBtn {
+  background: #7C18D4;
+  color: #FFFFFF;
+  border: none;
+  font-size: 0.88rem;
+  font-weight: 800;
+  padding: 12px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s;
+  box-shadow: 0 4px 10px rgba(124, 24, 212, 0.2);
+}
+
+.viewDocBtn:hover {
+  background: #6D28D9;
+}
+
+.printRecBtn {
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  color: #1E293B;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.printRecBtn:hover {
+  background: #F8FAFC;
+  border-color: #94A3B8;
+}
+
+/* Revoked Card */
+.revokedCard {
+  background: #FFF1F2;
+  border: 2px solid #FDA4AF;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 10px 25px -5px rgba(225, 29, 72, 0.1);
+}
+
+.revokedHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.revokedBadge {
+  background: #BE123C;
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 900;
+  padding: 4px 12px;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+}
+
+.certIdPill {
+  background: #FFFFFF;
+  border: 1px solid #FDA4AF;
+  font-family: monospace;
+  font-size: 0.85rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 6px;
+  color: #9F1239;
+}
+
+.revokedTitle {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: #9F1239;
+  margin: 0 0 10px 0;
+}
+
+.revokedReason {
+  font-size: 0.95rem;
+  color: #881337;
+  background: #FFFFFF;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid #FECDD3;
+  margin: 0 0 10px 0;
+}
+
+.revokedDate {
+  font-size: 0.8rem;
+  color: #9F1239;
+  margin: 0 0 20px 0;
+}
+
+.detailGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid #FECDD3;
+  padding-top: 14px;
+}
+
+.detailRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+
+.detailLabel {
+  color: #9F1239;
+  font-weight: 700;
+}
+
+.detailVal {
+  color: #1E293B;
+  font-weight: 700;
+}
+
+/* Not Found Card */
+.notFoundCard {
+  background: #FFFFFF;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.notFoundIcon {
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
+
+.statusTitle {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: #0F172A;
+  margin: 0 0 8px 0;
+}
+
+.statusDesc {
+  font-size: 0.92rem;
+  color: #475569;
+  margin: 0 0 6px 0;
+}
+
+.statusDesc code {
+  background: #F1F5F9;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.statusHint {
+  font-size: 0.82rem;
+  color: #94A3B8;
+  margin: 0;
+}
+
+/* Loading */
+.loadingBox {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 60px 24px;
+  text-align: center;
+  color: #64748B;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #E9D5FF;
+  border-top-color: #7C18D4;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 16px auto;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .contentGrid {
+    grid-template-columns: 1fr;
+  }
+  .validBanner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
