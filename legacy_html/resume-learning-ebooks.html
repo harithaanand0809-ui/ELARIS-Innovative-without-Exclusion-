@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume Learning – E-Books | ELARIS Student Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --elaris-royal-purple: #5B16A8;
+      --elaris-purple-dark:   #35106F;
+      --elaris-purple-light:  #7C3AED;
+      --elaris-lavender:      #F3EEFF;
+      --elaris-lavender-subtle: #FAF8FF;
+      --elaris-border:        #EDE9FE;
+      --elaris-orange:        #EA580C;
+      --elaris-orange-light:  #F97316;
+      --elaris-green:         #15803D;
+      --text-primary:         #1E0A3C;
+      --text-secondary:       #475569;
+      --text-muted:           #64748B;
+      --sidebar-width:        210px;
+      --right-panel-width:    310px;
+      --radius-card:          16px;
+      --radius-sm:            10px;
+      --transition:           0.18s cubic-bezier(0.4, 0, 0.2, 1);
+      --font-family:          'Inter', 'Noto Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100vh;
+      max-height: 100vh;
+      overflow: hidden;
+      font-family: var(--font-family);
+      background-color: #F8F6FC;
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .dashboard-app {
+      display: flex;
+      height: 100vh;
+      max-height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bg-swoosh-bottom-left {
+      position: absolute;
+      bottom: -60px;
+      left: -60px;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.16) 0%, rgba(243, 238, 255, 0) 70%);
+      pointer-events: none;
+      z-index: 1;
+      border-radius: 50%;
+    }
+
+    .bg-swoosh-top-right {
+      position: absolute;
+      top: -80px;
+      right: -60px;
+      width: 320px;
+      height: 220px;
+      background: radial-gradient(ellipse, rgba(234, 88, 12, 0.12) 0%, rgba(124, 58, 237, 0.08) 40%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .dashboard-sidebar {
+      width: var(--sidebar-width);
+      background: #FFFFFF;
+      border-right: 1.5px solid var(--elaris-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px 10px 12px;
+      flex-shrink: 0;
+      height: 100vh;
+      max-height: 100vh;
+      overflow: hidden;
+      z-index: 20;
+    }
+
+    .sidebar-top {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      padding: 2px 6px 6px;
+      text-decoration: none;
+    }
+
+    .sidebar-brand-img {
+      height: 46px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      list-style: none;
+    }
+
+    .nav-item-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all var(--transition);
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .nav-item-link:hover {
+      background: var(--elaris-lavender);
+      color: var(--elaris-royal-purple);
+      transform: translateX(2px);
+    }
+
+    .nav-item-link.active {
+      background: var(--elaris-royal-purple);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(91, 22, 168, 0.25);
+    }
+
+    .nav-item-link.active svg {
+      color: #FFFFFF;
+    }
+
+    .nav-icon {
+      width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .sidebar-bpl-card {
+      background: #FFFFFF;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 10px 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .sidebar-bpl-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bpl-check-badge {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: #16A34A;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .bpl-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #1E0A3C;
+    }
+
+    .bpl-text {
+      font-size: 0.73rem;
+      color: #64748B;
+      line-height: 1.25;
+    }
+
+    .btn-bpl-benefits {
+      margin-top: 3px;
+      background: var(--elaris-royal-purple);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background var(--transition);
+      box-shadow: 0 2px 6px rgba(91, 22, 168, 0.2);
+    }
+
+    .dashboard-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      max-height: 100vh;
+      overflow: hidden;
+      position: relative;
+      z-index: 10;
+    }
+
+    .dashboard-topbar {
+      height: 56px;
+      background: #FFFFFF;
+      border-bottom: 1.5px solid var(--elaris-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px 0 20px;
+      flex-shrink: 0;
+      z-index: 30;
+    }
+
+    .topbar-left {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .student-welcome {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      letter-spacing: -0.01em;
+    }
+
+    .student-tagline {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .search-box {
+      position: relative;
+      width: 380px;
+      max-width: 420px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94A3B8;
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 7px 12px 7px 36px;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 20px;
+      font-size: 0.81rem;
+      color: var(--text-primary);
+      background: #F8FAFC;
+      outline: none;
+      transition: all var(--transition);
+      font-family: inherit;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .topbar-dashboards-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: #F1F5F9;
+      padding: 3px 5px;
+      border-radius: 999px;
+      border: 1px solid #E2E8F0;
+    }
+
+    .dashboards-nav-label {
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: #64748B;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0 4px 0 6px;
+    }
+
+    .dash-top-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: #475569;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .dash-top-btn.active {
+      background: var(--elaris-royal-purple);
+      color: #FFFFFF;
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(91, 22, 168, 0.25);
+    }
+
+    .bell-btn {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748B;
+      cursor: pointer;
+    }
+
+    .bell-badge {
+      position: absolute;
+      top: 6px;
+      right: 7px;
+      width: 7px;
+      height: 7px;
+      background: #EA580C;
+      border-radius: 50%;
+      border: 1.5px solid #FFFFFF;
+    }
+
+    .user-menu-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 20px;
+    }
+
+    .user-avatar-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--elaris-royal-purple);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .user-name-label {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .ebooks-content-scroll {
+      flex: 1;
+      padding: 12px 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      overflow-y: auto;
+      max-height: calc(100vh - 56px);
+    }
+
+    .ebooks-banner {
+      background: linear-gradient(135deg, #4A0E8F 0%, #631FB8 45%, #7C3AED 100%);
+      border-radius: var(--radius-card);
+      padding: 11px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #FFFFFF;
+      box-shadow: 0 4px 16px rgba(91, 22, 168, 0.22);
+      flex-shrink: 0;
+    }
+
+    .banner-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .banner-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .banner-separator {
+      color: rgba(255, 255, 255, 0.45);
+      margin: 0 2px;
+    }
+
+    .banner-subtitle {
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .dashboard-grid-layout {
+      display: grid;
+      grid-template-columns: 1fr var(--right-panel-width);
+      gap: 14px;
+      flex: 1;
+      align-items: stretch;
+    }
+
+    .left-column-area, .right-column-area {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .last-opened-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--elaris-border);
+      border-radius: var(--radius-card);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      box-shadow: 0 3px 12px rgba(91, 22, 168, 0.04);
+    }
+
+    .book-cover-large-wrap {
+      width: 108px;
+      height: 142px;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+      background: #1E1B4B;
+    }
+
+    .book-cover-large-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .last-opened-details {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .last-opened-pill {
+      display: inline-flex;
+      align-items: center;
+      background: #F3EEFF;
+      color: #6D28D9;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .last-opened-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .last-opened-course {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .progress-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 7px;
+      background: #EDE9FE;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #631FB8 0%, #7C3AED 100%);
+      border-radius: 999px;
+      width: 58%;
+    }
+
+    .progress-pct-text {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--elaris-royal-purple);
+    }
+
+    .last-read-marker {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .last-opened-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex-shrink: 0;
+      min-width: 145px;
+    }
+
+    .btn-resume-primary {
+      background: linear-gradient(135deg, #EA580C 0%, #F97316 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 24px;
+      padding: 9px 16px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(234, 88, 12, 0.3);
+    }
+
+    .btn-go-chapter-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .btn-go-chapter {
+      background: #FFFFFF;
+      color: var(--elaris-royal-purple);
+      border: 1.5px solid var(--elaris-border);
+      border-radius: 24px;
+      padding: 7px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .chapter-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      width: 250px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--elaris-border);
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(91, 22, 168, 0.16);
+      display: none;
+      flex-direction: column;
+      padding: 6px 0;
+      z-index: 120;
+      max-height: 230px;
+      overflow-y: auto;
+    }
+
+    .chapter-dropdown-menu.show {
+      display: flex;
+    }
+
+    .chapter-item {
+      padding: 7px 12px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+    }
+
+    .chapter-item:hover {
+      background: var(--elaris-lavender);
+      color: var(--elaris-royal-purple);
+    }
+
+    .your-ebooks-section {
+      background: #FFFFFF;
+      border: 1.5px solid var(--elaris-border);
+      border-radius: var(--radius-card);
+      padding: 12px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 3px 12px rgba(91, 22, 168, 0.04);
+      flex: 1;
+    }
+
+    .section-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title-text {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .view-all-link {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--elaris-royal-purple);
+      text-decoration: none;
+    }
+
+    .ebooks-tabs-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-pill-btn {
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid #E2E8F0;
+      background: #FFFFFF;
+      color: var(--text-secondary);
+    }
+
+    .tab-pill-btn.active {
+      background: var(--elaris-royal-purple);
+      border-color: var(--elaris-royal-purple);
+      color: #FFFFFF;
+    }
+
+    .ebooks-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .ebook-item-card {
+      background: #FFFFFF;
+      border: 1.5px solid #F1F5F9;
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .ebook-thumb-wrap {
+      width: 58px;
+      height: 78px;
+      border-radius: 6px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #1E1B4B;
+    }
+
+    .ebook-thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .ebook-item-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .ebook-item-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .ebook-progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .ebook-progress-text {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #64748B;
+    }
+
+    .ebook-progress-bar {
+      width: 100%;
+      height: 5px;
+      background: #EDE9FE;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .ebook-progress-value {
+      height: 100%;
+      background: linear-gradient(90deg, #631FB8 0%, #7C3AED 100%);
+    }
+
+    .btn-card-resume {
+      background: var(--elaris-royal-purple);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 18px;
+      padding: 4px 12px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: fit-content;
+      margin-top: 3px;
+    }
+
+    .summary-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--elaris-border);
+      border-radius: var(--radius-card);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-header-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .summary-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .summary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      list-style: none;
+    }
+
+    .summary-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .summary-label-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .summary-count {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .quick-access-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--elaris-border);
+      border-radius: var(--radius-card);
+      padding: 13px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .quick-access-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .quick-access-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .quick-access-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      flex: 1;
+    }
+
+    .quick-access-tile {
+      background: #FFFFFF;
+      border: 1.5px solid #F1F5F9;
+      border-radius: 12px;
+      padding: 12px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .tile-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .tile-subtitle {
+      font-size: 0.69rem;
+      color: var(--text-muted);
+    }
+
+    .reader-modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 20px;
+    }
+
+    .reader-modal-overlay.active {
+      display: flex;
+    }
+
+    .reader-dialog {
+      background: #FFFFFF;
+      width: 900px;
+      max-width: 95vw;
+      height: 88vh;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .reader-modal-header {
+      background: #FAF8FF;
+      border-bottom: 1.5px solid var(--elaris-border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .reader-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .reader-book-thumb {
+      width: 32px;
+      height: 44px;
+      border-radius: 4px;
+      object-fit: cover;
+    }
+
+    .reader-book-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .reader-chapter-label {
+      font-size: 0.77rem;
+      color: var(--elaris-royal-purple);
+      font-weight: 700;
+    }
+
+    .reader-content-body {
+      flex: 1;
+      padding: 24px 32px;
+      overflow-y: auto;
+      line-height: 1.7;
+      color: #1E293B;
+    }
+
+    .reader-modal-footer {
+      background: #FAF8FF;
+      border-top: 1.5px solid var(--elaris-border);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .reader-footer-nav-btn {
+      background: #FFFFFF;
+      border: 1.5px solid var(--elaris-border);
+      color: var(--elaris-royal-purple);
+      border-radius: 8px;
+      padding: 6px 16px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reader-close-btn {
+      background: #F1F5F9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-app">
+    <div class="bg-swoosh-bottom-left"></div>
+    <div class="bg-swoosh-top-right"></div>
+
+    <aside class="dashboard-sidebar">
+      <div class="sidebar-top">
+        <a href="student-dashboard.html" class="sidebar-brand">
+          <img src="public/assets/elaris-logo.png" alt="ELARIS" class="sidebar-brand-img" />
+        </a>
+        <ul class="sidebar-nav">
+          <li><a href="student-dashboard.html" class="nav-item-link"><span>Dashboard</span></a></li>
+          <li><a href="resume-learning-ebooks.html" class="nav-item-link active"><span>My Learning</span></a></li>
+          <li><a href="student-dashboard.html#classrooms" class="nav-item-link"><span>Classrooms</span></a></li>
+          <li><a href="student-dashboard.html#schemes" class="nav-item-link"><span>Support & Schemes</span></a></li>
+          <li><a href="student-dashboard.html#career" class="nav-item-link"><span>Career & Opportunities</span></a></li>
+          <li><a href="student-dashboard.html#safety" class="nav-item-link"><span>Safety & Help</span></a></li>
+        </ul>
+      </div>
+      <div class="sidebar-bpl-card">
+        <div class="sidebar-bpl-header">
+          <div class="bpl-check-badge">✓</div>
+          <span class="bpl-title">BPL Free Access</span>
+        </div>
+        <p class="bpl-text">You are eligible for free access</p>
+        <a href="student-dashboard.html?verify=bpl" class="btn-bpl-benefits"><span>View Benefits &rarr;</span></a>
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+      <header class="dashboard-topbar">
+        <div class="topbar-left">
+          <div class="student-welcome"><span>Welcome, Student</span> <span>👋</span></div>
+          <span class="student-tagline">Learn • Grow • Get Support • Build Your Future</span>
+        </div>
+        <div class="search-box">
+          <input type="search" id="ebooks-search" class="search-input" placeholder="Search e-books, chapters, notes, resources..." />
+        </div>
+        <div class="topbar-actions">
+          <nav class="topbar-dashboards-nav">
+            <span class="dashboards-nav-label">Pages:</span>
+            <a href="index.html" class="dash-top-btn">1. Login</a>
+            <a href="profile-setup.html" class="dash-top-btn">2. Profile Setup</a>
+            <a href="student-dashboard.html" class="dash-top-btn">3. Student Dashboard</a>
+            <a href="resume-learning-ebooks.html" class="dash-top-btn active">4. E-Books</a>
+            <a href="student-public-classroom.html" class="dash-top-btn" title="Student Public Classroom">5. Public Classroom</a>
+            <a href="teacher-create-public-class.html" class="dash-top-btn" title="Teacher Portal">6. Teacher Portal</a>
+          </nav>
+          <button class="bell-btn" type="button"><span class="bell-badge"></span>🔔</button>
+          <div class="user-menu-btn"><div class="user-avatar-circle">S</div><span class="user-name-label">Student</span></div>
+        </div>
+      </header>
+
+      <div class="ebooks-content-scroll">
+        <div class="ebooks-banner">
+          <div class="banner-title-wrap">
+            <h2 class="banner-title">Resume Learning &ndash; E-Books</h2>
+            <span class="banner-separator">|</span>
+            <span class="banner-subtitle">Continue reading your e-books from where you left off.</span>
+          </div>
+        </div>
+
+        <div class="dashboard-grid-layout">
+          <div class="left-column-area">
+            <div class="last-opened-card">
+              <div class="book-cover-large-wrap">
+                <img src="public/assets/book-cover-dsa-large.png" alt="DSA Cover" class="book-cover-large-img" />
+              </div>
+              <div class="last-opened-details">
+                <span class="last-opened-pill">Last Opened E-Book</span>
+                <h3 class="last-opened-title">Data Structures and Algorithms</h3>
+                <span class="last-opened-course">B.E. CSE • Semester 1</span>
+                <div class="progress-bar-row">
+                  <div class="progress-track"><div class="progress-fill" style="width: 58%;"></div></div>
+                  <span class="progress-pct-text">58%</span>
+                </div>
+                <div class="last-read-marker"><span>Last read: Chapter 4 – Stacks and Queues</span></div>
+              </div>
+              <div class="last-opened-actions">
+                <button class="btn-resume-primary" id="btn-resume-last-opened" type="button">▶ Resume Reading</button>
+                <div class="btn-go-chapter-wrap">
+                  <button class="btn-go-chapter" id="btn-toggle-chapters" type="button">📖 Go to Chapter ⌄</button>
+                  <div class="chapter-dropdown-menu" id="chapters-dropdown">
+                    <button class="chapter-item" data-chapter="ch1" data-page="1">Chapter 1 – Intro & Complexity</button>
+                    <button class="chapter-item" data-chapter="ch2" data-page="5">Chapter 2 – Arrays & Dynamic Lists</button>
+                    <button class="chapter-item" data-chapter="ch3" data-page="9">Chapter 3 – Linked Lists</button>
+                    <button class="chapter-item" data-chapter="ch4" data-page="14">Chapter 4 – Stacks and Queues (Last Read)</button>
+                    <button class="chapter-item" data-chapter="ch5" data-page="17">Chapter 5 – Recursion</button>
+                    <button class="chapter-item" data-chapter="ch6" data-page="19">Chapter 6 – Trees & BST</button>
+                    <button class="chapter-item" data-chapter="ch7" data-page="22">Chapter 7 – Heaps & Priority Queues</button>
+                    <button class="chapter-item" data-chapter="ch8" data-page="24">Chapter 8 – Graph Traversals</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <section class="your-ebooks-section">
+              <div class="section-header-row">
+                <div class="section-title-wrap"><h3 class="section-title-text">Your E-Books</h3></div>
+                <a href="#all" class="view-all-link">View All &rarr;</a>
+              </div>
+              <div class="ebooks-tabs-row">
+                <button class="tab-pill-btn active" data-tab="in-progress">In Progress (3)</button>
+                <button class="tab-pill-btn" data-tab="completed">Completed (5)</button>
+                <button class="tab-pill-btn" data-tab="all">All E-Books (12)</button>
+              </div>
+              <div class="ebooks-cards-grid">
+                <div class="ebook-item-card">
+                  <div class="ebook-thumb-wrap"><img src="public/assets/book-cover-dsa-small.png" class="ebook-thumb-img" /></div>
+                  <div class="ebook-item-info">
+                    <h4 class="ebook-item-title">Data Structures and Algorithms</h4>
+                    <span class="ebook-progress-text">58% Read</span>
+                    <button class="btn-card-resume" id="btn-resume-dsa">Resume &rarr;</button>
+                  </div>
+                </div>
+                <div class="ebook-item-card">
+                  <div class="ebook-thumb-wrap"><img src="public/assets/book-cover-math.png" class="ebook-thumb-img" /></div>
+                  <div class="ebook-item-info">
+                    <h4 class="ebook-item-title">Discrete Mathematics</h4>
+                    <span class="ebook-progress-text">42% Read</span>
+                    <button class="btn-card-resume" id="btn-resume-math">Resume &rarr;</button>
+                  </div>
+                </div>
+                <div class="ebook-item-card">
+                  <div class="ebook-thumb-wrap"><img src="public/assets/book-cover-networks.png" class="ebook-thumb-img" /></div>
+                  <div class="ebook-item-info">
+                    <h4 class="ebook-item-title">Computer Networks</h4>
+                    <span class="ebook-progress-text">30% Read</span>
+                    <button class="btn-card-resume" id="btn-resume-networks">Resume &rarr;</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div class="right-column-area">
+            <div class="summary-card">
+              <div class="summary-header-row"><h3 class="summary-title">📊 Reading Summary</h3></div>
+              <ul class="summary-list">
+                <li class="summary-item"><span>📖 E-Books in Progress</span><span class="summary-count">3</span></li>
+                <li class="summary-item"><span>✅ Completed</span><span class="summary-count">5</span></li>
+                <li class="summary-item"><span>🔖 Bookmarked</span><span class="summary-count">7</span></li>
+                <li class="summary-item"><span>⬇ Downloaded (Offline)</span><span class="summary-count">2</span></li>
+              </ul>
+            </div>
+
+            <div class="quick-access-card">
+              <div class="quick-access-header"><h3 class="quick-access-title">⚡ Quick Access</h3></div>
+              <div class="quick-access-grid">
+                <button class="quick-access-tile" type="button"><span class="tile-title">E-Library</span><span class="tile-subtitle">(All E-Books)</span></button>
+                <button class="quick-access-tile" type="button"><span class="tile-title">My Downloads</span><span class="tile-subtitle">(Read Offline)</span></button>
+                <button class="quick-access-tile" type="button"><span class="tile-title">Saved &</span><span class="tile-subtitle">Bookmarked</span></button>
+                <button class="quick-access-tile" type="button"><span class="tile-title">My Notes</span><span class="tile-subtitle">(Highlights)</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="reader-modal-overlay" id="reader-overlay">
+    <div class="reader-dialog">
+      <div class="reader-modal-header">
+        <div class="reader-header-left">
+          <img src="public/assets/book-cover-dsa-small.png" class="reader-book-thumb" />
+          <div>
+            <h3 class="reader-book-title" id="modal-book-title">Data Structures and Algorithms</h3>
+            <span class="reader-chapter-label" id="modal-chapter-title">Chapter 4 – Stacks and Queues</span>
+          </div>
+        </div>
+        <button class="reader-close-btn" id="btn-close-reader">&times;</button>
+      </div>
+      <div class="reader-content-body" id="reader-content">
+        <h2>Chapter 4: Stacks and Queues</h2>
+        <p>A stack is a linear data structure that follows the principle of Last In First Out (LIFO). Elements are added and removed from the same end, called top.</p>
+        <p>A queue follows First In First Out (FIFO). Applications include BFS, process scheduling, and buffering.</p>
+      </div>
+      <div class="reader-modal-footer">
+        <button class="reader-footer-nav-btn" id="btn-prev-page">&larr; Previous Page</button>
+        <span id="reader-page-info">Page 14 of 24 • 58% Read</span>
+        <button class="reader-footer-nav-btn" id="btn-next-page">Next Page &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const reader = document.getElementById('reader-overlay');
+      const closeBtn = document.getElementById('btn-close-reader');
+      const resumeBtn = document.getElementById('btn-resume-last-opened');
+      const dsaBtn = document.getElementById('btn-resume-dsa');
+      const mathBtn = document.getElementById('btn-resume-math');
+      const netBtn = document.getElementById('btn-resume-networks');
+      const toggleCh = document.getElementById('btn-toggle-chapters');
+      const chDropdown = document.getElementById('chapters-dropdown');
+
+      function openReader(title, chapter, page, pct) {
+        document.getElementById('modal-book-title').textContent = title;
+        document.getElementById('modal-chapter-title').textContent = chapter;
+        document.getElementById('reader-page-info').textContent = `Page ${page} • ${pct}% Read`;
+        reader.classList.add('active');
+      }
+
+      resumeBtn.addEventListener('click', () => openReader('Data Structures and Algorithms', 'Chapter 4 – Stacks and Queues', '14 of 24', 58));
+      if (dsaBtn) dsaBtn.addEventListener('click', () => openReader('Data Structures and Algorithms', 'Chapter 4 – Stacks and Queues', '14 of 24', 58));
+      if (mathBtn) mathBtn.addEventListener('click', () => openReader('Discrete Mathematics', 'Chapter 3 – Relations and Functions', '9 of 22', 42));
+      if (netBtn) netBtn.addEventListener('click', () => openReader('Computer Networks', 'Chapter 2 – Data Link Layer', '6 of 20', 30));
+
+      closeBtn.addEventListener('click', () => reader.classList.remove('active'));
+      toggleCh.addEventListener('click', (e) => {
+        e.stopPropagation();
+        chDropdown.classList.toggle('show');
+      });
+      document.addEventListener('click', () => chDropdown.classList.remove('show'));
+
+      document.querySelectorAll('.chapter-item').forEach(item => {
+        item.addEventListener('click', () => {
+          openReader('Data Structures and Algorithms', item.textContent, '14 of 24', 58);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Public Class – Teacher Portal | ELARIS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --elaris-royal-purple: #5B16A8;
+      --elaris-purple-dark:   #35106F;
+      --elaris-purple-light:  #7C3AED;
+      --elaris-lavender:      #F3EEFF;
+      --elaris-lavender-subtle: #FAF8FF;
+      --elaris-border:        #EDE9FE;
+      --elaris-input-border:  #D8B4FE;
+      --elaris-orange:        #EA580C;
+      --elaris-green:         #15803D;
+      --text-primary:         #1E0A3C;
+      --text-secondary:       #475569;
+      --text-muted:           #64748B;
+      --sidebar-width:        210px;
+      --radius-card:          16px;
+      --radius-input:         10px;
+      --radius-pill:          999px;
+      --transition:           0.18s cubic-bezier(0.4, 0, 0.2, 1);
+      --font-family:          'Inter', 'Noto Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Single screen fit: zero scroll on standard displays */
+    html, body {
+      height: 100vh;
+      max-height: 100vh;
+      overflow: hidden;
+      font-family: var(--font-family);
+      background-color: #F8F6FC;
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* APP WRAPPER & BACKGROUND DECORATIONS */
+    .dashboard-app {
+      display: flex;
+      height: 100vh;
+      max-height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Subtle bottom corner gradient swooshes matching reference */
+    .bg-swoosh-bottom-left {
+      position: absolute;
+      bottom: -60px;
+      left: -60px;
+      width: 250px;
+      height: 250px;
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.25) 0%, rgba(234, 88, 12, 0.18) 45%, rgba(243, 238, 255, 0) 70%);
+      pointer-events: none;
+      z-index: 1;
+      border-radius: 50%;
+    }
+
+    /* ═══════════════════════════════════════════
+       LEFT SIDEBAR (TEACHER PORTAL MENU)
+    ═══════════════════════════════════════════ */
+    .dashboard-sidebar {
+      width: var(--sidebar-width);
+      background: #FFFFFF;
+      border-right: 1.5px solid var(--elaris-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 10px 14px;
+      flex-shrink: 0;
+      height: 100vh;
+      max-height: 100vh;
+      overflow: hidden;
+      z-index: 20;
+    }
+
+    .sidebar-top {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      padding: 2px 6px 4px;
+      text-decoration: none;
+    }
+
+    .sidebar-brand-img {
+      height: 46px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      list-style: none;
+    }
+
+    .nav-item-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all var(--transition);
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .nav-item-link:hover {
+      background: var(--elaris-lavender);
+      color: var(--elaris-royal-purple);
+      transform: translateX(2px);
+    }
+
+    .nav-item-link.active {
+      background: var(--elaris-royal-purple);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(91, 22, 168, 0.28);
+    }
+
+    .nav-item-link.active svg {
+      color: #FFFFFF;
+    }
+
+    .nav-icon {
+      width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* ═══════════════════════════════════════════
+       MAIN CONTENT CONTAINER
+    ═══════════════════════════════════════════ */
+    .dashboard-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      max-height: 100vh;
+      overflow: hidden;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* ═══════════════════════════════════════════
+       TOPBAR (TEACHER PORTAL HEADER)
+    ═══════════════════════════════════════════ */
+    .dashboard-topbar {
+      height: 56px;
+      background: #FFFFFF;
+      border-bottom: 1.5px solid var(--elaris-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px 0 20px;
+      flex-shrink: 0;
+      z-index: 30;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .topbar-grad-cap {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #F3EEFF;
+      color: var(--elaris-royal-purple);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .teacher-portal-titles {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .portal-title-bold {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--elaris-royal-purple);
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+
+    .portal-tagline {
+      font-size: 0.74rem;
+      color: var(--text-primary);
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Topbar Portals Switcher Nav */
+    .topbar-dashboards-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: #F1F5F9;
+      padding: 3px 5px;
+      border-radius: 999px;
+      border: 1px solid #E2E8F0;
+    }
+
+    .dashboards-nav-label {
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: #64748B;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0 4px 0 6px;
+    }
+
+    .dash-top-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: #475569;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .dash-top-btn:hover {
+      background: #E2E8F0;
+      color: #0F172A;
+    }
+
+    .dash-top-btn.active {
+      background: var(--elaris-royal-purple);
+      color: #FFFFFF;
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(91, 22, 168, 0.25);
+    }
+
+    .search-box {
+      position: relative;
+      width: 320px;
+      max-width: 380px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--elaris-royal-purple);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 7px 12px 7px 36px;
+      border: 1.5px solid #D8B4FE;
+      border-radius: var(--radius-pill);
+      font-size: 0.81rem;
+      color: var(--text-primary);
+      background: #FFFFFF;
+      outline: none;
+      transition: all var(--transition);
+      font-family: inherit;
+    }
+
+    .search-input:focus {
+      border-color: var(--elaris-royal-purple);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+    }
+
+    /* ═══════════════════════════════════════════
+       BODY LAYOUT: BANNER & FORM CARD
+    ═══════════════════════════════════════════ */
+    .classroom-content-area {
+      flex: 1;
+      padding: 12px 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      max-height: calc(100vh - 56px);
+    }
+
+    /* Dark Purple Banner Bar */
+    .public-classroom-banner {
+      background: #4A0E8F;
+      border-radius: var(--radius-card);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #FFFFFF;
+      box-shadow: 0 4px 16px rgba(91, 22, 168, 0.22);
+      flex-shrink: 0;
+    }
+
+    .btn-banner-back {
+      background: none;
+      border: none;
+      color: #FFFFFF;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      border-radius: 50%;
+      transition: background var(--transition);
+    }
+
+    .btn-banner-back:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .banner-icon-group {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .banner-title-text {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .banner-pipe-separator {
+      color: rgba(255, 255, 255, 0.45);
+      font-weight: 300;
+      margin: 0 2px;
+    }
+
+    .banner-desc-text {
+      font-size: 0.84rem;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.92);
+      letter-spacing: 0.01em;
+    }
+
+    /* ═══════════════════════════════════════════
+       FORM CARD: EXACT MATCH TO NEW REFERENCE
+    ═══════════════════════════════════════════ */
+    .create-class-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--elaris-border);
+      border-radius: var(--radius-card);
+      box-shadow: 0 4px 16px rgba(91, 22, 168, 0.06);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    /* Card Soft Lavender Header Box */
+    .card-lavender-header {
+      background: #F5EDFF;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1.5px solid #E9D5FF;
+      flex-shrink: 0;
+    }
+
+    .header-group-icon {
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--elaris-royal-purple);
+    }
+
+    .card-header-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--elaris-royal-purple);
+      letter-spacing: -0.01em;
+    }
+
+    /* Form Fields Body */
+    .card-form-body {
+      padding: 18px 28px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .form-row-item {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .form-label-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #1E0A3C;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .field-icon {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--elaris-royal-purple);
+      flex-shrink: 0;
+    }
+
+    /* Field Controls */
+    .custom-select-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .form-select, .form-input {
+      width: 100%;
+      height: 40px;
+      padding: 6px 14px;
+      border: 1.5px solid #CBD5E1;
+      border-radius: var(--radius-input);
+      font-size: 0.84rem;
+      color: #1E293B;
+      background: #FFFFFF;
+      font-family: inherit;
+      outline: none;
+      transition: all var(--transition);
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+    }
+
+    .custom-select-wrap::after {
+      content: '';
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 8px;
+      height: 8px;
+      border-right: 2px solid #64748B;
+      border-bottom: 2px solid #64748B;
+      pointer-events: none;
+      rotate: 45deg;
+      transition: border-color var(--transition);
+    }
+
+    .form-select:focus, .form-input:focus {
+      border-color: var(--elaris-royal-purple);
+      box-shadow: 0 0 0 3px rgba(91, 22, 168, 0.12);
+    }
+
+    .custom-select-wrap:focus-within::after {
+      border-color: var(--elaris-royal-purple);
+    }
+
+    /* Time Range Row */
+    .time-inputs-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .time-inputs-container .custom-select-wrap {
+      flex: 1;
+    }
+
+    .time-separator-to {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #334155;
+      padding: 0 4px;
+    }
+
+    /* Buttons Row matching exact image layout */
+    .card-buttons-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #F1F5F9;
+    }
+
+    .btn-form-cancel {
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      color: #475569;
+      border-radius: var(--radius-pill);
+      padding: 9px 38px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-form-cancel:hover {
+      background: #F1F5F9;
+      color: #0F172A;
+    }
+
+    .btn-form-submit {
+      background: linear-gradient(135deg, #4A0E8F 0%, #631FB8 45%, #7C3AED 100%);
+      border: none;
+      color: #FFFFFF;
+      border-radius: var(--radius-pill);
+      padding: 10px 36px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 3px 12px rgba(91, 22, 168, 0.28);
+      transition: all var(--transition);
+    }
+
+    .btn-form-submit:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 16px rgba(91, 22, 168, 0.38);
+    }
+
+    /* Validation Alert Box */
+    .validation-alert-box {
+      background: #FEF2F2;
+      border: 1px solid #F87171;
+      color: #991B1B;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .validation-alert-box.show {
+      display: flex;
+    }
+
+    /* ═══════════════════════════════════════════
+       CREATED CLASS DETAILS & GOOGLE MEET MODAL
+    ═══════════════════════════════════════════ */
+    .class-success-modal {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 20px;
+    }
+
+    .class-success-modal.active {
+      display: flex;
+    }
+
+    .class-success-card {
+      background: #FFFFFF;
+      width: 600px;
+      max-width: 95vw;
+      border-radius: 18px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+      overflow: hidden;
+      animation: modalFadeIn 0.2s ease-out;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .success-card-header {
+      background: linear-gradient(135deg, #15803D 0%, #16A34A 100%);
+      color: #FFFFFF;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .success-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .success-badge-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      color: #16A34A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 16px;
+    }
+
+    .success-card-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .success-card-body {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .details-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    .details-table td {
+      padding: 6px 4px;
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    .details-table td.label-col {
+      color: #64748B;
+      font-weight: 600;
+      width: 36%;
+    }
+
+    .details-table td.val-col {
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    /* Google Meet Notice Box */
+    .meet-notice-container {
+      background: #FFFBEB;
+      border: 1.5px solid #FDE68A;
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+
+    .meet-notice-heading {
+      font-weight: 800;
+      color: #92400E;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meet-notice-text {
+      color: #78350F;
+      line-height: 1.4;
+    }
+
+    .meet-action-buttons {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn-open-meet {
+      background: #15803D;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background var(--transition);
+    }
+
+    .btn-open-meet:hover {
+      background: #166534;
+    }
+
+    .btn-meet-fallback {
+      background: #FFFFFF;
+      border: 1.5px solid #D97706;
+      color: #B45309;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn-meet-fallback:hover {
+      background: #FEF3C7;
+    }
+
+    .meet-link-associate-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      width: 100%;
+    }
+
+    .input-associate-url {
+      flex: 1;
+      height: 34px;
+      padding: 4px 10px;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      outline: none;
+    }
+
+    .btn-associate-save {
+      background: var(--elaris-royal-purple);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .success-card-footer {
+      background: #F8FAFC;
+      border-top: 1px solid #E2E8F0;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .btn-modal-close {
+      background: var(--elaris-royal-purple);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 7px 20px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast-popup {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1E1B4B;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      display: none;
+      align-items: center;
+      gap: 8px;
+      z-index: 300;
+    }
+
+    .toast-popup.show {
+      display: flex;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-app">
+    <!-- Bottom left subtle swoosh flourish matching reference -->
+    <div class="bg-swoosh-bottom-left"></div>
+
+    <!-- ═══════════════════════════════════════════
+         LEFT SIDEBAR (TEACHER PORTAL MENU)
+    ═══════════════════════════════════════════ -->
+    <aside class="dashboard-sidebar" aria-label="Main Navigation">
+      <div class="sidebar-top">
+        <a href="student-dashboard.html" class="sidebar-brand" title="ELARIS Home">
+          <img src="public/assets/elaris-logo.png" alt="ELARIS - Innovation Without Exclusion" class="sidebar-brand-img" />
+        </a>
+
+        <ul class="sidebar-nav" role="menubar">
+          <li role="none">
+            <a href="student-dashboard.html" class="nav-item-link active" role="menuitem" title="Return to Dashboard">
+              <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                </svg>
+              </span>
+              <span>Dashboard</span>
+            </a>
+          </li>
+
+          <li role="none">
+            <a href="teacher-create-public-class.html" class="nav-item-link" role="menuitem">
+              <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                </svg>
+              </span>
+              <span>My Classes</span>
+            </a>
+          </li>
+
+          <li role="none">
+            <a href="student-dashboard.html#students" class="nav-item-link" role="menuitem">
+              <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </span>
+              <span>Students</span>
+            </a>
+          </li>
+
+          <li role="none">
+            <a href="student-dashboard.html#tests" class="nav-item-link" role="menuitem">
+              <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                  <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+                  <path d="M9 14l2 2 4-4"/>
+                </svg>
+              </span>
+              <span>Tests &amp; Homework</span>
+            </a>
+          </li>
+
+          <li role="none">
+            <a href="student-dashboard.html#resources" class="nav-item-link" role="menuitem">
+              <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                </svg>
+              </span>
+              <span>Resources</span>
+            </a>
+          </li>
+
+          <li role="none">
+            <a href="resume-learning-ebooks.html" class="nav-item-link" role="menuitem">
+              <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+              </span>
+              <span>E-Books</span>
+            </a>
+          </li>
+
+          <li role="none">
+            <a href="student-dashboard.html#earnings" class="nav-item-link" role="menuitem">
+              <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M14.5 9h-4.5c-.8 0-1.5.7-1.5 1.5s.7 1.5 1.5 1.5h3c.8 0 1.5.7 1.5 1.5s-.7 1.5-1.5 1.5h-4.5"/>
+                  <line x1="8" y1="9" x2="16" y2="9"/>
+                  <line x1="8" y1="12" x2="14" y2="12"/>
+                </svg>
+              </span>
+              <span>Earnings</span>
+            </a>
+          </li>
+
+          <li role="none">
+            <a href="student-dashboard.html#profile" class="nav-item-link" role="menuitem">
+              <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+              </span>
+              <span>Profile</span>
+            </a>
+          </li>
+
+          <li role="none">
+            <a href="student-settings.html" class="nav-item-link" role="menuitem">
+              <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="3"/>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+              </span>
+              <span>Settings</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- ═══════════════════════════════════════════
+         MAIN CONTENT AREA
+    ═══════════════════════════════════════════ -->
+    <main class="dashboard-main">
+      <!-- TOPBAR -->
+      <header class="dashboard-topbar">
+        <div class="topbar-left">
+          <div class="topbar-grad-cap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/>
+              <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/>
+            </svg>
+          </div>
+          <div class="teacher-portal-titles">
+            <span class="portal-title-bold">Teacher Portal</span>
+            <span class="portal-tagline">Teach &bull; Mentor &bull; Guide &bull; Collaborate</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Portals Quick Navigation -->
+          <nav class="topbar-dashboards-nav" aria-label="ELARIS Portals">
+            <span class="dashboards-nav-label">Portals:</span>
+            <a href="index.html" class="dash-top-btn" title="1. Login">1. Login</a>
+            <a href="profile-setup.html" class="dash-top-btn" title="2. Profile Setup">2. Profile Setup</a>
+            <a href="student-dashboard.html" class="dash-top-btn" title="3. Student Dashboard">3. Student Dashboard</a>
+            <a href="resume-learning-ebooks.html" class="dash-top-btn" title="4. E-Books">4. E-Books</a>
+            <a href="student-public-classroom.html" class="dash-top-btn" title="Student Public Classroom">5. Public Classroom</a>
+            <a href="teacher-create-public-class.html" class="dash-top-btn active" title="Teacher Portal: Create Public Class">6. Teacher Portal</a>
+          </nav>
+
+          <!-- Search Box -->
+          <div class="search-box">
+            <span class="search-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </span>
+            <input
+              type="search"
+              class="search-input"
+              id="topbar-search"
+              placeholder="Search students, classes, e-books..."
+              aria-label="Search students, classes, e-books"
+            />
+          </div>
+        </div>
+      </header>
+
+      <!-- SCROLLABLE PAGE CONTAINER -->
+      <div class="classroom-content-area">
+        <!-- TOP PURPLE BANNER: PUBLIC CLASSROOM -->
+        <div class="public-classroom-banner">
+          <button class="btn-banner-back" id="btn-banner-back" title="Return to Dashboard" aria-label="Go back to Dashboard">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="19" y1="12" x2="5" y2="12"/>
+              <polyline points="12 19 5 12 12 5"/>
+            </svg>
+          </button>
+
+          <span class="banner-icon-group">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+            </svg>
+          </span>
+
+          <h2 class="banner-title-text">Public Classroom</h2>
+          <span class="banner-pipe-separator">|</span>
+          <span class="banner-desc-text">Create and manage a class for multiple students</span>
+        </div>
+
+        <!-- FORM CARD: CREATE PUBLIC CLASS (EXACT MATCH TO REFERENCE) -->
+        <div class="create-class-card">
+          <!-- Card Soft Lavender Header Box -->
+          <div class="card-lavender-header">
+            <span class="header-group-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+              </svg>
+            </span>
+            <h3 class="card-header-title">Create Public Class</h3>
+          </div>
+
+          <!-- Form Body -->
+          <form class="card-form-body" id="create-class-form" novalidate>
+            <!-- Inline Validation Alert -->
+            <div class="validation-alert-box" id="val-alert" role="alert">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span id="val-alert-msg">Please fill all required fields correctly.</span>
+            </div>
+
+            <!-- ROW 1: Teacher -->
+            <div class="form-row-item">
+              <div class="form-label-wrap">
+                <span class="field-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                  </svg>
+                </span>
+                <label for="f-teacher">Teacher</label>
+              </div>
+              <div class="custom-select-wrap">
+                <select id="f-teacher" class="form-select" required>
+                  <option value="" disabled selected>Select Teacher</option>
+                  <!-- Actual teacher from project curriculum -->
+                  <option value="Ms. Anitha R">Ms. Anitha R</option>
+                  <option value="Dr. A. Ramanathan (Department of Computer Science)">Dr. A. Ramanathan (Department of Computer Science)</option>
+                  <!-- Demo options -->
+                  <option value="Prof. S. Meenakshi (Mathematics) [Demo Data]">Prof. S. Meenakshi (Mathematics) [Demo Data]</option>
+                  <option value="Dr. K. Rajesh (Electronics) [Demo Data]">Dr. K. Rajesh (Electronics) [Demo Data]</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- ROW 2: Subject -->
+            <div class="form-row-item">
+              <div class="form-label-wrap">
+                <span class="field-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                  </svg>
+                </span>
+                <label for="f-subject">Subject</label>
+              </div>
+              <div class="custom-select-wrap">
+                <select id="f-subject" class="form-select" required>
+                  <option value="" disabled selected>Select Subject</option>
+                  <!-- Actual subjects -->
+                  <option value="Data Structures">Data Structures</option>
+                  <option value="Data Structures and Algorithms">Data Structures and Algorithms</option>
+                  <option value="Discrete Mathematics">Discrete Mathematics</option>
+                  <option value="Computer Networks">Computer Networks</option>
+                  <option value="Python Programming [Demo Data]">Python Programming [Demo Data]</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- ROW 3: Class / Department -->
+            <div class="form-row-item">
+              <div class="form-label-wrap">
+                <span class="field-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                  </svg>
+                </span>
+                <label for="f-dept">Class / Department</label>
+              </div>
+              <div class="custom-select-wrap">
+                <select id="f-dept" class="form-select" required>
+                  <option value="" disabled selected>Select Class / Department</option>
+                  <option value="B.E. CSE – Semester 1">B.E. CSE &ndash; Semester 1</option>
+                  <option value="B.E. Computer Science and Engineering - 1st Year">B.E. Computer Science and Engineering - 1st Year</option>
+                  <option value="B.Tech Information Technology [Demo Data]">B.Tech Information Technology [Demo Data]</option>
+                  <option value="B.E. Electronics and Communication [Demo Data]">B.E. Electronics and Communication [Demo Data]</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- ROW 4: Class Day -->
+            <div class="form-row-item">
+              <div class="form-label-wrap">
+                <span class="field-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                    <path d="M9 16l2 2 4-4"/>
+                  </svg>
+                </span>
+                <label for="f-day">Class Day</label>
+              </div>
+              <div class="custom-select-wrap">
+                <select id="f-day" class="form-select" required>
+                  <option value="" disabled selected>Select Day(s)</option>
+                  <option value="Monday – Friday">Monday &ndash; Friday</option>
+                  <option value="Monday & Wednesday">Monday &amp; Wednesday</option>
+                  <option value="Tuesday & Thursday">Tuesday &amp; Thursday</option>
+                  <option value="Friday">Friday</option>
+                  <option value="Saturday (Weekend Special)">Saturday (Weekend Special)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- ROW 5: Class Time -->
+            <div class="form-row-item">
+              <div class="form-label-wrap">
+                <span class="field-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                </span>
+                <label>Class Time</label>
+              </div>
+              <div class="time-inputs-container">
+                <div class="custom-select-wrap">
+                  <select id="f-start-time" class="form-select" aria-label="Start Time" required>
+                    <option value="" disabled selected>Start Time</option>
+                    <option value="08:00 AM">08:00 AM</option>
+                    <option value="09:00 AM">09:00 AM</option>
+                    <option value="10:00 AM">10:00 AM</option>
+                    <option value="11:00 AM">11:00 AM</option>
+                    <option value="12:00 PM">12:00 PM</option>
+                    <option value="01:00 PM">01:00 PM</option>
+                    <option value="02:00 PM">02:00 PM</option>
+                    <option value="03:00 PM">03:00 PM</option>
+                    <option value="04:00 PM">04:00 PM</option>
+                  </select>
+                </div>
+                <span class="time-separator-to">to</span>
+                <div class="custom-select-wrap">
+                  <select id="f-end-time" class="form-select" aria-label="End Time" required>
+                    <option value="" disabled selected>End Time</option>
+                    <option value="09:00 AM">09:00 AM</option>
+                    <option value="10:00 AM">10:00 AM</option>
+                    <option value="11:00 AM">11:00 AM</option>
+                    <option value="12:00 PM">12:00 PM</option>
+                    <option value="01:00 PM">01:00 PM</option>
+                    <option value="02:00 PM">02:00 PM</option>
+                    <option value="03:00 PM">03:00 PM</option>
+                    <option value="04:00 PM">04:00 PM</option>
+                    <option value="05:00 PM">05:00 PM</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- ROW 6: Total Students (Capacity) -->
+            <div class="form-row-item">
+              <div class="form-label-wrap">
+                <span class="field-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                  </svg>
+                </span>
+                <label for="f-capacity">Total Students (Capacity)</label>
+              </div>
+              <div>
+                <input
+                  type="number"
+                  id="f-capacity"
+                  class="form-input"
+                  min="1"
+                  max="1000"
+                  placeholder="Enter maximum number of students"
+                  required
+                />
+              </div>
+            </div>
+
+            <!-- Buttons Row: Cancel and Create Public Class -->
+            <div class="card-buttons-row">
+              <button type="button" class="btn-form-cancel" id="btn-cancel">
+                Cancel
+              </button>
+
+              <button type="submit" class="btn-form-submit" id="btn-submit">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                </svg>
+                <span>Create Public Class</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       CREATED CLASS DETAILS & GOOGLE MEET MODAL
+  ═══════════════════════════════════════════ -->
+  <div class="class-success-modal" id="details-modal" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+    <div class="class-success-card">
+      <div class="success-card-header">
+        <div class="success-header-left">
+          <div class="success-badge-icon">&#10003;</div>
+          <h3 class="success-card-title" id="modal-heading">Public Class Created Successfully</h3>
+        </div>
+      </div>
+
+      <div class="success-card-body">
+        <p style="font-size: 0.84rem; color: #334155;">
+          Your public class has been created. Class details and Google Meet status:
+        </p>
+
+        <table class="details-table">
+          <tbody>
+            <tr>
+              <td class="label-col">Teacher:</td>
+              <td class="val-col" id="det-teacher">-</td>
+            </tr>
+            <tr>
+              <td class="label-col">Subject:</td>
+              <td class="val-col" id="det-subject">-</td>
+            </tr>
+            <tr>
+              <td class="label-col">Class / Department:</td>
+              <td class="val-col" id="det-dept">-</td>
+            </tr>
+            <tr>
+              <td class="label-col">Schedule:</td>
+              <td class="val-col" id="det-schedule">-</td>
+            </tr>
+            <tr>
+              <td class="label-col">Capacity:</td>
+              <td class="val-col" id="det-capacity">-</td>
+            </tr>
+            <tr>
+              <td class="label-col">Status:</td>
+              <td class="val-col" style="color:#16A34A; font-weight:800;">● Active</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Google Meet Integration Status & Actions -->
+        <div class="meet-notice-container" id="meet-notice-box">
+          <div class="meet-notice-heading">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="23 7 16 12 23 17 23 7"/>
+              <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+            </svg>
+            <span id="meet-status-title">Google Meet Integration Required</span>
+          </div>
+
+          <p class="meet-notice-text" id="meet-status-desc">
+            To automatically generate and link an authorized Google Meet session for this class, Google Workspace / Google OAuth integration (Google Sign-In with Calendar &amp; Meet API permissions) must be authorized in project settings. (ELARIS does not invent fake or unverified meeting links).
+          </p>
+
+          <div class="meet-action-buttons">
+            <!-- Open Google Meet Button (Opens configured link or meet.new manual fallback) -->
+            <button type="button" class="btn-open-meet" id="btn-open-meet-modal">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="23 7 16 12 23 17 23 7"/>
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+              </svg>
+              <span id="txt-open-meet-btn">Open Google Meet</span>
+            </button>
+
+            <!-- Optional manual fallback -->
+            <a href="https://meet.new" target="_blank" rel="noopener noreferrer" class="btn-meet-fallback" id="btn-fallback-meetnew" title="Opens meet.new in a new tab">
+              <span>↗ meet.new (Manual Meeting Fallback)</span>
+            </a>
+          </div>
+
+          <!-- Associate URL section -->
+          <div class="meet-link-associate-wrap">
+            <input
+              type="url"
+              class="input-associate-url"
+              id="input-associate-url"
+              placeholder="Paste Google Meet URL (e.g. https://meet.google.com/xyz-abcd-efg)"
+            />
+            <button type="button" class="btn-associate-save" id="btn-associate-save">
+              Link to Class
+            </button>
+          </div>
+          <span style="font-size:0.71rem; color:#92400E;">
+            * Note: <code>meet.new</code> creates a separate manual meeting under your Google account; paste its URL above to link it directly to this class.
+          </span>
+        </div>
+      </div>
+
+      <div class="success-card-footer">
+        <button type="button" class="btn-form-cancel" id="btn-modal-create-another">Create Another</button>
+        <button type="button" class="btn-modal-close" id="btn-modal-return-dashboard">Return to Dashboard</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-popup" id="toast-msg">
+    <span>Class created successfully!</span>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       CLIENT SCRIPT
+  ═══════════════════════════════════════════ -->
+  <script>
+    (function() {
+      const form = document.getElementById('create-class-form');
+      const valAlert = document.getElementById('val-alert');
+      const valAlertMsg = document.getElementById('val-alert-msg');
+      const btnBack = document.getElementById('btn-banner-back');
+      const btnCancel = document.getElementById('btn-cancel');
+
+      // Success Modal Elements
+      const detailsModal = document.getElementById('details-modal');
+      const detTeacher = document.getElementById('det-teacher');
+      const detSubject = document.getElementById('det-subject');
+      const detDept = document.getElementById('det-dept');
+      const detSchedule = document.getElementById('det-schedule');
+      const detCapacity = document.getElementById('det-capacity');
+      const btnOpenMeetModal = document.getElementById('btn-open-meet-modal');
+      const inputAssociateUrl = document.getElementById('input-associate-url');
+      const btnAssociateSave = document.getElementById('btn-associate-save');
+      const btnModalCreateAnother = document.getElementById('btn-modal-create-another');
+      const btnModalReturnDashboard = document.getElementById('btn-modal-return-dashboard');
+      const meetStatusTitle = document.getElementById('meet-status-title');
+      const meetStatusDesc = document.getElementById('meet-status-desc');
+      const txtOpenMeetBtn = document.getElementById('txt-open-meet-btn');
+
+      let currentCreatedClassId = null;
+      let configuredMeetUrl = null;
+
+      // 1. Navigation: Return to Student Dashboard
+      btnBack.addEventListener('click', () => {
+        window.location.href = 'student-dashboard.html';
+      });
+      btnCancel.addEventListener('click', () => {
+        window.location.href = 'student-dashboard.html';
+      });
+
+      // 2. Helper: Parse AM/PM time into minutes from midnight
+      function parseTimeToMinutes(tStr) {
+        if (!tStr) return 0;
+        const match = tStr.match(/(\d+):(\d+)\s*(AM|PM)/i);
+        if (!match) return 0;
+        let hrs = parseInt(match[1], 10);
+        const mins = parseInt(match[2], 10);
+        const ampm = match[3].toUpperCase();
+        if (ampm === 'PM' && hrs !== 12) hrs += 12;
+        if (ampm === 'AM' && hrs === 12) hrs = 0;
+        return hrs * 60 + mins;
+      }
+
+      function showError(msg) {
+        valAlertMsg.textContent = msg;
+        valAlert.classList.add('show');
+        valAlert.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function clearError() {
+        valAlert.classList.remove('show');
+      }
+
+      // 3. Form Submission & Validation
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearError();
+
+        const teacher = document.getElementById('f-teacher').value;
+        const subject = document.getElementById('f-subject').value;
+        const dept = document.getElementById('f-dept').value;
+        const day = document.getElementById('f-day').value;
+        const startTime = document.getElementById('f-start-time').value;
+        const endTime = document.getElementById('f-end-time').value;
+        const capacityStr = document.getElementById('f-capacity').value.trim();
+
+        // Required field validation
+        if (!teacher) return showError('Please select a Teacher.');
+        if (!subject) return showError('Please select a Subject.');
+        if (!dept) return showError('Please select a Class / Department.');
+        if (!day) return showError('Please select a Class Day.');
+        if (!startTime) return showError('Please select a Start Time.');
+        if (!endTime) return showError('Please select an End Time.');
+
+        // Capacity validation: positive number > 0
+        const capacityNum = parseInt(capacityStr, 10);
+        if (isNaN(capacityNum) || capacityNum <= 0) {
+          return showError('Total Students (Capacity) must be a positive number greater than 0.');
+        }
+
+        // Time ordering validation: end time must be after start time
+        const startMins = parseTimeToMinutes(startTime);
+        const endMins = parseTimeToMinutes(endTime);
+        if (endMins <= startMins) {
+          return showError(`Invalid Class Time: End Time (${endTime}) must be strictly after Start Time (${startTime}).`);
+        }
+
+        // Save class to server backend or local fallback
+        currentCreatedClassId = `cls-${Date.now()}`;
+        configuredMeetUrl = null;
+
+        const payload = {
+          id: currentCreatedClassId,
+          teacher,
+          subject,
+          department: dept,
+          day,
+          startTime,
+          endTime,
+          capacity: capacityNum,
+          mode: 'online',
+          meetUrl: null
+        };
+
+        try {
+          await fetch('/api/classes/public', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        } catch (err) {
+          console.warn('Backend unavailable, saving locally:', err);
+        }
+
+        // Save locally as well
+        try {
+          const list = JSON.parse(localStorage.getItem('elaris_public_classes') || '[]');
+          list.unshift(payload);
+          localStorage.setItem('elaris_public_classes', JSON.stringify(list));
+        } catch(e) {}
+
+        // Populate Success Modal
+        detTeacher.textContent = teacher;
+        detSubject.textContent = subject;
+        detDept.textContent = dept;
+        detSchedule.textContent = `${day} • ${startTime} to ${endTime}`;
+        detCapacity.textContent = `${capacityNum} Students Maximum`;
+
+        updateMeetUI();
+        detailsModal.classList.add('active');
+        showToast('Public Class Created Successfully!');
+      });
+
+      function updateMeetUI() {
+        if (configuredMeetUrl) {
+          meetStatusTitle.textContent = 'Google Meet Associated with Class';
+          meetStatusTitle.parentElement.style.color = '#15803D';
+          meetStatusDesc.innerHTML = `This class is linked to: <strong style="word-break:break-all;">${configuredMeetUrl}</strong>`;
+          txtOpenMeetBtn.textContent = 'Open Google Meet ↗';
+          inputAssociateUrl.value = configuredMeetUrl;
+        } else {
+          meetStatusTitle.textContent = 'Google Meet Integration Required';
+          meetStatusDesc.innerHTML = `
+            Google Workspace / Google Meet API integration is not yet authorized in this environment. 
+            To automatically generate and link institutional Google Meet sessions, Google OAuth 2.0 setup is required. 
+            (ELARIS does not invent fake or unverified meeting links).
+          `;
+          txtOpenMeetBtn.textContent = 'Open Google Meet (meet.new)';
+          inputAssociateUrl.value = '';
+        }
+      }
+
+      // 4. Open Google Meet Action
+      btnOpenMeetModal.addEventListener('click', () => {
+        if (configuredMeetUrl) {
+          // Open associated Meet URL
+          window.open(configuredMeetUrl, '_blank', 'noopener,noreferrer');
+        } else {
+          // If no authorized integration, clearly explain and provide meet.new as manual fallback
+          window.open('https://meet.new', '_blank', 'noopener,noreferrer');
+          showToast('Opened meet.new in a new tab. Paste the meeting URL to link it.');
+        }
+      });
+
+      // 5. Associate / Link URL
+      btnAssociateSave.addEventListener('click', async () => {
+        const url = inputAssociateUrl.value.trim();
+        if (!url || !url.startsWith('https://meet.google.com/')) {
+          alert('Please enter a valid Google Meet URL starting with https://meet.google.com/');
+          return;
+        }
+
+        configuredMeetUrl = url;
+        updateMeetUI();
+        showToast('Google Meet URL successfully linked to this class!');
+
+        // Update server
+        try {
+          await fetch('/api/classes/public-classroom/meet-url', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ meetUrl: url })
+          });
+        } catch(e) {}
+      });
+
+      btnModalCreateAnother.addEventListener('click', () => {
+        detailsModal.classList.remove('active');
+        form.reset();
+        clearError();
+      });
+
+      btnModalReturnDashboard.addEventListener('click', () => {
+        window.location.href = 'student-dashboard.html';
+      });
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast-msg');
+        toast.querySelector('span').textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2500);
+      }
+
+      // Keyboard Esc to close modal
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') detailsModal.classList.remove('active');
+      });
+    })();
+  </script>
+</body>
+</html>

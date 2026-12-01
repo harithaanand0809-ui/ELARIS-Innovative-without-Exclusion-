@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Public Classroom – Student Portal | ELARIS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --elaris-royal-purple: #5B16A8;
+      --elaris-purple-dark:   #35106F;
+      --elaris-purple-light:  #7C3AED;
+      --elaris-lavender:      #F3EEFF;
+      --elaris-lavender-subtle: #FAF8FF;
+      --elaris-border:        #EDE9FE;
+      --elaris-input-border:  #D8B4FE;
+      --elaris-orange:        #EA580C;
+      --elaris-green:         #15803D;
+      --text-primary:         #1E0A3C;
+      --text-secondary:       #475569;
+      --text-muted:           #64748B;
+      --sidebar-width:        210px;
+      --radius-card:          18px;
+      --radius-input:         10px;
+      --radius-pill:          999px;
+      --transition:           0.18s cubic-bezier(0.4, 0, 0.2, 1);
+      --font-family:          'Inter', 'Noto Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100vh;
+      max-height: 100vh;
+      overflow: hidden;
+      font-family: var(--font-family);
+      background-color: #F8F6FC;
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* TOP SWITCHER BAR FOR QUICK ACCESS */
+    .top-switcher-bar {
+      height: 30px;
+      background: #250B4E;
+      color: #EDE9FE;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      font-size: 11px;
+      font-weight: 500;
+      z-index: 50;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      flex-shrink: 0;
+    }
+
+    .switcher-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .switcher-label {
+      color: #C4B5FD;
+      font-weight: 600;
+    }
+
+    .switcher-links {
+      display: flex;
+      gap: 6px;
+    }
+
+    .switcher-link {
+      color: #DDD6FE;
+      text-decoration: none;
+      padding: 2px 7px;
+      border-radius: 4px;
+      transition: background 0.15s;
+    }
+
+    .switcher-link:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #FFFFFF;
+    }
+
+    .switcher-link.active {
+      background: #7C3AED;
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    /* APP WRAPPER & BACKGROUND DECORATIONS */
+    .dashboard-app {
+      display: flex;
+      height: calc(100vh - 30px);
+      max-height: calc(100vh - 30px);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bg-swoosh-bottom-left {
+      position: absolute;
+      bottom: -60px;
+      left: -60px;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.3) 0%, rgba(234, 88, 12, 0.22) 45%, rgba(243, 238, 255, 0) 70%);
+      pointer-events: none;
+      z-index: 1;
+      border-radius: 50%;
+    }
+
+    /* ═══════════════════════════════════════════
+       LEFT SIDEBAR (STUDENT PORTAL MENU)
+    ═══════════════════════════════════════════ */
+    .dashboard-sidebar {
+      width: var(--sidebar-width);
+      background: #FFFFFF;
+      border-right: 1.5px solid var(--elaris-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px 10px 14px;
+      flex-shrink: 0;
+      height: 100%;
+      overflow: hidden;
+      z-index: 20;
+    }
+
+    .sidebar-top {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      padding: 2px 6px;
+      text-decoration: none;
+    }
+
+    .sidebar-brand-img {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* STUDENT PORTAL TOP PILL */
+    .sidebar-portal-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, #7C18D4 0%, #5B16A8 100%);
+      color: #FFFFFF;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(91, 22, 168, 0.25);
+    }
+
+    .sidebar-portal-pill svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      list-style: none;
+    }
+
+    .nav-item-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all var(--transition);
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .nav-item-link:hover {
+      background: var(--elaris-lavender);
+      color: var(--elaris-royal-purple);
+      transform: translateX(2px);
+    }
+
+    .nav-item-link.active {
+      background: var(--elaris-royal-purple);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(91, 22, 168, 0.28);
+    }
+
+    .nav-item-link.active svg {
+      color: #FFFFFF;
+    }
+
+    .nav-icon {
+      width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* ═══════════════════════════════════════════
+       MAIN CONTENT CONTAINER
+    ═══════════════════════════════════════════ */
+    .dashboard-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* ═══════════════════════════════════════════
+       TOPBAR (STUDENT PORTAL HEADER)
+    ═══════════════════════════════════════════ */
+    .dashboard-topbar {
+      height: 56px;
+      background: #FFFFFF;
+      border-bottom: 1.5px solid var(--elaris-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px 0 20px;
+      flex-shrink: 0;
+      z-index: 30;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .topbar-grad-cap {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #F3EEFF;
+      color: var(--elaris-royal-purple);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .topbar-grad-cap svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .topbar-heading-group {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .topbar-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--elaris-royal-purple);
+      letter-spacing: -0.2px;
+    }
+
+    .topbar-subtitle {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .topbar-search-form {
+      flex: 1;
+      max-width: 440px;
+      margin: 0 24px;
+      position: relative;
+    }
+
+    .search-input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      color: #94A3B8;
+      width: 16px;
+      height: 16px;
+      pointer-events: none;
+    }
+
+    .topbar-search-input {
+      width: 100%;
+      height: 36px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: var(--radius-pill);
+      padding: 0 16px 0 38px;
+      font-size: 0.84rem;
+      color: var(--text-primary);
+      outline: none;
+      transition: all var(--transition);
+      font-family: inherit;
+    }
+
+    .topbar-search-input:focus {
+      background: #FFFFFF;
+      border-color: var(--elaris-royal-purple);
+      box-shadow: 0 0 0 3px rgba(91, 22, 168, 0.12);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .topbar-btn-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #475569;
+      cursor: pointer;
+      position: relative;
+      transition: all var(--transition);
+    }
+
+    .topbar-btn-icon:hover {
+      background: #EDE9FE;
+      color: var(--elaris-royal-purple);
+    }
+
+    .notification-dot {
+      position: absolute;
+      top: 6px;
+      right: 7px;
+      width: 7px;
+      height: 7px;
+      background: #EA580C;
+      border-radius: 50%;
+      border: 1.5px solid #FFFFFF;
+    }
+
+    .user-profile-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 3px 8px 3px 4px;
+      border-radius: var(--radius-pill);
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      cursor: pointer;
+    }
+
+    .user-avatar-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--elaris-royal-purple);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    /* ═══════════════════════════════════════════
+       PAGE CONTENT AREA
+    ═══════════════════════════════════════════ */
+    .page-content-wrapper {
+      flex: 1;
+      padding: 12px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow: hidden;
+      height: calc(100% - 56px);
+    }
+
+    /* ═══════════════════════════════════════════
+       TITLE BANNER (PUBLIC CLASSROOM BANNER)
+    ═══════════════════════════════════════════ */
+    .portal-banner {
+      background: linear-gradient(90deg, #5B16A8 0%, #6817B8 100%);
+      border-radius: 12px;
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(91, 22, 168, 0.25);
+      flex-shrink: 0;
+    }
+
+    .banner-back-btn {
+      background: transparent;
+      border: none;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin-right: 14px;
+      padding: 4px;
+      border-radius: 6px;
+      transition: background var(--transition);
+      text-decoration: none;
+    }
+
+    .banner-back-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .banner-back-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .banner-content {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .banner-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .banner-icon svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    .banner-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+
+    .banner-divider {
+      color: rgba(255, 255, 255, 0.45);
+      font-weight: 300;
+      margin: 0 4px;
+    }
+
+    .banner-subtitle {
+      font-size: 0.82rem;
+      color: #DDD6FE;
+      font-weight: 500;
+    }
+
+    /* ═══════════════════════════════════════════
+       MAIN WHITE CARD WITH CENTERED HERO
+    ═══════════════════════════════════════════ */
+    .portal-main-card {
+      background: #FFFFFF;
+      border: 1px solid var(--elaris-border);
+      border-radius: var(--radius-card);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 30px;
+      box-shadow: 0 6px 20px rgba(91, 22, 168, 0.05);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Center illustration */
+    .hero-illustration-wrapper {
+      max-width: 320px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .hero-illustration-img {
+      max-width: 100%;
+      height: auto;
+      max-height: 210px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 16px rgba(91, 22, 168, 0.15));
+    }
+
+    .hero-heading {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--elaris-royal-purple);
+      margin-top: 6px;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+      text-align: center;
+    }
+
+    .hero-description {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      max-width: 530px;
+      text-align: center;
+      line-height: 1.45;
+      margin-bottom: 24px;
+    }
+
+    /* EXPLORE CLASSES BUTTON */
+    .btn-explore-classes {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #7C18D4 0%, #520F9B 100%);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 1.08rem;
+      font-weight: 700;
+      padding: 13px 40px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 8px 22px rgba(91, 22, 168, 0.38);
+      transition: all var(--transition);
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-explore-classes:hover {
+      background: linear-gradient(135deg, #8B25E6 0%, #5E14AD 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(91, 22, 168, 0.45);
+    }
+
+    .btn-explore-classes:active {
+      transform: translateY(0);
+      box-shadow: 0 4px 12px rgba(91, 22, 168, 0.3);
+    }
+
+    .btn-explore-classes svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    /* QUICK STATS PILL AT BOTTOM */
+    .hero-meta-badge {
+      margin-top: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #F5F3FF;
+      border: 1px solid #DDD6FE;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      color: #6D28D9;
+      font-weight: 600;
+    }
+
+    .meta-pulse-dot {
+      width: 7px;
+      height: 7px;
+      background: #10B981;
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    /* RESPONSIVE GUARDS */
+    @media (max-width: 900px) {
+      .hero-heading { font-size: 1.7rem; }
+      .hero-description { font-size: 0.95rem; }
+      .hero-illustration-img { max-height: 160px; }
+      .dashboard-sidebar { width: 180px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP SWITCHER BAR -->
+  <header class="top-switcher-bar">
+    <div class="switcher-left">
+      <span class="switcher-label">ELARIS Demo Navigation:</span>
+      <nav class="switcher-links">
+        <a href="index.html" class="switcher-link">1. Dashboard 1</a>
+        <a href="profile-setup.html" class="switcher-link">2. Dashboard 2</a>
+        <a href="student-dashboard.html" class="switcher-link">3. Dashboard 3</a>
+        <a href="resume-learning-ebooks.html" class="switcher-link">4. Resume Learning</a>
+        <a href="student-public-classroom.html" class="switcher-link active">5. Public Classroom (Student)</a>
+        <a href="teacher-create-public-class.html" class="switcher-link">6. Teacher Portal</a>
+      </nav>
+    </div>
+    <div>
+      <span style="color:#A78BFA; font-size: 10px;">Single-screen optimized &bull; Connected to Teacher Backend</span>
+    </div>
+  </header>
+
+  <!-- APP WRAPPER -->
+  <div class="dashboard-app">
+    <!-- Subtle Background Corner Glow -->
+    <div class="bg-swoosh-bottom-left" aria-hidden="true"></div>
+
+    <!-- ═══════════════════════════════════════════
+         SIDEBAR NAVIGATION (STUDENT PORTAL)
+    ═══════════════════════════════════════════ -->
+    <aside class="dashboard-sidebar">
+      <div class="sidebar-top">
+        <!-- Logo -->
+        <a href="student-dashboard.html" class="sidebar-brand" title="ELARIS Home">
+          <img src="public/assets/elaris-logo.png" alt="ELARIS Innovation Without Exclusion" class="sidebar-brand-img" />
+        </a>
+
+        <!-- Student Portal Badge Pill -->
+        <div class="sidebar-portal-pill">
+          <svg viewBox="0 0 24 24"><path d="M12 3L1 9L12 15L21 10.09V17H23V9M5 13.18V17.18L12 21L19 17.18V13.18L12 17L5 13.18Z"/></svg>
+          <span>Student Portal</span>
+        </div>
+
+        <!-- Navigation Links matching reference -->
+        <ul class="sidebar-nav">
+          <li>
+            <a href="student-dashboard.html" class="nav-item-link" title="Dashboard">
+              <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+              </span>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="student-public-classroom.html" class="nav-item-link active" title="Public Classroom">
+              <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+              </span>
+              <span>Public Classroom</span>
+            </a>
+          </li>
+          <li>
+            <a href="explore-classes.html" class="nav-item-link" title="My Classes">
+              <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
+              </span>
+              <span>My Classes</span>
+            </a>
+          </li>
+          <li>
+            <a href="student-dashboard.html" class="nav-item-link" title="Live Sessions">
+              <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+              </span>
+              <span>Live Sessions</span>
+            </a>
+          </li>
+          <li>
+            <a href="student-dashboard.html" class="nav-item-link" title="Resources">
+              <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12z"/></svg>
+              </span>
+              <span>Resources</span>
+            </a>
+          </li>
+          <li>
+            <a href="resume-learning-ebooks.html" class="nav-item-link" title="E-Books">
+              <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12z"/></svg>
+              </span>
+              <span>E-Books</span>
+            </a>
+          </li>
+          <li>
+            <a href="student-dashboard.html" class="nav-item-link" title="Scholarships">
+              <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9L12 15L21 10.09V17H23V9M5 13.18V17.18L12 21L19 17.18V13.18L12 17L5 13.18Z"/></svg>
+              </span>
+              <span>Scholarships</span>
+            </a>
+          </li>
+          <li>
+            <a href="profile-setup.html" class="nav-item-link" title="Profile">
+              <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+              </span>
+              <span>Profile</span>
+            </a>
+          </li>
+          <li>
+            <a href="student-settings.html" class="nav-item-link" title="Settings">
+              <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+              </span>
+              <span>Settings</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- ═══════════════════════════════════════════
+         MAIN CONTENT AREA
+    ═══════════════════════════════════════════ -->
+    <main class="dashboard-main">
+      <!-- Topbar Header -->
+      <header class="dashboard-topbar">
+        <div class="topbar-left">
+          <div class="topbar-grad-cap" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3L1 9L12 15L21 10.09V17H23V9M5 13.18V17.18L12 21L19 17.18V13.18L12 17L5 13.18Z"/></svg>
+          </div>
+          <div class="topbar-heading-group">
+            <div class="topbar-title">Student Portal</div>
+            <div class="topbar-subtitle">Learn &bull; Attend &bull; Practice &bull; Grow</div>
+          </div>
+        </div>
+
+        <!-- Search Form -->
+        <form class="topbar-search-form" onsubmit="event.preventDefault(); window.location.href='explore-classes.html?q=' + encodeURIComponent(document.getElementById('topSearchInput').value);">
+          <div class="search-input-wrapper">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="topSearchInput" class="topbar-search-input" placeholder="Search classes, subjects..." aria-label="Search classes, subjects" />
+          </div>
+        </form>
+
+        <div class="topbar-right">
+          <button class="topbar-btn-icon" title="Notifications" aria-label="Notifications">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/></svg>
+            <span class="notification-dot"></span>
+          </button>
+          <div class="user-profile-badge" title="Student Profile" onclick="window.location.href='profile-setup.html'">
+            <div class="user-avatar-circle">S</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Content Wrapper -->
+      <section class="page-content-wrapper">
+        <!-- Top Title Banner -->
+        <div class="portal-banner">
+          <a href="student-dashboard.html" class="banner-back-btn" title="Back to Dashboard" aria-label="Back to Dashboard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          </a>
+          <div class="banner-content">
+            <div class="banner-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+            </div>
+            <h2 class="banner-title">Public Classroom</h2>
+            <span class="banner-divider">|</span>
+            <span class="banner-subtitle">Join open classes, learn from expert mentors</span>
+          </div>
+        </div>
+
+        <!-- Main Card With Center Graphic & CTA Matching Reference Image -->
+        <div class="portal-main-card">
+          <div class="hero-illustration-wrapper">
+            <img src="public/assets/student-public-classroom-illustration.png" alt="Public Classroom Illustration" class="hero-illustration-img" id="heroIllustrationImg" onerror="this.src='public/assets/campus-animation.gif'" />
+          </div>
+
+          <h1 class="hero-heading">Public Classroom</h1>
+
+          <p class="hero-description">
+            Explore open classes, learn new skills and join classes from expert mentors.
+          </p>
+
+          <a href="explore-classes.html" class="btn-explore-classes" id="btnExploreClasses" title="Explore All Public Classes">
+            <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+            <span>Explore Classes</span>
+          </a>
+
+          <div class="hero-meta-badge" id="liveSyncStatus">
+            <span class="meta-pulse-dot"></span>
+            <span id="activeClassCountText">Checking active teacher classes...</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Live query backend to display verified active classes count
+    async function checkActiveClasses() {
+      try {
+        const res = await fetch('/api/classes/public');
+        if (res.ok) {
+          const data = await res.json();
+          const count = (data.classes && data.classes.length) || 0;
+          document.getElementById('activeClassCountText').textContent = 
+            count === 1 ? '1 Active Public Class Ready to Join' : `${count} Active Public Classes Ready to Join`;
+        }
+      } catch (e) {
+        document.getElementById('activeClassCountText').textContent = 'Public Classes Online';
+      }
+    }
+    checkActiveClasses();
+  </script>
+</body>
+</html>

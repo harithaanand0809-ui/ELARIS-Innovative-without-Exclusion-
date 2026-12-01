@@ -1,0 +1,335 @@
+<USER_REQUEST>
+# ELARIS – DEVELOP TEACHER CERTIFICATE MANAGEMENT & CONNECT IT TO STUDENT PORTAL E-CERTIFICATES
+
+## Main Objective
+
+Develop the existing **Achievements, Certificates & Merit Engine** in the Teacher Portal and integrate it with the existing Student Portal's **E-Certificates** module.
+
+The attached screenshot is the design reference for the Teacher Portal certificate management interface.
+
+The complete workflow must function with the existing ELARIS backend, MongoDB database, teacher accounts, student accounts, classroom records, assessment records, and Student Portal.
+
+This must be a fully functional certificate management system, not just a UI design.
+
+## 1. Teacher Portal – Certificate Management Interface
+
+Preserve the existing modal design and improve its functionality.
+
+### A. Select Classroom
+
+Provide a dropdown populated dynamically with classrooms belonging to the authenticated teacher.
+
+When a classroom is selected:
+- Load its actual enrolled students.
+- Load the classroom's attendance records.
+- Load assessment results.
+- Load course or learning completion records, where available.
+- Load existing certificate records.
+- Identify students who satisfy the configured eligibility criteria.
+
+Do not show students from classrooms that the teacher is not authorized to manage.
+
+### B. Certificate Eligibility Criteria
+
+Preserve the existing fields:
+
+- Minimum Attendance (%)
+- Minimum Assessment Score (%)
+- Minimum Completion Rate (%)
+- Enable Top 1–5 Merits
+- Auto Issue When Qualified
+- Save Certificate Rules
+
+Requirements:
+
+1. Validate all percentage values between 0 and 100.
+2. Save rules against the selected classroom and certificate type in MongoDB.
+3. Allow teachers to update previously saved rules.
+4. Load saved rules whenever the teacher reopens the modal.
+5. Apply the rules only to the selected classroom.
+6. Do not create certificates simply because rules were saved.
+
+### C. Eligibility Calculation
+
+Calculate student eligibility using actual records.
+
+For each student, evaluate:
+- Attendance percentage.
+- Assessment score percentage.
+- Learning completion percentage.
+- Any additional configured requirements.
+
+Display eligible and ineligible students with clear reasons.
+
+For example:
+- Eligible: All configured requirements satisfied.
+- Ineligible: Attendance below the required percentage.
+- Ineligible: Assessment score below the required percentage.
+- Ineligible: Course completion below the required percentage.
+- Pending: Required records are not yet available.
+
+Never treat missing data as 100% or automatically qualify students.
+
+### D. Top 1–5 Merit Selection
+
+When Enable Top 1–5 Merits is activated:
+
+- Calculate rankings using actual finalized assessment results.
+- Apply a clearly defined ranking method.
+- Display the top five eligible students.
+- Assign Gold, Silver, Bronze, and Merit distinctions according to the configured merit policy.
+- Define a consistent tie-breaking policy.
+- Do not rank students with incomplete or unverified assessment records.
+- Do not issue duplicate merit certificates.
+
+For private classrooms, do not automatically apply public-classroom ranking rules unless the teacher explicitly enables the merit option.
+
+### E. Faculty Certificate Recommendation
+
+Preserve the existing fields:
+
+- Select Eligible Student
+- Achievement Title
+- Faculty Recommendation Reason
+- Submit Recommendation
+
+Workflow:
+
+1. Populate the student dropdown with eligible students from the selected classroom.
+2. Allow the teacher to enter an achievement title.
+3. Require a meaningful recommendation reason.
+4. Save the recommendation in MongoDB.
+5. Record teacher ID, student ID, classroom ID, submission date, and status.
+6. Show the recommendation status to the teacher.
+7. Notify the authorized reviewer if approval is required.
+
+Recommendation submission must not automatically issue a certificate unless the configured approval policy explicitly permits it.
+
+## 2. Certificate Generation and Issuance
+
+Provide certificate generation for genuine achievements and qualifying activities.
+
+Support:
+- Course Completion Certificate.
+- Academic Excellence Certificate.
+- Merit Certificate.
+- Attendance Achievement Certificate.
+- Participation Certificate.
+- Special Achievement Certificate.
+
+Each certificate must contain:
+- ELARIS branding.
+- Student's verified name.
+- Certificate title.
+- Achievement description.
+- Classroom or course name.
+- Issuing organization or teacher.
+- Issue date.
+- Unique certificate ID.
+- QR code for verification.
+- Authorized digital signature or issuer details.
+
+Generate a professional downloadable PDF.
+
+Use a unique certificate identifier and prevent duplicate issuance for the same student and achievement.
+
+## 3. Approval and Issuance Workflow
+
+Implement the following actual workflow:
+
+<escape>Teacher selects classroom → Saves eligibility rules → System calculates eligibility → Teacher reviews eligible students → Teacher recommends or selects students → Authorized approval, if required → Certificate generated → Certificate published to Student Portal.</escape>
+
+Support two issuance modes:
+
+**Manual issuance**
+- Teacher reviews eligible students.
+- Teacher selects the students.
+- Teacher submits the issuance request.
+- Authorized approval takes place if required.
+- Certificate is generated and published after approval.
+
+**Automatic issuance**
+- Available only when Auto Issue When Qualified is enabled.
+- Recheck actual eligibility on the backend.
+- Apply the configured approval policy.
+- Generate certificates only when all required conditions are satisfied.
+- Record the issuance event and notify the student.
+
+Never bypass required administrative approval.
+
+## 4. Student Portal – E-Certificates Integration
+
+This is the most important integration requirement.
+
+Connect certificate issuance to the existing Student Portal's **E-Certificates** module.
+
+When a certificate is successfully issued:
+
+1. Save the certificate record in MongoDB.
+2. Associate it with the correct authenticated student ID.
+3. Associate it with the issuing teacher and classroom.
+4. Store the generated PDF securely.
+5. Publish the certificate to that student's E-Certificates list.
+6. Make it available for viewing and downloading.
+7. Send a Student Portal notification.
+
+The Student Portal must fetch certificates from the backend using the authenticated student's ID.
+
+### Student Portal E-Certificates Display
+
+Display certificate cards containing:
+
+- Certificate title.
+- Achievement or course name.
+- Issuing teacher or organization.
+- Classroom or course.
+- Issue date.
+- Certificate ID.
+- Verification status.
+- View Certificate action.
+- Download PDF action.
+- QR Verification action.
+
+Provide filters:
+- All Certificates.
+- Academic Excellence.
+- Merit Certificates.
+- Course Completion.
+- Participation.
+- Special Achievements.
+
+If the student has not received any certificates, show:
+
+"No Certificates Yet"
+
+"Your earned certificates will appear here once they are officially issued."
+
+Do not show sample or fabricated certificates.
+
+## 5. Real-Time Student Portal Updates
+
+When a certificate is issued:
+
+- Update the student's E-Certificates list.
+- Create a notification for the correct student.
+- Update the certificate count dynamically.
+- Use the existing Socket.IO or notification infrastructure if available.
+- Otherwise, refresh the Student Portal data through the existing API.
+
+Do not require the teacher to manually send a certificate to the student.
+
+The certificate must become available automatically after successful issuance.
+
+## 6. MongoDB Data Management
+
+Inspect the existing certificate models before implementing anything.
+
+Reuse and extend existing models where appropriate.
+
+Each issued certificate should have a reliable association with:
+
+- certificateId
+- studentId
+- teacherId
+- classroomId
+- certificateType
+- achievementTitle
+- eligibilityRuleId
+- issueDate
+- approvalStatus
+- issuanceStatus
+- pdfStorageLocation
+- verificationCode
+- createdAt
+- updatedAt
+
+Use appropriate database indexes and duplicate-prevention rules.
+
+Important:
+- One authoritative certificate record per qualifying student and achievement.
+- Prevent duplicate issuance on repeated API requests.
+- Make issuance operations idempotent.
+- Preserve existing legitimate certificate records.
+- Do not create duplicate collections or parallel certificate systems.
+
+## 7. Certificate Verification
+
+Provide a public certificate verification page using the unique certificate ID or QR code.
+
+Display:
+- Valid or revoked status.
+- Student name as permitted by the verification policy.
+- Certificate title.
+- Issuing organization.
+- Issue date.
+- Certificate ID.
+
+Never expose private student information.
+
+Allow authorized administrators to revoke or correct certificates with an audit record.
+
+## 8. Notifications
+
+Notify students when:
+- A certificate is issued.
+- A certificate is approved.
+- A certificate is rejected, where applicable.
+- A certificate is revoked.
+
+Notify teachers when:
+- A recommendation is submitted.
+- Approval is granted or rejected.
+- Automatic issuance succeeds or fails.
+
+Use the existing ELARIS notification system.
+
+## 9. Security and Permissions
+
+- Teachers may manage certificates only for their authorized classrooms.
+- Students may view only their own certificates.
+- Administrators may review and approve according to their permissions.
+- Certificate issuance must be validated on the server.
+- Never trust eligibility values submitted directly by the frontend.
+- Secure PDF storage and download access.
+- Record issuance, approval, correction, and revocation actions.
+
+## 10. Preserve Existing Features
+
+- Inspect the existing Teacher Portal certificate module and Student Portal E-Certificates module first.
+- Reuse existing routes, APIs, components, models, and notification infrastructure.
+- Do not create duplicate certificate modules.
+- Do not redesign unrelated Teacher Portal or Student Portal features.
+- Preserve existing student and teacher records.
+- Do not use dummy students, certificates, marks, or attendance.
+- Maintain the existing ELARIS purple-and-white design.
+- Keep the modal vertically scrollable if its content exceeds the available height.
+
+## 11. End-to-End Testing
+
+Test the complete workflow using actual test accounts and controlled test records:
+
+1. Teacher selects an authorized classroom.
+2. Actual enrolled students load.
+3. Eligibility rules are saved.
+4. Eligibility is calculated from real records.
+5. Eligible students are displayed correctly.
+6. Teacher submits a recommendation or issuance request.
+7. Required approval is completed.
+8. Certificate PDF is generated.
+9. Certificate record is saved in MongoDB.
+10. Certificate appears in the correct student's Student Portal E-Certificates module.
+11. Student can view and download the PDF.
+12. QR verification works.
+13. Duplicate issuance is prevented.
+14. Unauthorized students cannot access another student's certificate.
+
+Do not mark the task complete after building only the Teacher Portal modal.
+
+**The integration is complete only when a certificate issued through the Teacher Portal is successfully visible and downloadable in the correct student's Student Portal account.**
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-28T09:40:35+05:30.
+
+The user's current state is as follows:
+Active Document: user is viewing tab agent-tab-2 (http://localhost:3000/teacher/dashboard, "ELARIS – Inclusive Educational Platform | Innovation Without Exclusion") (LANGUAGE_UNSPECIFIED)
+</ADDITIONAL_METADATA>

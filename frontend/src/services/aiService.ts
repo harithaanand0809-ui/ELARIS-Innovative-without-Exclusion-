@@ -70,14 +70,21 @@ export const aiService = {
     audioText?: string;
     chatId?: string;
   }): Promise<SendMessageResponse> => {
+    const isReturning = typeof window !== 'undefined' && window.location.pathname.includes('returning-learner');
+    const portalHeader = isReturning ? 'returning_learner' : 'student';
+
     if (data.image) {
       const formData = new FormData();
       formData.append('text', data.text);
       formData.append('image', data.image);
+      formData.append('portalType', portalHeader);
       if (data.chatId) formData.append('chatId', data.chatId);
       if (data.audioText) formData.append('audioText', data.audioText);
       const res = await api.post('/ai/chat', formData, {
-        headers: { 'Content-Type': 'multipart/form-data' },
+        headers: {
+          'Content-Type': 'multipart/form-data',
+          'x-portal-type': portalHeader
+        },
         timeout: 60000,
       });
       return res.data;
@@ -90,8 +97,12 @@ export const aiService = {
           imageMimeType: data.imageMimeType,
           audioText: data.audioText,
           chatId: data.chatId,
+          portalType: portalHeader,
         },
         {
+          headers: {
+            'x-portal-type': portalHeader
+          },
           timeout: 60000,
         }
       );
@@ -142,9 +153,13 @@ export const aiService = {
       } catch (e) {}
     }
 
+    const isReturning = typeof window !== 'undefined' && window.location.pathname.includes('returning-learner');
+    const portalHeader = isReturning ? 'returning_learner' : 'student';
+
     const headers: Record<string, string> = {
       'x-student-id': uid,
       'x-user-id': uid,
+      'x-portal-type': portalHeader,
     };
     if (token) {
       headers.Authorization = `Bearer ${token}`;
@@ -155,6 +170,7 @@ export const aiService = {
       const formData = new FormData();
       formData.append('text', data.text);
       formData.append('image', data.image);
+      formData.append('portalType', portalHeader);
       if (data.chatId) formData.append('chatId', data.chatId);
       body = formData;
     } else {
@@ -162,6 +178,7 @@ export const aiService = {
       body = JSON.stringify({
         text: data.text,
         chatId: data.chatId,
+        portalType: portalHeader,
       });
     }
 

@@ -112,13 +112,27 @@ function generateCertificateNumber(category) {
 // GET /api/student/certificates
 exports.getStudentCertificates = async (req, res) => {
   try {
-    const studentId = getStudentId(req);
-    if (!studentId) {
+    const rawId = getStudentId(req);
+    if (!rawId) {
       return res.status(400).json({ error: 'Student ID not resolved.' });
     }
 
+    const User = require('../models/User');
+    const user = await User.findOne({
+      $or: [{ userId: rawId }, { studentId: rawId }, { portalLearnerId: rawId }, { email: rawId }]
+    });
+
+    const ids = new Set([rawId]);
+    if (user) {
+      if (user.userId) ids.add(user.userId);
+      if (user.studentId) ids.add(user.studentId);
+      if (user.portalLearnerId) ids.add(user.portalLearnerId);
+    }
+    if (req.headers['x-student-id']) ids.add(req.headers['x-student-id']);
+    if (req.query.studentId) ids.add(req.query.studentId);
+
     const { category, search, sort } = req.query;
-    const filter = { studentId };
+    const filter = { studentId: { $in: Array.from(ids) } };
 
     if (category && category !== 'ALL') {
       if (category === 'MERIT') {
@@ -178,7 +192,7 @@ exports.getStudentCertificates = async (req, res) => {
     const certificates = await query.exec();
 
     // Calculate dynamic stats for authenticated student
-    const allStudentCerts = await Certificate.find({ studentId });
+    const allStudentCerts = await Certificate.find({ studentId: { $in: Array.from(ids) } });
     const allSkills = new Set();
     let totalScore = 0;
     let scoredCount = 0;
@@ -204,7 +218,7 @@ exports.getStudentCertificates = async (req, res) => {
 
     const stats = {
       totalCertificates: allStudentCerts.length,
-      validCertificates: allStudentCerts.filter(c => c.status === 'VALID' || c.verificationStatus === 'Valid').length,
+      validCertificates: allStudentCerts.filter(c => c.verificationStatus === 'Valid' && c.status !== 'REVOKED' && c.status !== 'Revoked').length,
       goldCount,
       silverCount,
       bronzeCount,
@@ -236,6 +250,31 @@ exports.downloadCertificatePdf = async (req, res) => {
 
     if (!cert) {
       return res.status(404).json({ error: 'Certificate not found in registry.' });
+    }
+
+    if (cert.verificationStatus === 'Revoked') {
+      return res.status(403).json({ error: 'This certificate has been revoked and cannot be downloaded.' });
+    }
+
+    // Ownership check: learners can download only their own certificates
+    let requestingUser = req.user;
+    if (!requestingUser && req.headers.authorization) {
+      try {
+        const { verifyAccessToken } = require('../utils/auth');
+        const token = req.headers.authorization.split(' ')[1];
+        requestingUser = verifyAccessToken(token);
+      } catch (e) {}
+    }
+    if (requestingUser && ['student', 'returning_learner', 'skill_learner', 'isl_student'].includes(requestingUser.role)) {
+      const allowedIds = new Set([
+        requestingUser.userId,
+        requestingUser.studentId,
+        requestingUser.portalLearnerId,
+        req.headers['x-student-id']
+      ].filter(Boolean));
+      if (!allowedIds.has(cert.studentId)) {
+        return res.status(403).json({ error: 'Unauthorized: You may only download certificates issued directly to your account.' });
+      }
     }
 
     const pdfRes = await generateCertificatePdf(cert);

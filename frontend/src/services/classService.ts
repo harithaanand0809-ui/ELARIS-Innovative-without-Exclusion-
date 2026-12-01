@@ -125,6 +125,50 @@ export const classService = {
     return res.data;
   },
 
+  // Student Public Classroom Enrollment Requests (Returning Learner)
+  async getMyEnrollmentRequests(studentId?: string): Promise<any[]> {
+    try {
+      const res = await api.get<{ success: boolean; requests: any[] }>('/classes/my-requests', {
+        params: studentId ? { studentId } : {},
+      });
+      return res.data?.requests || [];
+    } catch (e) {
+      try {
+        const fallback = await api.get<{ success: boolean; requests: any[] }>('/teacher/student-requests/my-requests', {
+          params: studentId ? { studentId } : {},
+        });
+        return fallback.data?.requests || [];
+      } catch (err) {
+        console.warn('Failed to fetch enrollment requests:', err);
+        return [];
+      }
+    }
+  },
+
+  async submitPublicClassRequest(payload: {
+    classroomId: string;
+    studentId: string;
+    studentName: string;
+    studentEmail?: string;
+    notes?: string;
+  }): Promise<{ success: boolean; message?: string; error?: string; data?: any }> {
+    try {
+      const res = await api.post('/teacher/student-requests/submit', {
+        ...payload,
+        classroomType: 'PUBLIC',
+      });
+      return res.data;
+    } catch (err: any) {
+      const errData = err.response?.data;
+      throw new Error(errData?.error || errData?.message || 'Failed to submit enrollment request');
+    }
+  },
+
+  async cancelEnrollmentRequest(requestId: string): Promise<{ success: boolean; message?: string }> {
+    const res = await api.delete(`/teacher/student-requests/${requestId}/cancel`);
+    return res.data;
+  },
+
   // ---------------------------------------------------------
   // TEACHER CERTIFICATE RULES & CANDIDATES
   // ---------------------------------------------------------

@@ -28,8 +28,11 @@ router.get('/profile', studentController.getProfile);
 router.put('/profile', studentController.updateProfile);
 router.get('/dashboard-summary', studentController.getDashboardSummary);
 
-// 2. Private Classrooms
+// 2. Classrooms (Tutor-Based Public & Private)
 router.get('/private-classrooms', studentController.getPrivateClassrooms);
+router.get('/private-classroom/schedules', require('../controllers/tutorController').getStudentPrivateClassSchedules);
+router.get('/public-classroom/schedules', require('../controllers/tutorController').getStudentPublicClassSchedules);
+router.post('/public-classroom/join/:classId', require('../controllers/tutorController').validateAndJoinPublicClass);
 router.post('/private-classrooms/join-code', studentController.joinPrivateClassroom);
 
 // 3. Tutors

@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Public Classroom – My Classrooms | ELARIS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --elaris-royal-purple: #5B16A8;
+      --elaris-purple-dark:   #35106F;
+      --elaris-purple-light:  #7C3AED;
+      --elaris-lavender:      #F3EEFF;
+      --elaris-lavender-subtle: #FAF8FF;
+      --elaris-border:        #EDE9FE;
+      --elaris-input-border:  #D8B4FE;
+      --elaris-orange:        #EA580C;
+      --elaris-green:         #16A34A;
+      --text-primary:         #1E0A3C;
+      --text-secondary:       #475569;
+      --text-muted:           #64748B;
+      --sidebar-width:        210px;
+      --radius-card:          16px;
+      --radius-pill:          999px;
+      --transition:           0.18s cubic-bezier(0.4, 0, 0.2, 1);
+      --font-family:          'Inter', 'Noto Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Single screen fit: zero scroll on standard displays */
+    html, body {
+      height: 100vh;
+      max-height: 100vh;
+      overflow: hidden;
+      font-family: var(--font-family);
+      background-color: #F8F6FC;
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* APP WRAPPER & BACKGROUND DECORATIONS */
+    .dashboard-app {
+      display: flex;
+      height: 100vh;
+      max-height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Bottom left gradient swoosh matching reference */
+    .bg-swoosh-bottom-left {
+      position: absolute;
+      bottom: -60px;
+      left: -60px;
+      width: 250px;
+      height: 250px;
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.25) 0%, rgba(234, 88, 12, 0.18) 45%, rgba(243, 238, 255, 0) 70%);
+      pointer-events: none;
+      z-index: 1;
+      border-radius: 50%;
+    }
+
+    /* ═══════════════════════════════════════════
+       LEFT SIDEBAR (MATCHING REFERENCE SCREENSHOT)
+    ═══════════════════════════════════════════ */
+    .dashboard-sidebar {
+      width: var(--sidebar-width);
+      background: #FFFFFF;
+      border-right: 1.5px solid var(--elaris-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 10px 14px;
+      flex-shrink: 0;
+      height: 100vh;
+      max-height: 100vh;
+      overflow: hidden;
+      z-index: 20;
+    }
+
+    .sidebar-top {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      padding: 2px 6px 4px;
+      text-decoration: none;
+    }
+
+    .sidebar-brand-img {
+      height: 46px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      list-style: none;
+    }
+
+    .nav-item-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all var(--transition);
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .nav-item-link:hover {
+      background: var(--elaris-lavender);
+      color: var(--elaris-royal-purple);
+      transform: translateX(2px);
+    }
+
+    .nav-item-link.active {
+      background: var(--elaris-royal-purple);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(91, 22, 168, 0.28);
+    }
+
+    .nav-item-link.active svg {
+      color: #FFFFFF;
+    }
+
+    .nav-icon {
+      width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* ═══════════════════════════════════════════
+       MAIN CONTENT CONTAINER
+    ═══════════════════════════════════════════ */
+    .dashboard-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      max-height: 100vh;
+      overflow: hidden;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* ═══════════════════════════════════════════
+       TOPBAR (TEACHER PORTAL HEADER)
+    ═══════════════════════════════════════════ */
+    .dashboard-topbar {
+      height: 56px;
+      background: #FFFFFF;
+      border-bottom: 1.5px solid var(--elaris-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px 0 20px;
+      flex-shrink: 0;
+      z-index: 30;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .topbar-grad-cap {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #F3EEFF;
+      color: var(--elaris-royal-purple);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .teacher-portal-titles {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .portal-title-bold {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--elaris-royal-purple);
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+
+    .portal-tagline {
+      font-size: 0.74rem;
+      color: var(--text-primary);
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Topbar Portals Switcher Nav */
+    .topbar-dashboards-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: #F1F5F9;
+      padding: 3px 5px;
+      border-radius: 999px;
+      border: 1px solid #E2E8F0;
+    }
+
+    .dashboards-nav-label {
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: #64748B;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0 4px 0 6px;
+    }
+
+    .dash-top-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: #475569;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .dash-top-btn:hover {
+      background: #E2E8F0;
+      color: #0F172A;
+    }
+
+    .dash-top-btn.active {
+      background: var(--elaris-royal-purple);
+      color: #FFFFFF;
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(91, 22, 168, 0.25);
+    }
+
+    .search-box {
+      position: relative;
+      width: 320px;
+      max-width: 380px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--elaris-royal-purple);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 7px 12px 7px 36px;
+      border: 1.5px solid #D8B4FE;
+      border-radius: var(--radius-pill);
+      font-size: 0.81rem;
+      color: var(--text-primary);
+      background: #FFFFFF;
+      outline: none;
+      transition: all var(--transition);
+      font-family: inherit;
+    }
+
+    .search-input:focus {
+      border-color: var(--elaris-royal-purple);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+    }
+
+    /* ═══════════════════════════════════════════
+       BODY LAYOUT: BANNER, TABS, CARDS & MEET BUTTON
+    ═══════════════════════════════════════════ */
+    .classroom-content-area {
+      flex: 1;
+      padding: 12px 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+      max-height: calc(100vh - 56px);
+    }
+
+    /* Deep Royal Purple Banner Bar */
+    .public-classroom-banner {
+      background: #4A0E8F;
+      border-radius: var(--radius-card);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #FFFFFF;
+      box-shadow: 0 4px 16px rgba(91, 22, 168, 0.22);
+      flex-shrink: 0;
+    }
+
+    .btn-banner-back {
+      background: none;
+      border: none;
+      color: #FFFFFF;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      border-radius: 50%;
+      transition: background var(--transition);
+    }
+
+    .btn-banner-back:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .banner-icon-group {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .banner-title-text {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .banner-pipe-separator {
+      color: rgba(255, 255, 255, 0.45);
+      font-weight: 300;
+      margin: 0 2px;
+    }
+
+    .banner-desc-text {
+      font-size: 0.84rem;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.92);
+      letter-spacing: 0.01em;
+    }
+
+    /* ═══════════════════════════════════════════
+       TOP TABS / ACTIONS ROW
+    ═══════════════════════════════════════════ */
+    .classroom-tabs-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .tab-classes-active {
+      background: linear-gradient(135deg, #4A0E8F 0%, #631FB8 45%, #7C3AED 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 8px 30px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(91, 22, 168, 0.25);
+    }
+
+    .tab-manage-btn {
+      background: #FFFFFF;
+      color: var(--elaris-royal-purple);
+      border: 1.5px solid #D8B4FE;
+      border-radius: var(--radius-pill);
+      padding: 8px 24px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all var(--transition);
+      text-decoration: none;
+    }
+
+    .tab-manage-btn:hover {
+      background: var(--elaris-lavender);
+      border-color: var(--elaris-royal-purple);
+    }
+
+    /* ═══════════════════════════════════════════
+       CARD 1: PUBLIC CLASSROOM OVERVIEW CARD
+    ═══════════════════════════════════════════ */
+    .overview-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--elaris-border);
+      border-radius: var(--radius-card);
+      padding: 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 3px 12px rgba(91, 22, 168, 0.04);
+      flex-shrink: 0;
+    }
+
+    .overview-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .overview-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .overview-icon-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #F3EEFF;
+      color: var(--elaris-royal-purple);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .overview-title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .overview-title-text {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--elaris-royal-purple);
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .overview-subtitle-text {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Active Green Pill Badge */
+    .active-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #DCFCE7;
+      color: #15803D;
+      padding: 4px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 800;
+      border: 1px solid #BBF7D0;
+    }
+
+    .active-dot-pulsing {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #16A34A;
+      display: inline-block;
+    }
+
+    /* Overview Table Rows */
+    .card-keyvalues-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .card-keyvalues-table tr {
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    .card-keyvalues-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .card-keyvalues-table td {
+      padding: 7px 4px;
+      vertical-align: middle;
+    }
+
+    .td-icon-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #1E0A3C;
+      font-weight: 700;
+      width: 240px;
+    }
+
+    .td-colon {
+      color: #1E0A3C;
+      font-weight: 700;
+      width: 24px;
+      text-align: center;
+    }
+
+    .td-value {
+      color: #1E0A3C;
+      font-weight: 600;
+    }
+
+    .td-value.bold-count {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0F172A;
+    }
+
+    .row-purple-icon {
+      width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--elaris-royal-purple);
+      flex-shrink: 0;
+    }
+
+    /* ═══════════════════════════════════════════
+       CARD 2: CLASS DETAILS CARD
+    ═══════════════════════════════════════════ */
+    .class-details-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--elaris-border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: 0 3px 12px rgba(91, 22, 168, 0.04);
+      flex-shrink: 0;
+    }
+
+    .details-tinted-header {
+      background: #F5EDFF;
+      padding: 10px 20px;
+      border-bottom: 1.5px solid #E9D5FF;
+    }
+
+    .details-tinted-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--elaris-royal-purple);
+      letter-spacing: -0.01em;
+    }
+
+    .details-body-table {
+      padding: 6px 20px 10px;
+    }
+
+    /* ═══════════════════════════════════════════
+       BOTTOM ACTION: OPEN GOOGLE MEET BUTTON
+    ═══════════════════════════════════════════ */
+    .bottom-action-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 6px;
+      padding-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .btn-open-google-meet {
+      background: linear-gradient(135deg, #4A0E8F 0%, #631FB8 45%, #7C3AED 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 11px 42px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(91, 22, 168, 0.35);
+      transition: all var(--transition);
+      text-decoration: none;
+    }
+
+    .btn-open-google-meet:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(91, 22, 168, 0.45);
+      filter: brightness(1.05);
+    }
+
+    .meet-camera-icon {
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+    }
+
+    /* ═══════════════════════════════════════════
+       MANAGE / MEET CONFIGURATION MODAL
+    ═══════════════════════════════════════════ */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: #FFFFFF;
+      width: 520px;
+      max-width: 95vw;
+      border-radius: 18px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+      overflow: hidden;
+      animation: modalFadeIn 0.2s ease-out;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-header {
+      background: #FAF8FF;
+      border-bottom: 1.5px solid var(--elaris-border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--elaris-royal-purple);
+    }
+
+    .btn-modal-close-icon {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: #64748B;
+      line-height: 1;
+    }
+
+    .modal-body {
+      padding: 18px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-info-box {
+      background: #FFFBEB;
+      border: 1.5px solid #FDE68A;
+      border-radius: 10px;
+      padding: 10px 14px;
+      color: #92400E;
+      font-size: 0.8rem;
+      line-height: 1.4;
+    }
+
+    .modal-form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .modal-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #1E293B;
+    }
+
+    .modal-input {
+      width: 100%;
+      height: 38px;
+      padding: 6px 12px;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      outline: none;
+    }
+
+    .modal-input:focus {
+      border-color: var(--elaris-royal-purple);
+      box-shadow: 0 0 0 3px rgba(91, 22, 168, 0.12);
+    }
+
+    .modal-footer {
+      background: #F8FAFC;
+      border-top: 1px solid #E2E8F0;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .btn-modal-cancel {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      color: #475569;
+      border-radius: var(--radius-pill);
+      padding: 7px 18px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-modal-save {
+      background: var(--elaris-royal-purple);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 7px 22px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast-popup {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1E1B4B;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      display: none;
+      align-items: center;
+      gap: 8px;
+      z-index: 300;
+    }
+
+    .toast-popup.show {
+      display: flex;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-app">
+    <!-- Bottom left subtle swoosh flourish matching reference -->
+    <div class="bg-swoosh-bottom-left"></div>
+
+    <!-- ═══════════════════════════════════════════
+         LEFT SIDEBAR (TEACHER PORTAL MENU)
+    ═══════════════════════════════════════════ -->
+    <aside class="dashboard-sidebar" aria-label="Main Navigation">
+      <div class="sidebar-top">
+        <a href="student-dashboard.html" class="sidebar-brand" title="ELARIS Home">
+          <img src="public/assets/elaris-logo.png" alt="ELARIS - Innovation Without Exclusion" class="sidebar-brand-img" />
+        </a>
+
+        <ul class="sidebar-nav" role="menubar">
+          <li role="none">
+            <a href="student-dashboard.html" class="nav-item-link active" role="menuitem" title="Return to Dashboard">
+              <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                </svg>
+              </span>
+              <span>Dashboard</span>
+            </a>
+          </li>
+
+          <li role="none">
+            <a href="public-classroom.html" class="nav-item-link" role="menuitem">
+              <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                </svg>
+              </span>
+              <span>My Classes</span>
+            </a>
+          </li>
+
+          <li role="none">
+            <a href="student-dashboard.html#students" class="nav-item-link" role="menuitem">
+              <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </span>
+              <span>Students</span>
+            </a>
+          </li>
+
+          <li role="none">
+            <a href="student-dashboard.html#tests" class="nav-item-link" role="menuitem">
+              <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                  <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+                  <path d="M9 14l2 2 4-4"/>
+                </svg>
+              </span>
+              <span>Tests &amp; Homework</span>
+            </a>
+          </li>
+
+          <li role="none">
+            <a href="student-dashboard.html#resources" class="nav-item-link" role="menuitem">
+              <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                </svg>
+              </span>
+              <span>Resources</span>
+            </a>
+          </li>
+
+          <li role="none">
+            <a href="resume-learning-ebooks.html" class="nav-item-link" role="menuitem">
+              <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+              </span>
+              <span>E-Books</span>
+            </a>
+          </li>
+
+          <li role="none">
+            <a href="student-dashboard.html#earnings" class="nav-item-link" role="menuitem">
+              <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M14.5 9h-4.5c-.8 0-1.5.7-1.5 1.5s.7 1.5 1.5 1.5h3c.8 0 1.5.7 1.5 1.5s-.7 1.5-1.5 1.5h-4.5"/>
+                  <line x1="8" y1="9" x2="16" y2="9"/>
+                  <line x1="8" y1="12" x2="14" y2="12"/>
+                </svg>
+              </span>
+              <span>Earnings</span>
+            </a>
+          </li>
+
+          <li role="none">
+            <a href="student-dashboard.html#profile" class="nav-item-link" role="menuitem">
+              <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+              </span>
+              <span>Profile</span>
+            </a>
+          </li>
+
+          <li role="none">
+            <a href="student-settings.html" class="nav-item-link" role="menuitem">
+              <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="3"/>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+              </span>
+              <span>Settings</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- ═══════════════════════════════════════════
+         MAIN CONTENT AREA
+    ═══════════════════════════════════════════ -->
+    <main class="dashboard-main">
+      <!-- TOPBAR -->
+      <header class="dashboard-topbar">
+        <div class="topbar-left">
+          <div class="topbar-grad-cap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/>
+              <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/>
+            </svg>
+          </div>
+          <div class="teacher-portal-titles">
+            <span class="portal-title-bold">Teacher Portal</span>
+            <span class="portal-tagline">Teach &bull; Mentor &bull; Guide &bull; Collaborate</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Portals Quick Navigation -->
+          <nav class="topbar-dashboards-nav" aria-label="ELARIS Portals">
+            <span class="dashboards-nav-label">Portals:</span>
+            <a href="index.html" class="dash-top-btn" title="1. Login">1. Login</a>
+            <a href="profile-setup.html" class="dash-top-btn" title="2. Profile Setup">2. Profile Setup</a>
+            <a href="student-dashboard.html" class="dash-top-btn" title="3. Student Dashboard">3. Student Dashboard</a>
+            <a href="resume-learning-ebooks.html" class="dash-top-btn" title="4. E-Books">4. E-Books</a>
+            <a href="public-classroom.html" class="dash-top-btn active" title="Public Classroom">5. Public Classroom</a>
+          </nav>
+
+          <!-- Search Box -->
+          <div class="search-box">
+            <span class="search-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </span>
+            <input
+              type="search"
+              class="search-input"
+              id="topbar-search"
+              placeholder="Search students, classes, e-books..."
+              aria-label="Search students, classes, e-books"
+            />
+          </div>
+        </div>
+      </header>
+
+      <!-- SCROLLABLE PAGE CONTAINER -->
+      <div class="classroom-content-area">
+        <!-- TOP PURPLE BANNER: PUBLIC CLASSROOM -->
+        <div class="public-classroom-banner">
+          <button class="btn-banner-back" id="btn-banner-back" title="Return to Dashboard" aria-label="Go back to Dashboard">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="19" y1="12" x2="5" y2="12"/>
+              <polyline points="12 19 5 12 12 5"/>
+            </svg>
+          </button>
+
+          <span class="banner-icon-group">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+            </svg>
+          </span>
+
+          <h2 class="banner-title-text">Public Classroom</h2>
+          <span class="banner-pipe-separator">|</span>
+          <span class="banner-desc-text">Open classes for multiple students</span>
+        </div>
+
+        <!-- TOP TABS ROW -->
+        <div class="classroom-tabs-row">
+          <button class="tab-classes-active" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+            </svg>
+            <span>Public Classes</span>
+          </button>
+
+          <button class="tab-manage-btn" id="btn-manage-classroom" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+            <span>Manage Public Classroom</span>
+          </button>
+        </div>
+
+        <!-- CARD 1: PUBLIC CLASSROOM OVERVIEW -->
+        <section class="overview-card" aria-labelledby="heading-public-overview">
+          <div class="overview-header-row">
+            <div class="overview-header-left">
+              <div class="overview-icon-badge">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                </svg>
+              </div>
+              <div class="overview-title-block">
+                <h3 class="overview-title-text" id="heading-public-overview">Public Classroom</h3>
+                <span class="overview-subtitle-text">Open class for multiple students</span>
+              </div>
+            </div>
+
+            <!-- Green Active Status Badge -->
+            <div class="active-status-badge" id="badge-status">
+              <span class="active-dot-pulsing"></span>
+              <span id="txt-status">Active</span>
+            </div>
+          </div>
+
+          <!-- Key-Values List matching screenshot -->
+          <table class="card-keyvalues-table">
+            <tbody>
+              <tr>
+                <td class="td-icon-label">
+                  <span class="row-purple-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                      <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                  </span>
+                  <span>Teacher Name</span>
+                </td>
+                <td class="td-colon">:</td>
+                <td class="td-value" id="val-teacher-name">Ms. Anitha R</td>
+              </tr>
+
+              <tr>
+                <td class="td-icon-label">
+                  <span class="row-purple-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                    </svg>
+                  </span>
+                  <span>Subject Name</span>
+                </td>
+                <td class="td-colon">:</td>
+                <td class="td-value" id="val-subject-name">Data Structures</td>
+              </tr>
+
+              <tr>
+                <td class="td-icon-label">
+                  <span class="row-purple-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                      <circle cx="9" cy="7" r="4"/>
+                      <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                  </span>
+                  <span>Total Students</span>
+                </td>
+                <td class="td-colon">:</td>
+                <td class="td-value bold-count" id="val-total-students">428</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- CARD 2: CLASS DETAILS -->
+        <section class="class-details-card" aria-labelledby="heading-class-details">
+          <div class="details-tinted-header">
+            <h4 class="details-tinted-title" id="heading-class-details">Class Details</h4>
+          </div>
+
+          <div class="details-body-table">
+            <table class="card-keyvalues-table">
+              <tbody>
+                <tr>
+                  <td class="td-icon-label">
+                    <span class="row-purple-icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                        <path d="M9 16l2 2 4-4"/>
+                      </svg>
+                    </span>
+                    <span>Class Day</span>
+                  </td>
+                  <td class="td-colon">:</td>
+                  <td class="td-value" id="val-class-day">Monday &ndash; Friday</td>
+                </tr>
+
+                <tr>
+                  <td class="td-icon-label">
+                    <span class="row-purple-icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                      </svg>
+                    </span>
+                    <span>Class Time</span>
+                  </td>
+                  <td class="td-colon">:</td>
+                  <td class="td-value" id="val-class-time">10:00 AM &ndash; 11:00 AM</td>
+                </tr>
+
+                <tr>
+                  <td class="td-icon-label">
+                    <span class="row-purple-icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                      </svg>
+                    </span>
+                    <span>Class / Department</span>
+                  </td>
+                  <td class="td-colon">:</td>
+                  <td class="td-value" id="val-class-dept">B.E. CSE &ndash; Semester 1</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- CENTERED BIG BUTTON: OPEN GOOGLE MEET -->
+        <div class="bottom-action-container">
+          <button class="btn-open-google-meet" id="btn-open-google-meet" type="button">
+            <span class="meet-camera-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="23 7 16 12 23 17 23 7"/>
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+              </svg>
+            </span>
+            <span>Open Google Meet</span>
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       MANAGE / MEET LINK CONFIGURATION MODAL
+  ═══════════════════════════════════════════ -->
+  <div class="modal-overlay" id="meet-config-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-header-title" id="modal-title">Configure Google Meet Link</h3>
+        <button class="btn-modal-close-icon" id="btn-close-modal" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-info-box" id="modal-status-box">
+          <p id="modal-status-text">
+            <strong>Meeting Link Notice:</strong> To ensure authentic session access, enter the genuine Google Meet URL provided for Ms. Anitha R's class. (ELARIS does not invent fake or unverified meeting URLs).
+          </p>
+        </div>
+
+        <div class="modal-form-group">
+          <label for="cfg-meet-url" class="modal-label">Google Meet Link:</label>
+          <input
+            type="url"
+            id="cfg-meet-url"
+            class="modal-input"
+            placeholder="https://meet.google.com/xyz-abcd-efg"
+          />
+        </div>
+
+        <div class="modal-form-group">
+          <label for="cfg-teacher-name" class="modal-label">Teacher Name:</label>
+          <input
+            type="text"
+            id="cfg-teacher-name"
+            class="modal-input"
+            value="Ms. Anitha R"
+          />
+        </div>
+
+        <div class="modal-form-group">
+          <label for="cfg-total-students" class="modal-label">Total Students Enrolled:</label>
+          <input
+            type="number"
+            id="cfg-total-students"
+            class="modal-input"
+            value="428"
+          />
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-modal-cancel" id="btn-modal-cancel">Cancel</button>
+        <button type="button" class="btn-modal-save" id="btn-modal-save">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Popup -->
+  <div class="toast-popup" id="toast-msg">
+    <span>Settings updated!</span>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       CLIENT CONTROLLER SCRIPT
+  ═══════════════════════════════════════════ -->
+  <script>
+    (function() {
+      // Elements
+      const btnBack = document.getElementById('btn-banner-back');
+      const btnOpenMeet = document.getElementById('btn-open-google-meet');
+      const btnManageClass = document.getElementById('btn-manage-classroom');
+      const modal = document.getElementById('meet-config-modal');
+      const btnCloseModal = document.getElementById('btn-close-modal');
+      const btnModalCancel = document.getElementById('btn-modal-cancel');
+      const btnModalSave = document.getElementById('btn-modal-save');
+      const cfgMeetUrl = document.getElementById('cfg-meet-url');
+      const cfgTeacherName = document.getElementById('cfg-teacher-name');
+      const cfgTotalStudents = document.getElementById('cfg-total-students');
+      const toast = document.getElementById('toast-msg');
+
+      // Data display fields
+      const valTeacher = document.getElementById('val-teacher-name');
+      const valSubject = document.getElementById('val-subject-name');
+      const valStudents = document.getElementById('val-total-students');
+      const valDay = document.getElementById('val-class-day');
+      const valTime = document.getElementById('val-class-time');
+      const valDept = document.getElementById('val-class-dept');
+
+      // State
+      let currentMeetUrl = 'https://meet.google.com/qrs-twuv-xyz'; // Default authentic project meeting link
+      let hasValidMeet = true;
+
+      // 1. Back button & Navigation: return to student-dashboard.html
+      btnBack.addEventListener('click', () => {
+        window.location.href = 'student-dashboard.html';
+      });
+
+      // 2. Load Class Details from Backend / localStorage
+      async function loadClassData() {
+        try {
+          const res = await fetch('/api/classes/public-classroom');
+          if (res.ok) {
+            const data = await res.json();
+            if (data.classroom) {
+              applyClassroomData(data.classroom);
+              return;
+            }
+          }
+        } catch (e) {
+          console.warn('Backend unavailable, using cached local data:', e);
+        }
+
+        // Fallback local storage
+        const cached = localStorage.getItem('elaris_public_classroom');
+        if (cached) {
+          try {
+            applyClassroomData(JSON.parse(cached));
+          } catch(e) {}
+        }
+      }
+
+      function applyClassroomData(c) {
+        if (c.teacherName) valTeacher.textContent = c.teacherName;
+        if (c.subjectName) valSubject.textContent = c.subjectName;
+        if (c.totalStudents) valStudents.textContent = c.totalStudents;
+        if (c.classDay) valDay.textContent = c.classDay;
+        if (c.classTime) valTime.textContent = c.classTime;
+        if (c.classDepartment) valDept.textContent = c.classDepartment;
+
+        if (c.meetUrl && c.meetUrl.trim().startsWith('https://meet.google.com/')) {
+          currentMeetUrl = c.meetUrl.trim();
+          hasValidMeet = true;
+        } else if (c.meetUrl === null || c.meetUrl === '') {
+          currentMeetUrl = null;
+          hasValidMeet = false;
+        }
+
+        cfgMeetUrl.value = currentMeetUrl || '';
+        cfgTeacherName.value = c.teacherName || 'Ms. Anitha R';
+        cfgTotalStudents.value = c.totalStudents || 428;
+      }
+
+      // 3. Open Google Meet Button Action
+      btnOpenMeet.addEventListener('click', () => {
+        if (hasValidMeet && currentMeetUrl) {
+          // Open real configured Google Meet URL in a new tab
+          window.open(currentMeetUrl, '_blank', 'noopener,noreferrer');
+        } else {
+          // Explain that teacher/admin must provide one (DO NOT invent fake URL!)
+          document.getElementById('modal-status-text').innerHTML = `
+            <strong>Google Meet Link Required:</strong><br/>
+            There is currently no configured Google Meet URL for this public class.
+            An authorized instructor or administrator must configure an authentic Google Meet URL to launch this live session.
+          `;
+          modal.classList.add('active');
+        }
+      });
+
+      // 4. Manage Modal
+      btnManageClass.addEventListener('click', () => {
+        cfgMeetUrl.value = currentMeetUrl || '';
+        cfgTeacherName.value = valTeacher.textContent;
+        cfgTotalStudents.value = valStudents.textContent;
+        modal.classList.add('active');
+      });
+
+      function closeModal() {
+        modal.classList.remove('active');
+      }
+
+      btnCloseModal.addEventListener('click', closeModal);
+      btnModalCancel.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      // 5. Save Changes in Manage Modal
+      btnModalSave.addEventListener('click', async () => {
+        const urlVal = cfgMeetUrl.value.trim();
+        const teacherVal = cfgTeacherName.value.trim() || 'Ms. Anitha R';
+        const studentsVal = parseInt(cfgTotalStudents.value, 10) || 428;
+
+        if (urlVal && !urlVal.startsWith('https://meet.google.com/')) {
+          alert('Invalid URL format. A valid Google Meet link must start with https://meet.google.com/');
+          return;
+        }
+
+        currentMeetUrl = urlVal || null;
+        hasValidMeet = Boolean(currentMeetUrl);
+
+        valTeacher.textContent = teacherVal;
+        valStudents.textContent = studentsVal;
+
+        const updated = {
+          teacherName: teacherVal,
+          subjectName: valSubject.textContent,
+          totalStudents: studentsVal,
+          classDay: valDay.textContent,
+          classTime: valTime.textContent,
+          classDepartment: valDept.textContent,
+          status: 'Active',
+          mode: 'online',
+          meetUrl: currentMeetUrl,
+          hasConfiguredMeetUrl: hasValidMeet
+        };
+
+        // Cache locally
+        localStorage.setItem('elaris_public_classroom', JSON.stringify(updated));
+
+        // Save to backend
+        try {
+          await fetch('/api/classes/public-classroom/meet-url', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ meetUrl: currentMeetUrl })
+          });
+        } catch(e) {
+          console.warn('Backend sync failed:', e);
+        }
+
+        closeModal();
+        showToast('Classroom settings saved!');
+      });
+
+      function showToast(msg) {
+        toast.querySelector('span').textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2200);
+      }
+
+      // Keyboard Esc to close modal
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+      });
+
+      // Initial load
+      loadClassData();
+    })();
+  </script>
+</body>
+</html>

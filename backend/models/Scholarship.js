@@ -43,6 +43,7 @@ const ScholarshipSchema = new mongoose.Schema(
     eligibleYears: [{ type: String }], // 'First Year', 'Second Year', 'Third Year', 'Fourth Year', 'All Years'
     eligibleCourses: [{ type: String }],
     eligibleStates: [{ type: String, index: true }], // 'All India', 'Tamil Nadu', etc.
+    intendedBeneficiaries: [{ type: String }],
     eligibilityCriteria: [{ type: String }],
     minimumMarks: { type: Number, default: 0 },
     maximumFamilyIncome: { type: Number, default: 0 }, // 0 means no income cap
@@ -56,6 +57,7 @@ const ScholarshipSchema = new mongoose.Schema(
     officialApplicationUrl: { type: String, required: true },
     officialUrl: { type: String }, // Legacy compatibility
     officialSourceUrl: { type: String, default: '' },
+    source: { type: String, default: 'National Scholarship Portal (NSP) / Official Portal' },
     applicationStatus: {
       type: String,
       enum: ['Open', 'Upcoming', 'Closed'],

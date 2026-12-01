@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ELARIS – Student Settings. Manage your profile, academic details, and real-time LiveLingo translation preferences." />
+  <meta name="theme-color" content="#5B16A8" />
+  <title>ELARIS – Student Settings | Innovation Without Exclusion</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ═══════════════════════════════════════════
+       ELARIS DESIGN SYSTEM VARIABLES
+    ═══════════════════════════════════════════ */
+    :root {
+      --elaris-royal-purple: #5B16A8;
+      --elaris-deep-purple:  #35106F;
+      --elaris-violet:       #8138D6;
+      --elaris-magenta:      #C026D3;
+      --elaris-orange:       #F59E0B;
+      --elaris-green:        #15803D;
+      --elaris-white:        #FFFFFF;
+      --elaris-lavender:     #F5F0FF;
+      --elaris-border:       #EDE9FE;
+      --text-primary:        #1E0A3C;
+      --text-secondary:      #475569;
+      --text-muted:          #64748B;
+      --sidebar-width:       230px;
+      --radius-card:         20px;
+      --transition:          0.22s cubic-bezier(0.4, 0, 0.2, 1);
+      --font-family:         'Inter', 'Noto Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100vh;
+      font-family: var(--font-family);
+      background-color: #F8F6FC;
+      color: var(--text-primary);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ═══════════════════════════════════════════
+       DASHBOARD WRAPPER LAYOUT
+    ═══════════════════════════════════════════ */
+    .dashboard-app {
+      display: flex;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* ═══════════════════════════════════════════
+       LEFT SIDEBAR
+    ═══════════════════════════════════════════ */
+    .dashboard-sidebar {
+      width: var(--sidebar-width);
+      background: #FFFFFF;
+      border-right: 1.5px solid var(--elaris-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 14px 24px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 20;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 24px;
+      text-decoration: none;
+      border-bottom: 1px solid #F1EDFA;
+      margin-bottom: 16px;
+    }
+
+    .sidebar-logo-img {
+      height: 60px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-item-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+
+    .nav-item-link:hover {
+      background: var(--elaris-lavender);
+      color: var(--elaris-royal-purple);
+      transform: translateX(2px);
+    }
+
+    .nav-item-link.active {
+      background: var(--elaris-royal-purple);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(91, 22, 168, 0.28);
+    }
+
+    .nav-item-link.active svg {
+      color: #FFFFFF;
+    }
+
+    .nav-icon {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Ask ELARIS AI Assistant Card at Bottom */
+    .sidebar-ai-card {
+      background: linear-gradient(135deg, #FAF8FF 0%, #F5F0FF 100%);
+      border: 1.5px solid #EDE9FE;
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all var(--transition);
+      margin-top: 20px;
+    }
+
+    .sidebar-ai-card:hover {
+      border-color: var(--elaris-royal-purple);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(91, 22, 168, 0.12);
+    }
+
+    .ai-avatar-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #7C3AED;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ai-text-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ai-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--elaris-royal-purple);
+    }
+
+    .ai-desc {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
+    .ai-arrow-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--elaris-royal-purple);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ═══════════════════════════════════════════
+       MAIN VIEW
+    ═══════════════════════════════════════════ */
+    .dashboard-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* TOP HEADER BAR */
+    .dashboard-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 28px;
+      background: #FFFFFF;
+      border-bottom: 1.5px solid var(--elaris-border);
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      z-index: 15;
+    }
+
+    .welcome-text-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .welcome-heading {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .welcome-sub {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Search Bar */
+    .topbar-search-wrap {
+      flex: 1;
+      max-width: 440px;
+      position: relative;
+    }
+
+    .topbar-search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .topbar-search-input {
+      width: 100%;
+      padding: 10px 16px 10px 40px;
+      border-radius: 9999px;
+      border: 1.5px solid #E2E8F0;
+      background: #FAF8FE;
+      font-size: 0.88rem;
+      font-family: var(--font-family);
+      outline: none;
+      color: var(--text-primary);
+      transition: all var(--transition);
+    }
+
+    .topbar-search-input:focus {
+      border-color: var(--elaris-royal-purple);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(91, 22, 168, 0.1);
+    }
+
+    /* Header Actions */
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .bell-btn {
+      position: relative;
+      background: #FAF8FE;
+      border: 1px solid #EDE9FE;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--elaris-royal-purple);
+      cursor: pointer;
+    }
+
+    .user-menu-wrapper {
+      position: relative;
+    }
+
+    .user-menu-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #FAF8FE;
+      border: 1.5px solid #EDE9FE;
+      border-radius: 9999px;
+      padding: 6px 14px 6px 6px;
+      cursor: pointer;
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .user-avatar-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--elaris-royal-purple), var(--elaris-magenta));
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .user-dropdown-panel {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 220px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--elaris-border);
+      border-radius: 16px;
+      box-shadow: 0 16px 40px rgba(91, 22, 168, 0.16);
+      padding: 8px;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 50;
+    }
+
+    .user-dropdown-panel.open {
+      display: flex;
+    }
+
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+
+    .dropdown-item:hover {
+      background: var(--elaris-lavender);
+      color: var(--elaris-royal-purple);
+    }
+
+    /* ═══════════════════════════════════════════
+       SETTINGS BODY CONTAINER
+    ═══════════════════════════════════════════ */
+    .settings-container {
+      padding: 24px 28px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .settings-header-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .settings-page-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .settings-page-icon {
+      color: var(--elaris-royal-purple);
+    }
+
+    .settings-page-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .settings-page-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Two-Column Grid */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    /* ═══════════════════════════════════════════
+       LEFT SETTINGS MENU CARDS
+    ═══════════════════════════════════════════ */
+    .settings-nav-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .setting-nav-card {
+      background: #FFFFFF;
+      border: 1.5px solid #F1EDFA;
+      border-radius: 16px;
+      padding: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all var(--transition);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+      outline: none;
+    }
+
+    .setting-nav-card:hover {
+      border-color: #DDD6FE;
+      transform: translateX(3px);
+      box-shadow: 0 8px 20px rgba(91, 22, 168, 0.08);
+    }
+
+    .setting-nav-card.active {
+      border-color: var(--elaris-royal-purple);
+      box-shadow: 0 8px 24px rgba(91, 22, 168, 0.14);
+      background: #FCFAFF;
+    }
+
+    .setting-card-left {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .setting-card-icon {
+      width: 28px;
+      height: 28px;
+      color: var(--elaris-royal-purple);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .setting-card-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .setting-card-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .setting-card-desc {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+      margin-top: 3px;
+    }
+
+    .setting-card-arrow {
+      color: var(--elaris-royal-purple);
+      flex-shrink: 0;
+    }
+
+    /* ═══════════════════════════════════════════
+       RIGHT MAIN SETTINGS CARD
+    ═══════════════════════════════════════════ */
+    .main-settings-card {
+      background: #FFFFFF;
+      border: 1.5px solid #EDE9FE;
+      border-radius: var(--radius-card);
+      box-shadow: 0 8px 32px rgba(91, 22, 168, 0.06);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Card Top Purple Title Bar */
+    .card-purple-header {
+      background: linear-gradient(90deg, #5B16A8 0%, #7C3AED 100%);
+      color: #FFFFFF;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    /* Content Area with Subtabs + Form */
+    .card-inner-layout {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      min-height: 540px;
+    }
+
+    /* Sub Tabs on Left */
+    .subtabs-list {
+      background: #FAF8FE;
+      border-right: 1.5px solid var(--elaris-border);
+      padding: 20px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .subtab-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all var(--transition);
+      width: 100%;
+    }
+
+    .subtab-btn:hover {
+      background: var(--elaris-lavender);
+      color: var(--elaris-royal-purple);
+    }
+
+    .subtab-btn.active {
+      background: var(--elaris-royal-purple);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(91, 22, 168, 0.25);
+    }
+
+    /* Main Form Content Area */
+    .form-panel-body {
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Photo Upload Row */
+    .photo-section-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #F1EDFA;
+    }
+
+    .photo-circle-wrap {
+      position: relative;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 3px solid #EDE9FE;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(91, 22, 168, 0.15);
+      background: #FAF8FE;
+    }
+
+    .photo-circle-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .photo-cam-badge {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--elaris-royal-purple);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid white;
+    }
+
+    .btn-change-photo {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: 9999px;
+      border: 1.5px solid var(--elaris-border);
+      background: #FFFFFF;
+      color: var(--elaris-royal-purple);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .btn-change-photo:hover {
+      border-color: var(--elaris-royal-purple);
+      background: var(--elaris-lavender);
+    }
+
+    /* ═══════════════════════════════════════════
+       FORM FIELDS GRID
+    ═══════════════════════════════════════════ */
+    .form-fields-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 12px 14px;
+      align-items: center;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .field-label svg {
+      color: var(--elaris-royal-purple);
+      flex-shrink: 0;
+    }
+
+    .field-input, .field-select {
+      width: 100%;
+      padding: 9px 14px;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-family: var(--font-family);
+      color: var(--text-primary);
+      background: #FFFFFF;
+      outline: none;
+      transition: all var(--transition);
+    }
+
+    .field-input:focus, .field-select:focus {
+      border-color: var(--elaris-royal-purple);
+      box-shadow: 0 0 0 3px rgba(91, 22, 168, 0.1);
+    }
+
+    .radio-group-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .radio-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .radio-label input {
+      accent-color: var(--elaris-royal-purple);
+      width: 16px;
+      height: 16px;
+    }
+
+    /* ═══════════════════════════════════════════
+       LIVELINGO MOTHER TONGUE & TRANSLATION BOX
+    ═══════════════════════════════════════════ */
+    .livelingo-card {
+      background: #FAF5FF;
+      border: 1.5px solid #C084FC;
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .livelingo-row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .livelingo-banner-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background: #FFFFFF;
+      border-radius: 12px;
+      border: 1px solid #E9D5FF;
+      gap: 14px;
+    }
+
+    .question-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .question-text-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .question-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .question-subtitle {
+      font-size: 0.72rem;
+      color: var(--elaris-royal-purple);
+      font-weight: 600;
+    }
+
+    .toggle-yes-no {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-toggle {
+      padding: 6px 18px;
+      border-radius: 9999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid #DDD6FE;
+      background: #FFFFFF;
+      color: var(--text-primary);
+      transition: all var(--transition);
+    }
+
+    .btn-toggle.active {
+      background: var(--elaris-royal-purple);
+      border-color: var(--elaris-royal-purple);
+      color: #FFFFFF;
+    }
+
+    .checkbox-group-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .checkbox-label input {
+      accent-color: var(--elaris-royal-purple);
+      width: 17px;
+      height: 17px;
+    }
+
+    /* Interactive LiveLingo Translation Studio */
+    .livelingo-tester-box {
+      background: #FFFFFF;
+      border: 1.5px solid #DDD6FE;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tester-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #F1EDFA;
+      padding-bottom: 8px;
+    }
+
+    .tester-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--elaris-royal-purple);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tester-status-badge {
+      font-size: 0.72rem;
+      background: #DCFCE7;
+      color: #15803D;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 9999px;
+    }
+
+    .tester-input-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .tester-input {
+      flex: 1;
+      padding: 9px 14px;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .btn-tester-action {
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: var(--elaris-royal-purple);
+      color: white;
+      border: none;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all var(--transition);
+    }
+
+    .btn-tester-action:hover {
+      background: var(--elaris-violet);
+    }
+
+    .btn-mic {
+      background: #EA580C;
+    }
+
+    .btn-mic:hover {
+      background: #C2410C;
+    }
+
+    .btn-mic.recording {
+      background: #DC2626;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
+    /* Subtitles Output Box */
+    .subtitles-display {
+      background: #1A0A3A;
+      color: #FFFFFF;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.45;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .subtitles-text {
+      flex: 1;
+    }
+
+    .btn-audio-speak {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: white;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background var(--transition);
+    }
+
+    .btn-audio-speak:hover {
+      background: rgba(255, 255, 255, 0.4);
+    }
+
+    /* ═══════════════════════════════════════════
+       FOOTER ACTION BUTTONS
+    ═══════════════════════════════════════════ */
+    .card-footer-buttons {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 14px;
+      margin-top: 14px;
+      padding-top: 16px;
+      border-top: 1px solid #F1EDFA;
+    }
+
+    .btn-cancel {
+      padding: 10px 28px;
+      border-radius: 9999px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .btn-cancel:hover {
+      background: #F8FAFC;
+      border-color: #94A3B8;
+    }
+
+    .btn-save-changes {
+      padding: 10px 32px;
+      border-radius: 9999px;
+      border: none;
+      background: linear-gradient(90deg, #5B16A8 0%, #7C3AED 50%, #C026D3 100%);
+      color: #FFFFFF;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 16px rgba(91, 22, 168, 0.35);
+      transition: all var(--transition);
+    }
+
+    .btn-save-changes:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(91, 22, 168, 0.45);
+    }
+
+    /* Toast Notification Container */
+    .toast-container {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    /* ELARIS Dashboards Quick Switcher */
+    .dash-nav-pill-bar {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 999;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid #E2D9F3;
+      border-radius: 9999px;
+      padding: 4px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 20px rgba(91, 22, 168, 0.14);
+      user-select: none;
+    }
+
+    .dash-nav-pill-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #5B16A8;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding-right: 6px;
+      border-right: 1px solid #E2D9F3;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dash-nav-btn {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      text-decoration: none;
+      color: #4B5563;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dash-nav-btn:hover {
+      background: #F3E8FF;
+      color: #5B16A8;
+    }
+
+    .dash-nav-btn.active {
+      background: #5B16A8;
+      color: #FFFFFF;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(91, 22, 168, 0.25);
+    }
+
+    .toast {
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      animation: toastIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .toast-success { background: #F0FDF4; color: #15803D; border: 1.5px solid #BBF7D0; }
+    .toast-info { background: #F5F0FF; color: #5B16A8; border: 1.5px solid #DDD6FE; }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .settings-grid { grid-template-columns: 1fr; }
+      .card-inner-layout { grid-template-columns: 1fr; }
+      .subtabs-list { flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--elaris-border); }
+      .form-fields-grid { grid-template-columns: 1fr; }
+      .livelingo-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hidden Photo File Chooser -->
+  <input type="file" id="file-photo-input" accept="image/*" style="display: none;" aria-hidden="true" />
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <div class="dashboard-app">
+
+    <!-- ═══════════════════════════════════════════
+         LEFT SIDEBAR
+    ═══════════════════════════════════════════ -->
+    <aside class="dashboard-sidebar" role="navigation" aria-label="Main Navigation">
+      <div>
+        <a href="student-dashboard.html" class="sidebar-brand" title="ELARIS Home">
+          <img src="public/assets/elaris-logo.png" alt="ELARIS Logo" class="sidebar-logo-img" />
+        </a>
+
+        <ul class="sidebar-nav">
+          <li>
+            <a href="student-dashboard.html" class="nav-item-link">
+              <span class="nav-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                </svg>
+              </span>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="student-dashboard.html" class="nav-item-link">
+              <span class="nav-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                </svg>
+              </span>
+              <span>My Learning</span>
+            </a>
+          </li>
+          <li>
+            <a href="student-dashboard.html" class="nav-item-link">
+              <span class="nav-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                </svg>
+              </span>
+              <span>Classrooms</span>
+            </a>
+          </li>
+          <li>
+            <a href="student-dashboard.html" class="nav-item-link">
+              <span class="nav-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+              </span>
+              <span>Support & Schemes</span>
+            </a>
+          </li>
+          <li>
+            <a href="student-dashboard.html" class="nav-item-link">
+              <span class="nav-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                </svg>
+              </span>
+              <span>Career & Opportunities</span>
+            </a>
+          </li>
+          <li>
+            <a href="student-dashboard.html" class="nav-item-link">
+              <span class="nav-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+              </span>
+              <span>Safety & Help</span>
+            </a>
+          </li>
+          <li>
+            <a href="student-settings.html" class="nav-item-link active">
+              <span class="nav-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+              </span>
+              <span>Settings</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+
+    </aside>
+
+    <!-- ═══════════════════════════════════════════
+         MAIN CONTENT AREA
+    ═══════════════════════════════════════════ -->
+    <div class="dashboard-main">
+
+      <!-- TOP HEADER BAR -->
+      <header class="dashboard-topbar" role="banner">
+        <div class="welcome-text-wrap">
+          <h1 class="welcome-heading">Welcome, Janu Shree L.S &#128075;</h1>
+          <p class="welcome-sub">Student &bull; B.E. CSE (1st Year)</p>
+        </div>
+
+        <div class="topbar-search-wrap">
+          <span class="topbar-search-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </span>
+          <input
+            type="search"
+            class="topbar-search-input"
+            placeholder="Search classes, scholarships, resources..."
+            aria-label="Search"
+          />
+        </div>
+
+        <div class="topbar-actions">
+          <!-- Notification Bell -->
+          <button class="bell-btn" id="btn-bell" aria-label="Notifications" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+          </button>
+
+          <!-- User Menu Dropdown -->
+          <div class="user-menu-wrapper">
+            <button class="user-menu-btn" id="user-menu-btn" type="button">
+              <div class="user-avatar-circle" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v2h20v-2c0-3.33-6.67-5-10-5z"/>
+                </svg>
+              </div>
+              <span>Student</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+
+            <div class="user-dropdown-panel" id="user-dropdown-panel">
+              <a href="student-dashboard.html" class="dropdown-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                <span>Dashboard</span>
+              </a>
+              <a href="student-settings.html" class="dropdown-item" style="color: var(--elaris-royal-purple); font-weight: 700;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                <span>Settings</span>
+              </a>
+              <div style="height:1px; background:#F1EDFA; margin:4px 0;"></div>
+              <a href="index.html" class="dropdown-item" style="color: #DC2626;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                <span>Logout</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- SETTINGS MAIN BODY -->
+      <main class="settings-container">
+
+        <!-- Title Banner -->
+        <div class="settings-header-banner">
+          <div class="settings-page-title-wrap">
+            <svg class="settings-page-icon" width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+            <div>
+              <h2 class="settings-page-title">Student Settings</h2>
+              <p class="settings-page-subtitle">Manage your profile, preferences and learning experience</p>
+            </div>
+          </div>
+
+          <a href="student-dashboard.html" class="btn-cancel" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+            <span>&larr; Back to Dashboard</span>
+          </a>
+        </div>
+
+        <!-- Role restriction banner for non-student accounts -->
+        <div id="role-guard-banner" style="display: none; background: #FEF3C7; border: 1.5px solid #F59E0B; border-radius: 14px; padding: 14px 20px; margin-bottom: 20px; align-items: center; justify-content: space-between; gap: 16px;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <div>
+              <div style="font-size: 0.92rem; font-weight: 700; color: #92400E;" id="role-guard-title">Student Settings Notice</div>
+              <div style="font-size: 0.8rem; color: #78350F;" id="role-guard-msg">Student Settings is configured for student accounts only.</div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <a href="profile-setup.html" style="padding: 6px 14px; background: #5B16A8; color: #FFFFFF; border-radius: 8px; font-size: 0.78rem; font-weight: 700; text-decoration: none;">Switch to Student</a>
+            <a href="student-dashboard.html" style="padding: 6px 14px; background: #FFFFFF; border: 1px solid #D97706; color: #92400E; border-radius: 8px; font-size: 0.78rem; font-weight: 700; text-decoration: none;">Back to Dashboard</a>
+          </div>
+        </div>
+
+        <!-- Two Column Grid -->
+        <div class="settings-grid">
+
+          <!-- Left Settings Section Nav Cards -->
+          <nav class="settings-nav-cards" aria-label="Settings Categories">
+
+            <!-- 1. My Profile -->
+            <div class="setting-nav-card active" data-section="profile" tabindex="0">
+              <div class="setting-card-left">
+                <svg class="setting-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <div class="setting-card-text">
+                  <span class="setting-card-title">My Profile</span>
+                  <span class="setting-card-desc">View and update your personal and academic details</span>
+                </div>
+              </div>
+              <svg class="setting-card-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+
+            <!-- 2. Learning Preferences -->
+            <div class="setting-nav-card" data-section="learning" tabindex="0">
+              <div class="setting-card-left">
+                <svg class="setting-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                <div class="setting-card-text">
+                  <span class="setting-card-title">Learning Preferences</span>
+                  <span class="setting-card-desc">Set learning goals, interests and study reminders</span>
+                </div>
+              </div>
+              <svg class="setting-card-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+
+            <!-- 3. Accessibility -->
+            <div class="setting-nav-card" data-section="accessibility" tabindex="0">
+              <div class="setting-card-left">
+                <svg class="setting-card-icon" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="4" r="2"/><path d="M19 13v-2c-1.54.02-3.09-.75-4.07-1.83l-1.29-1.43c-.17-.19-.38-.34-.61-.45-.01 0-.01-.01-.02-.01H13c-.35-.2-.75-.3-1.19-.26-.6.05-1.13.38-1.44.89L8.2 12.87c-.24.39-.17.9.17 1.21.37.33.93.3 1.25-.09l1.64-1.99.74 3.79c-.06.27-.08.55-.06.83l.6 4.38c.07.51.51.89 1.02.89.04 0 .09 0 .13-.01.55-.07.95-.58.87-1.14l-.57-4.14-.53-2.73 1.84.92c.62.31 1.34.37 2 .18.66-.19 1.2-.66 1.48-1.29l1.19-2.72c.16-.36.03-.78-.29-.98-.32-.2-.74-.13-.96.2L19 13z"/></svg>
+                <div class="setting-card-text">
+                  <span class="setting-card-title">Accessibility</span>
+                  <span class="setting-card-desc">Text size, captions, text-to-speech and more</span>
+                </div>
+              </div>
+              <svg class="setting-card-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+
+            <!-- 4. Notifications -->
+            <div class="setting-nav-card" data-section="notifications" tabindex="0">
+              <div class="setting-card-left">
+                <svg class="setting-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                <div class="setting-card-text">
+                  <span class="setting-card-title">Notifications</span>
+                  <span class="setting-card-desc">Manage alerts for classes, assignments and schemes</span>
+                </div>
+              </div>
+              <svg class="setting-card-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+
+            <!-- 5. Privacy & Security -->
+            <div class="setting-nav-card" data-section="privacy" tabindex="0">
+              <div class="setting-card-left">
+                <svg class="setting-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <div class="setting-card-text">
+                  <span class="setting-card-title">Privacy & Security</span>
+                  <span class="setting-card-desc">Control your data, login and account safety</span>
+                </div>
+              </div>
+              <svg class="setting-card-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+
+            <!-- 6. Account Settings -->
+            <div class="setting-nav-card" data-section="account" tabindex="0">
+              <div class="setting-card-left">
+                <svg class="setting-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                <div class="setting-card-text">
+                  <span class="setting-card-title">Account Settings</span>
+                  <span class="setting-card-desc">Update email, phone and login preferences</span>
+                </div>
+              </div>
+              <svg class="setting-card-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+
+            <!-- 7. Help & Support -->
+            <div class="setting-nav-card" data-section="help" tabindex="0">
+              <div class="setting-card-left">
+                <svg class="setting-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <div class="setting-card-text">
+                  <span class="setting-card-title">Help & Support</span>
+                  <span class="setting-card-desc">Get assistance and raise requests</span>
+                </div>
+              </div>
+              <svg class="setting-card-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+
+          </nav>
+
+          <!-- Right Main Card: Edit Profile - Student Details -->
+          <div class="main-settings-card" role="region" aria-label="Edit Profile Details">
+
+            <!-- Purple Title Bar -->
+            <div class="card-purple-header">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+              </svg>
+              <span>Edit Profile &ndash; Student Details</span>
+            </div>
+
+            <div class="card-inner-layout">
+
+              <!-- Sub Tabs Column -->
+              <nav class="subtabs-list" aria-label="Profile Sections">
+                <button class="subtab-btn active" data-tab="student-details" type="button">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v2h20v-2c0-3.33-6.67-5-10-5z"/></svg>
+                  <span>Student Details</span>
+                </button>
+                <button class="subtab-btn" data-tab="academic-details" type="button">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+                  <span>Academic Details</span>
+                </button>
+                <button class="subtab-btn" data-tab="language-learning" type="button">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  <span>Language & Learning</span>
+                </button>
+                <button class="subtab-btn" data-tab="accessibility" type="button">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="4" r="2"/><path d="M19 13v-2c-1.54.02-3.09-.75-4.07-1.83l-1.29-1.43c-.17-.19-.38-.34-.61-.45-.01 0-.01-.01-.02-.01H13c-.35-.2-.75-.3-1.19-.26-.6.05-1.13.38-1.44.89L8.2 12.87c-.24.39-.17.9.17 1.21.37.33.93.3 1.25-.09l1.64-1.99.74 3.79c-.06.27-.08.55-.06.83l.6 4.38c.07.51.51.89 1.02.89.04 0 .09 0 .13-.01.55-.07.95-.58.87-1.14l-.57-4.14-.53-2.73 1.84.92c.62.31 1.34.37 2 .18.66-.19 1.2-.66 1.48-1.29l1.19-2.72c.16-.36.03-.78-.29-.98-.32-.2-.74-.13-.96.2L19 13z"/></svg>
+                  <span>Accessibility</span>
+                </button>
+                <button class="subtab-btn" data-tab="other-details" type="button">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+                  <span>Other Details</span>
+                </button>
+              </nav>
+
+              <!-- Form Body Panel -->
+              <form class="form-panel-body" id="form-student-settings" novalidate>
+
+                <!-- Photo Row -->
+                <div class="photo-section-row">
+                  <div class="photo-circle-wrap" title="Current Profile Photo">
+                    <!-- High-Res Cutout of Janu Shree L.S from asset -->
+                    <svg class="photo-circle-svg" id="photo-preview-svg" viewBox="725 160 170 165" preserveAspectRatio="xMidYMid slice">
+                      <image href="public/assets/student -icons.png.jpeg" width="1600" height="901" />
+                    </svg>
+                    <img id="photo-preview-img" style="display:none; width:100%; height:100%; object-fit:cover;" alt="Uploaded student photo" />
+                    <div class="photo-cam-badge">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>
+                    </div>
+                  </div>
+
+                  <button type="button" class="btn-change-photo" id="btn-trigger-photo">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/><path d="M5 21h14"/></svg>
+                    <span>Change Photo</span>
+                  </button>
+                </div>
+
+                <!-- Form Fields Grid -->
+                <div class="form-fields-grid">
+
+                  <!-- Full Name -->
+                  <label class="field-label" for="inp-fullname">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v2h20v-2c0-3.33-6.67-5-10-5z"/></svg>
+                    <span>Full Name *</span>
+                  </label>
+                  <input type="text" class="field-input" id="inp-fullname" value="Janu Shree L.S" required />
+
+                  <!-- Email -->
+                  <label class="field-label" for="inp-email">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    <span>Email *</span>
+                  </label>
+                  <input type="email" class="field-input" id="inp-email" value="janushree.ls@student.elaris.in" required />
+
+                  <!-- Phone -->
+                  <label class="field-label" for="inp-phone">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                    <span>Phone</span>
+                  </label>
+                  <input type="text" class="field-input" id="inp-phone" value="+91 9XXXXXXXXX" />
+
+                  <!-- Institution -->
+                  <label class="field-label" for="sel-institution">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M3 10h18M5 10v11M19 10v11M9 10v11M15 10v11M12 2l10 8H2l10-8z"/></svg>
+                    <span>Institution *</span>
+                  </label>
+                  <select class="field-select" id="sel-institution">
+                    <option value="ABC Engineering College, Chennai" selected>ABC Engineering College, Chennai</option>
+                    <option value="Madras Institute of Technology">Madras Institute of Technology</option>
+                    <option value="College of Engineering, Guindy">College of Engineering, Guindy</option>
+                    <option value="Government College of Technology, Coimbatore">Government College of Technology, Coimbatore</option>
+                  </select>
+
+                  <!-- Education Level -->
+                  <span class="field-label">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                    <span>Education Level *</span>
+                  </span>
+                  <div class="radio-group-row">
+                    <label class="radio-label">
+                      <input type="radio" name="edu_level" value="School" />
+                      <span>School</span>
+                    </label>
+                    <label class="radio-label">
+                      <input type="radio" name="edu_level" value="College" checked />
+                      <span>College</span>
+                    </label>
+                  </div>
+
+                  <!-- Degree -->
+                  <label class="field-label" for="sel-degree">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    <span>Degree *</span>
+                  </label>
+                  <select class="field-select" id="sel-degree">
+                    <option value="B.E. – Computer Science and Engineering" selected>B.E. – Computer Science and Engineering</option>
+                    <option value="B.Tech – Information Technology">B.Tech – Information Technology</option>
+                    <option value="B.E. – Electronics and Communication">B.E. – Electronics and Communication</option>
+                    <option value="B.Sc – Computer Science">B.Sc – Computer Science</option>
+                  </select>
+
+                  <!-- Academic Year -->
+                  <label class="field-label" for="sel-year">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    <span>Academic Year *</span>
+                  </label>
+                  <select class="field-select" id="sel-year">
+                    <option value="1st Year" selected>1st Year</option>
+                    <option value="2nd Year">2nd Year</option>
+                    <option value="3rd Year">3rd Year</option>
+                    <option value="4th Year">4th Year</option>
+                  </select>
+
+                  <!-- Roll Number -->
+                  <label class="field-label" for="inp-roll">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="8" x2="17" y2="8"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="7" y1="16" x2="13" y2="16"/></svg>
+                    <span>Roll Number *</span>
+                  </label>
+                  <input type="text" class="field-input" id="inp-roll" value="24CSE001" required />
+
+                  <!-- State / District -->
+                  <label class="field-label" for="sel-state">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span>State / District *</span>
+                  </label>
+                  <select class="field-select" id="sel-state">
+                    <option value="Tamil Nadu / Chennai" selected>Tamil Nadu / Chennai</option>
+                    <option value="Tamil Nadu / Coimbatore">Tamil Nadu / Coimbatore</option>
+                    <option value="Tamil Nadu / Madurai">Tamil Nadu / Madurai</option>
+                    <option value="Tamil Nadu / Tiruchirappalli">Tamil Nadu / Tiruchirappalli</option>
+                    <option value="Karnataka / Bengaluru">Karnataka / Bengaluru</option>
+                    <option value="Kerala / Thiruvananthapuram">Kerala / Thiruvananthapuram</option>
+                    <option value="Andhra Pradesh / Visakhapatnam">Andhra Pradesh / Visakhapatnam</option>
+                  </select>
+
+                </div><!-- end form-fields-grid -->
+
+                <!-- ═══════════════════════════════════════════
+                     LIVELINGO MOTHER TONGUE & TRANSLATION SECTION
+                ═══════════════════════════════════════════ -->
+                <div class="livelingo-card" id="livelingo-section">
+
+                  <!-- Mother Tongue Dropdown -->
+                  <div class="livelingo-row">
+                    <label class="field-label" for="sel-mother-tongue">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                      <span>Mother Tongue *</span>
+                    </label>
+                    <select class="field-select" id="sel-mother-tongue" style="font-weight: 700; color: var(--elaris-royal-purple);">
+                      <option value="ta" selected>Tamil (தமிழ்)</option>
+                      <option value="en">English</option>
+                      <option value="te">Telugu (తెలుగు)</option>
+                      <option value="ml">Malayalam (മലയാളം)</option>
+                      <option value="kn">Kannada (ಕನ್ನಡ)</option>
+                      <option value="hi">Hindi (हिन्दी)</option>
+                      <option value="ur">Urdu (اردو)</option>
+                      <option value="bn">Bengali (বাংলা)</option>
+                      <option value="mr">Marathi (मराठी)</option>
+                      <option value="gu">Gujarati (ગુજરાતી)</option>
+                      <option value="pa">Punjabi (ਪੰਜਾਬੀ)</option>
+                      <option value="sa">Sanskrit (संस्कृतम्)</option>
+                      <option value="or">Odia (ଓଡ଼ିଆ)</option>
+                      <option value="as">Assamese (অসমীয়া)</option>
+                    </select>
+                  </div>
+
+                  <!-- LiveLingo Question Banner -->
+                  <div class="livelingo-banner-question">
+                    <div class="question-left">
+                      <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" color="#5B16A8">
+                        <path d="M12 3a9 9 0 0 0-9 9v7c0 1.1.9 2 2 2h4v-8H5v-1a7 7 0 0 1 14 0v1h-4v8h4c1.1 0 2-.9 2-2v-7a9 9 0 0 0-9-9z"/>
+                      </svg>
+                      <div class="question-text-wrap">
+                        <span class="question-title">Do you want the class teachings to be available in your mother tongue?</span>
+                        <span class="question-subtitle">(ELARIS LiveLingo &ndash; real-time translation)</span>
+                      </div>
+                    </div>
+                    <div class="toggle-yes-no">
+                      <button type="button" class="btn-toggle active" id="btn-toggle-yes">&check; Yes</button>
+                      <button type="button" class="btn-toggle" id="btn-toggle-no">No</button>
+                    </div>
+                  </div>
+
+                  <!-- Teacher's Teaching Language -->
+                  <div class="livelingo-row">
+                    <label class="field-label" for="sel-teacher-lang">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                      <span>Teacher's Teaching Language</span>
+                    </label>
+                    <select class="field-select" id="sel-teacher-lang">
+                      <option value="en" selected>English</option>
+                      <option value="hi">Hindi (हिन्दी)</option>
+                      <option value="ta">Tamil (தமிழ்)</option>
+                      <option value="te">Telugu (తెలుగు)</option>
+                    </select>
+                  </div>
+
+                  <!-- Receive As -->
+                  <div class="livelingo-row">
+                    <span class="field-label">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                      <span>Receive As</span>
+                    </span>
+                    <div class="checkbox-group-row">
+                      <label class="checkbox-label">
+                        <input type="checkbox" id="chk-audio" checked />
+                        <span>Translated Audio (Listen)</span>
+                      </label>
+                      <label class="checkbox-label">
+                        <input type="checkbox" id="chk-subtitles" checked />
+                        <span>Live Subtitles (Read)</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <!-- Apply For -->
+                  <div class="livelingo-row">
+                    <span class="field-label">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                      <span>Apply For</span>
+                    </span>
+                    <div class="radio-group-row">
+                      <label class="radio-label">
+                        <input type="radio" name="apply_scope" value="all" checked />
+                        <span>All Classrooms</span>
+                      </label>
+                      <label class="radio-label">
+                        <input type="radio" name="apply_scope" value="specific" />
+                        <span>Select Specific Classroom / Teacher</span>
+                      </label>
+                    </div>
+                  </div>
+
+
+
+                </div><!-- end livelingo-card -->
+
+                <!-- Footer Action Buttons -->
+                <div class="card-footer-buttons">
+                  <button type="button" class="btn-cancel" id="btn-cancel-settings">Cancel</button>
+                  <button type="submit" class="btn-save-changes" id="btn-save-settings">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Save Changes</span>
+                  </button>
+                </div>
+
+              </form><!-- end form-panel-body -->
+
+            </div><!-- end card-inner-layout -->
+
+          </div><!-- end main-settings-card -->
+
+        </div><!-- end settings-grid -->
+
+      </main>
+
+    </div><!-- end dashboard-main -->
+
+  </div><!-- end dashboard-app -->
+
+  <!-- TRANSLATION DATA FROM PROJECT -->
+  <script src="src/i18n/translations.js"></script>
+
+  <!-- SCRIPT -->
+  <script>
+    (function() {
+      'use strict';
+
+      // Elements
+      const userMenuBtn = document.getElementById('user-menu-btn');
+      const userDropdown = document.getElementById('user-dropdown-panel');
+      const selMotherTongue = document.getElementById('sel-mother-tongue');
+      const selTeacherLang = document.getElementById('sel-teacher-lang');
+      const btnToggleYes = document.getElementById('btn-toggle-yes');
+      const btnToggleNo = document.getElementById('btn-toggle-no');
+      const chkAudio = document.getElementById('chk-audio');
+      const chkSubtitles = document.getElementById('chk-subtitles');
+      const form = document.getElementById('form-student-settings');
+      const btnCancel = document.getElementById('btn-cancel-settings');
+      const toastContainer = document.getElementById('toast-container');
+      const filePhotoInput = document.getElementById('file-photo-input');
+      const btnTriggerPhoto = document.getElementById('btn-trigger-photo');
+      const photoPreviewImg = document.getElementById('photo-preview-img');
+      const photoPreviewSvg = document.getElementById('photo-preview-svg');
+
+      // Toast notification
+      function showToast(msg, type = 'info') {
+        const toast = document.createElement('div');
+        toast.className = `toast toast-${type}`;
+        toast.innerHTML = type === 'success'
+          ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>${msg}</span>`
+          : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>${msg}</span>`;
+        toastContainer.appendChild(toast);
+        setTimeout(() => toast.remove(), 3500);
+      }
+
+      // Role check: Student Settings is exclusively for student accounts
+      const activeRole = localStorage.getItem('elaris_selected_profile') || 'student';
+      if (activeRole !== 'student') {
+        const roleBanner = document.getElementById('role-guard-banner');
+        if (roleBanner) {
+          roleBanner.style.display = 'flex';
+          const roleLabel = activeRole === 'teacher' ? 'Teacher' : (activeRole.charAt(0).toUpperCase() + activeRole.slice(1));
+          document.getElementById('role-guard-title').textContent = `Role Restricted: ${roleLabel} Account`;
+          document.getElementById('role-guard-msg').textContent = `Student Settings is configured exclusively for Student accounts. You are currently signed in under the ${roleLabel} profile.`;
+        }
+      }
+
+      // Dropdown toggle
+      userMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        userDropdown.classList.toggle('open');
+      });
+      document.addEventListener('click', (e) => {
+        if (!userMenuBtn.contains(e.target)) userDropdown.classList.remove('open');
+      });
+
+      // Photo upload chooser (updates local preview without modifying project files)
+      btnTriggerPhoto.addEventListener('click', () => filePhotoInput.click());
+      filePhotoInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = (evt) => {
+            photoPreviewSvg.style.display = 'none';
+            photoPreviewImg.src = evt.target.result;
+            photoPreviewImg.style.display = 'block';
+            showToast('Profile photo updated locally!', 'success');
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+
+      // Toggle Yes / No for LiveLingo
+      btnToggleYes.addEventListener('click', () => {
+        btnToggleYes.classList.add('active');
+        btnToggleNo.classList.remove('active');
+        document.getElementById('livelingo-section').style.opacity = '1';
+        showToast('LiveLingo real-time translation enabled', 'info');
+      });
+      btnToggleNo.addEventListener('click', () => {
+        btnToggleNo.classList.add('active');
+        btnToggleYes.classList.remove('active');
+        showToast('LiveLingo translation disabled', 'info');
+      });
+
+      // Tab switching in Settings Nav & Subtabs
+      document.querySelectorAll('.setting-nav-card').forEach(card => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.setting-nav-card').forEach(c => c.classList.remove('active'));
+          card.classList.add('active');
+          showToast(`Opened ${card.querySelector('.setting-card-title').textContent} settings`, 'info');
+        });
+      });
+
+      document.querySelectorAll('.subtab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.subtab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const tab = btn.getAttribute('data-tab');
+          if (tab === 'language-learning') {
+            document.getElementById('livelingo-section').scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+
+      // Save & Cancel actions
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const applyScopeEl = document.querySelector('input[name="apply_scope"]:checked');
+        const settings = {
+          fullName: document.getElementById('inp-fullname').value,
+          email: document.getElementById('inp-email').value,
+          phone: document.getElementById('inp-phone').value,
+          institution: document.getElementById('sel-institution').value,
+          degree: document.getElementById('sel-degree').value,
+          academicYear: document.getElementById('sel-year').value,
+          rollNumber: document.getElementById('inp-roll').value,
+          stateDistrict: document.getElementById('sel-state').value,
+          motherTongue: selMotherTongue.value,
+          teacherLang: selTeacherLang.value,
+          liveLingoEnabled: btnToggleYes.classList.contains('active'),
+          receiveAudio: chkAudio.checked,
+          receiveSubtitles: chkSubtitles.checked,
+          applyScope: applyScopeEl ? applyScopeEl.value : 'all',
+          savedAt: new Date().toISOString()
+        };
+
+        try {
+          localStorage.setItem('elaris_student_profile', JSON.stringify(settings));
+          localStorage.setItem('elaris_lang', settings.motherTongue);
+        } catch(e) {}
+
+        showToast('Settings saved successfully in local browser storage!', 'success');
+      });
+
+      btnCancel.addEventListener('click', () => {
+        // Restore from storage or reset
+        try {
+          const saved = JSON.parse(localStorage.getItem('elaris_student_profile') || 'null');
+          if (saved) {
+            if (saved.fullName) document.getElementById('inp-fullname').value = saved.fullName;
+            if (saved.email) document.getElementById('inp-email').value = saved.email;
+            if (saved.phone) document.getElementById('inp-phone').value = saved.phone;
+            if (saved.institution) document.getElementById('sel-institution').value = saved.institution;
+            if (saved.degree) document.getElementById('sel-degree').value = saved.degree;
+            if (saved.academicYear) document.getElementById('sel-year').value = saved.academicYear;
+            if (saved.rollNumber) document.getElementById('inp-roll').value = saved.rollNumber;
+            if (saved.stateDistrict) document.getElementById('sel-state').value = saved.stateDistrict;
+            if (saved.motherTongue) selMotherTongue.value = saved.motherTongue;
+            if (saved.teacherLang) selTeacherLang.value = saved.teacherLang;
+            if (saved.receiveAudio !== undefined) chkAudio.checked = saved.receiveAudio;
+            if (saved.receiveSubtitles !== undefined) chkSubtitles.checked = saved.receiveSubtitles;
+          }
+        } catch(e) {}
+        showToast('Changes discarded. Restored previous settings.', 'info');
+      });
+
+      // Restore saved settings on load
+      try {
+        const saved = JSON.parse(localStorage.getItem('elaris_student_profile') || 'null');
+        if (saved) {
+          if (saved.fullName) document.getElementById('inp-fullname').value = saved.fullName;
+          if (saved.email) document.getElementById('inp-email').value = saved.email;
+          if (saved.phone) document.getElementById('inp-phone').value = saved.phone;
+          if (saved.institution) document.getElementById('sel-institution').value = saved.institution;
+          if (saved.degree) document.getElementById('sel-degree').value = saved.degree;
+          if (saved.academicYear) document.getElementById('sel-year').value = saved.academicYear;
+          if (saved.rollNumber) document.getElementById('inp-roll').value = saved.rollNumber;
+          if (saved.stateDistrict) document.getElementById('sel-state').value = saved.stateDistrict;
+          if (saved.motherTongue) selMotherTongue.value = saved.motherTongue;
+          if (saved.teacherLang) selTeacherLang.value = saved.teacherLang;
+          if (saved.receiveAudio !== undefined) chkAudio.checked = saved.receiveAudio;
+          if (saved.receiveSubtitles !== undefined) chkSubtitles.checked = saved.receiveSubtitles;
+        }
+      } catch(e) {}
+
+    })();
+  </script>
+  <!-- ELARIS Dashboards Quick Switcher Navigation Bar -->
+  <nav class="dash-nav-pill-bar" aria-label="Switch ELARIS Dashboards">
+    <span class="dash-nav-pill-title">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/>
+      </svg>
+      Dashboards:
+    </span>
+    <a href="index.html" class="dash-nav-btn" title="Dashboard 1: ELARIS Login Page">
+      <span>1. Login</span>
+    </a>
+    <a href="profile-setup.html" class="dash-nav-btn" title="Dashboard 2: Set Up Your Profile">
+      <span>2. Set Up Profile</span>
+    </a>
+    <a href="student-dashboard.html" class="dash-nav-btn" title="Dashboard 3: Student Dashboard">
+      <span>3. Student Dashboard</span>
+    </a>
+    <a href="resume-learning-ebooks.html" class="dash-nav-btn" title="Dashboard 4: Resume Learning – E-Books">
+      <span>4. E-Books</span>
+    </a>
+    <a href="student-public-classroom.html" class="dash-nav-btn" title="Student Public Classroom">
+      <span>5. Public Classroom</span>
+    </a>
+    <a href="teacher-create-public-class.html" class="dash-nav-btn" title="Teacher Portal: Create Class">
+      <span>6. Teacher Portal</span>
+    </a>
+    <a href="student-settings.html" class="dash-nav-btn active" title="Student Settings">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Settings</span>
+    </a>
+  </nav>
+</body>
+</html>

@@ -49,6 +49,8 @@ export interface TutorMentorshipRequest {
   tutorName: string;
   mentorshipType: 'PUBLIC' | 'PRIVATE';
   subject: string;
+  learningLevel?: string;
+  learningRequirements?: string;
   reason?: string;
   preferredSchedule?: string;
   preferredLanguage?: string;
@@ -110,9 +112,13 @@ export const tutorService = {
     };
   },
 
-  getStudentTutorRequests: async (): Promise<TutorMentorshipRequest[]> => {
+  getStudentTutorRequests: async (params?: {
+    mentorshipType?: 'PUBLIC' | 'PRIVATE' | 'ALL';
+    studentId?: string;
+  }): Promise<TutorMentorshipRequest[]> => {
     const res = await api.get<{ success: boolean; requests: TutorMentorshipRequest[] }>(
-      '/student/tutors/requests'
+      '/student/tutors/requests',
+      { params }
     );
     return res.data?.requests || [];
   },
@@ -122,6 +128,8 @@ export const tutorService = {
     tutorName?: string;
     mentorshipType: 'PUBLIC' | 'PRIVATE';
     subject: string;
+    learningLevel?: string;
+    learningRequirements?: string;
     reason?: string;
     preferredSchedule?: string;
     preferredLanguage?: string;
@@ -251,6 +259,8 @@ export const tutorService = {
     tutorName?: string;
     mentorshipType: 'PUBLIC' | 'PRIVATE';
     subject: string;
+    learningLevel?: string;
+    learningRequirements?: string;
     reason?: string;
     preferredSchedule?: string;
     preferredLanguage?: string;
@@ -331,6 +341,156 @@ export const tutorService = {
     const res = await api.delete<{ success: boolean; message: string }>(
       `/admin/tutors/assignments/${requestId}`
     );
+    return res.data;
+  },
+
+  // Returning Learner - Private Classroom Schedules (Derived from Accepted Tutor Requests)
+  getPrivateClassroomSchedules: async (studentId?: string): Promise<{
+    todayClasses: any[];
+    upcomingClasses: any[];
+    completedClasses: any[];
+    cancelledRescheduledClasses: any[];
+    totalScheduledCount: number;
+  }> => {
+    try {
+      const res = await api.get<{
+        success: boolean;
+        todayClasses: any[];
+        upcomingClasses: any[];
+        completedClasses: any[];
+        cancelledRescheduledClasses: any[];
+        totalScheduledCount: number;
+      }>('/student/private-classroom/schedules', {
+        params: studentId ? { studentId } : {},
+      });
+      return {
+        todayClasses: res.data?.todayClasses || [],
+        upcomingClasses: res.data?.upcomingClasses || [],
+        completedClasses: res.data?.completedClasses || [],
+        cancelledRescheduledClasses: res.data?.cancelledRescheduledClasses || [],
+        totalScheduledCount: res.data?.totalScheduledCount || 0,
+      };
+    } catch (e) {
+      console.warn('Failed to fetch private classroom schedules:', e);
+      return {
+        todayClasses: [],
+        upcomingClasses: [],
+        completedClasses: [],
+        cancelledRescheduledClasses: [],
+        totalScheduledCount: 0,
+      };
+    }
+  },
+
+  /**
+   * Fetch Free Public Classroom schedules assigned to the authenticated learner through accepted tutor requests.
+   */
+  getPublicClassroomSchedules: async (
+    studentId?: string
+  ): Promise<{
+    availableClasses: any[];
+    myAssignedClasses: any[];
+    historyClasses: any[];
+    notifications: any[];
+    totalCount: number;
+  }> => {
+    try {
+      const res = await api.get<{
+        success: boolean;
+        availableClasses: any[];
+        myAssignedClasses: any[];
+        historyClasses: any[];
+        notifications: any[];
+        totalCount: number;
+      }>('/student/public-classroom/schedules', {
+        params: studentId ? { studentId } : {},
+      });
+      return {
+        availableClasses: res.data?.availableClasses || [],
+        myAssignedClasses: res.data?.myAssignedClasses || [],
+        historyClasses: res.data?.historyClasses || [],
+        notifications: res.data?.notifications || [],
+        totalCount: res.data?.totalCount || 0,
+      };
+    } catch (e) {
+      console.warn('Failed to fetch public classroom schedules:', e);
+      return {
+        availableClasses: [],
+        myAssignedClasses: [],
+        historyClasses: [],
+        notifications: [],
+        totalCount: 0,
+      };
+    }
+  },
+
+  validateAndJoinPublicClass: async (
+    classId: string,
+    studentId?: string
+  ): Promise<{
+    success: boolean;
+    meetUrl?: string;
+    className?: string;
+    tutorName?: string;
+    message?: string;
+    error?: string;
+  }> => {
+    const res = await api.post(`/student/public-classroom/join/${classId}`, {}, {
+      params: studentId ? { studentId } : {},
+    });
+    return res.data;
+  },
+
+  schedulePublicClass: async (
+    tutorRequestId: string,
+    payload: {
+      className?: string;
+      classDate: string;
+      startTime?: string;
+      endTime?: string;
+      mode?: 'online' | 'offline';
+      meetUrl?: string;
+      description?: string;
+      studyMaterials?: Array<{ title: string; url?: string; type?: string }>;
+      status?: string;
+    }
+  ): Promise<any> => {
+    const res = await api.post(`/teacher/tutors/requests/${tutorRequestId}/schedule-public-class`, payload);
+    return res.data;
+  },
+
+  schedulePrivateClass: async (
+    tutorRequestId: string,
+    payload: {
+      className?: string;
+      classDate: string;
+      startTime?: string;
+      endTime?: string;
+      mode?: 'online' | 'offline';
+      meetUrl?: string;
+      description?: string;
+      studyMaterials?: Array<{ title: string; url?: string; type?: string }>;
+      status?: string;
+    }
+  ): Promise<any> => {
+    const res = await api.post(`/teacher/tutors/requests/${tutorRequestId}/schedule-class`, payload);
+    return res.data;
+  },
+
+  updatePrivateClassSchedule: async (
+    tutorRequestId: string,
+    classId: string,
+    payload: {
+      classDate?: string;
+      startTime?: string;
+      endTime?: string;
+      mode?: 'online' | 'offline';
+      meetUrl?: string;
+      description?: string;
+      status?: string;
+    }
+  ): Promise<any> => {
+    const res = await api.patch(`/teacher/tutors/requests/${tutorRequestId}/classes/${classId}`, payload);
     return res.data;
   },
 };

@@ -7,6 +7,7 @@ router.get('/public', classController.getPublicClasses);
 router.post('/public', classController.createPublicClass);
 
 // Enrollments (registered before /:id parameter route)
+router.get('/my-requests', require('../controllers/teacherStudentRequestsController').getMyEnrollmentRequests);
 router.get('/enrollments', classController.getEnrollments);
 router.post('/enroll', classController.enrollClass);
 

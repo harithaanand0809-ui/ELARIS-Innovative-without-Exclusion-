@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teacher Portal | ELARIS - Innovation Without Exclusion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --elaris-royal-purple: #5B16A8;
+      --elaris-purple-dark:   #35106F;
+      --elaris-purple-light:  #7C3AED;
+      --elaris-lavender:      #F3EEFF;
+      --elaris-lavender-subtle: #FAF8FF;
+      --elaris-border:        #EDE9FE;
+      --elaris-orange:        #EA580C;
+      --text-primary:         #1E0A3C;
+      --text-secondary:       #475569;
+      --text-muted:           #64748B;
+      --sidebar-width:        210px;
+      --radius-card:          16px;
+      --radius-sm:            10px;
+      --radius-pill:          999px;
+      --transition:           0.18s cubic-bezier(0.4, 0, 0.2, 1);
+      --font-family:          'Inter', 'Noto Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100vh;
+      max-height: 100vh;
+      overflow: hidden;
+      font-family: var(--font-family);
+      background-color: #F8F6FC;
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .dashboard-app {
+      display: flex;
+      height: 100vh;
+      max-height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bg-swoosh-bottom-left {
+      position: absolute;
+      bottom: -60px;
+      left: -60px;
+      width: 250px;
+      height: 250px;
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.25) 0%, rgba(234, 88, 12, 0.18) 45%, rgba(243, 238, 255, 0) 70%);
+      pointer-events: none;
+      z-index: 1;
+      border-radius: 50%;
+    }
+
+    .bg-swoosh-bottom-right {
+      position: absolute;
+      bottom: -50px;
+      right: -50px;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.18) 0%, rgba(243, 238, 255, 0) 70%);
+      pointer-events: none;
+      z-index: 1;
+      border-radius: 50%;
+    }
+
+    /* LEFT SIDEBAR */
+    .dashboard-sidebar {
+      width: var(--sidebar-width);
+      background: #FFFFFF;
+      border-right: 1.5px solid var(--elaris-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 10px 14px;
+      flex-shrink: 0;
+      height: 100vh;
+      max-height: 100vh;
+      overflow: hidden;
+      z-index: 20;
+    }
+
+    .sidebar-top {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      padding: 2px 6px 4px;
+      text-decoration: none;
+    }
+
+    .sidebar-brand-img {
+      height: 46px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      list-style: none;
+    }
+
+    .nav-item-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all var(--transition);
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .nav-item-link:hover {
+      background: var(--elaris-lavender);
+      color: var(--elaris-royal-purple);
+      transform: translateX(2px);
+    }
+
+    .nav-item-link.active {
+      background: var(--elaris-royal-purple);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(91, 22, 168, 0.28);
+    }
+
+    .nav-item-link.active svg {
+      color: #FFFFFF;
+    }
+
+    .nav-icon {
+      width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* MAIN CONTENT */
+    .dashboard-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      max-height: 100vh;
+      overflow: hidden;
+      position: relative;
+      z-index: 10;
+    }
+
+    .dashboard-topbar {
+      height: 56px;
+      background: #FFFFFF;
+      border-bottom: 1.5px solid var(--elaris-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px 0 20px;
+      flex-shrink: 0;
+      z-index: 30;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .topbar-grad-cap {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #F3EEFF;
+      color: var(--elaris-royal-purple);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .teacher-portal-titles {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .portal-title-bold {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--elaris-royal-purple);
+      line-height: 1.15;
+    }
+
+    .portal-tagline {
+      font-size: 0.74rem;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .topbar-dashboards-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: #F1F5F9;
+      padding: 3px 5px;
+      border-radius: 999px;
+      border: 1px solid #E2E8F0;
+    }
+
+    .dashboards-nav-label {
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: #64748B;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0 4px 0 6px;
+    }
+
+    .dash-top-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: #475569;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .dash-top-btn:hover {
+      background: #E2E8F0;
+      color: #0F172A;
+    }
+
+    .dash-top-btn.active {
+      background: var(--elaris-royal-purple);
+      color: #FFFFFF;
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(91, 22, 168, 0.25);
+    }
+
+    .search-box {
+      position: relative;
+      width: 280px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 7px 12px 7px 34px;
+      border: 1.5px solid #D8B4FE;
+      border-radius: var(--radius-pill);
+      font-size: 0.81rem;
+      color: var(--text-primary);
+      background: #FFFFFF;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--elaris-royal-purple);
+      display: flex;
+    }
+
+    /* SCROLL CONTENT */
+    .portal-content-scroll {
+      flex: 1;
+      padding: 14px 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+      max-height: calc(100vh - 56px);
+    }
+
+    /* Hero Banner */
+    .teacher-hero-banner {
+      background: linear-gradient(135deg, #4A0E8F 0%, #631FB8 45%, #7C3AED 100%);
+      border-radius: var(--radius-card);
+      padding: 14px 22px;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 16px rgba(91, 22, 168, 0.22);
+    }
+
+    .hero-text-wrap h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .hero-text-wrap p {
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-quick-btn {
+      background: #FFFFFF;
+      color: var(--elaris-royal-purple);
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 9px 20px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+      transition: all var(--transition);
+    }
+
+    .hero-quick-btn:hover {
+      background: var(--elaris-lavender);
+      transform: translateY(-1px);
+    }
+
+    /* Classrooms Row */
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .classrooms-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .classroom-action-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--elaris-border);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 3px 12px rgba(91, 22, 168, 0.04);
+      transition: all var(--transition);
+      text-decoration: none;
+      color: inherit;
+      position: relative;
+    }
+
+    .classroom-action-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(91, 22, 168, 0.1);
+      border-color: var(--elaris-purple-light);
+    }
+
+    .card-icon-pill {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-title-lg {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .card-desc-sm {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+      flex: 1;
+    }
+
+    .card-action-link {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--elaris-royal-purple);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    /* Active Classes Table / Cards */
+    .classes-list-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--elaris-border);
+      border-radius: var(--radius-card);
+      padding: 16px 20px;
+      box-shadow: 0 3px 12px rgba(91, 22, 168, 0.04);
+      flex: 1;
+    }
+
+    .classes-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      margin-top: 10px;
+    }
+
+    .classes-table th {
+      text-align: left;
+      padding: 8px 10px;
+      background: #FAF8FF;
+      color: #64748B;
+      font-weight: 700;
+      border-bottom: 1.5px solid var(--elaris-border);
+    }
+
+    .classes-table td {
+      padding: 10px;
+      border-bottom: 1px solid #F1F5F9;
+      color: #1E293B;
+    }
+
+    .mode-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .mode-badge.online {
+      background: #F0FDF4;
+      color: #15803D;
+      border: 1px solid #BBF7D0;
+    }
+
+    .mode-badge.offline {
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-app">
+    <div class="bg-swoosh-bottom-left"></div>
+    <div class="bg-swoosh-bottom-right"></div>
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="dashboard-sidebar">
+      <div class="sidebar-top">
+        <a href="teacher-portal.html" class="sidebar-brand">
+          <img src="public/assets/elaris-logo.png" alt="ELARIS" class="sidebar-brand-img" />
+        </a>
+
+        <ul class="sidebar-nav">
+          <li><a href="teacher-portal.html" class="nav-item-link active"><span>Dashboard</span></a></li>
+          <li><a href="teacher-portal.html#my-classes" class="nav-item-link"><span>My Classes</span></a></li>
+          <li><a href="teacher-portal.html#students" class="nav-item-link"><span>Students</span></a></li>
+          <li><a href="teacher-portal.html#tests" class="nav-item-link"><span>Tests & Homework</span></a></li>
+          <li><a href="teacher-portal.html#resources" class="nav-item-link"><span>Resources</span></a></li>
+          <li><a href="resume-learning-ebooks.html" class="nav-item-link"><span>E-Books</span></a></li>
+          <li><a href="teacher-portal.html#earnings" class="nav-item-link"><span>Earnings</span></a></li>
+          <li><a href="teacher-portal.html#profile" class="nav-item-link"><span>Profile</span></a></li>
+          <li><a href="teacher-portal.html#settings" class="nav-item-link"><span>Settings</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="dashboard-main">
+      <header class="dashboard-topbar">
+        <div class="topbar-left">
+          <div class="topbar-grad-cap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/>
+              <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/>
+            </svg>
+          </div>
+          <div class="teacher-portal-titles">
+            <span class="portal-title-bold">Teacher Portal</span>
+            <span class="portal-tagline">Teach &bull; Mentor &bull; Guide &bull; Collaborate</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <nav class="topbar-dashboards-nav" aria-label="ELARIS Portals">
+            <span class="dashboards-nav-label">Portals:</span>
+            <a href="index.html" class="dash-top-btn">1. Login</a>
+            <a href="profile-setup.html" class="dash-top-btn">2. Profile Setup</a>
+            <a href="student-dashboard.html" class="dash-top-btn">3. Student</a>
+            <a href="teacher-portal.html" class="dash-top-btn active">Teacher Portal</a>
+            <a href="public-classroom.html" class="dash-top-btn">Public Classroom</a>
+          </nav>
+          <div class="search-box">
+            <span class="search-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+            <input type="search" class="search-input" placeholder="Search students, classes, e-books..." />
+          </div>
+        </div>
+      </header>
+
+      <div class="portal-content-scroll">
+        <!-- Banner -->
+        <div class="teacher-hero-banner">
+          <div class="hero-text-wrap">
+            <h2>Welcome, Educator!</h2>
+            <p>Create and manage accessible learning sessions for your students across public and private classrooms.</p>
+          </div>
+          <a href="teacher-create-public-class.html" class="hero-quick-btn" id="btn-hero-create-class">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+            <span>Create Public Class</span>
+          </a>
+        </div>
+
+        <!-- Classrooms Action Row -->
+        <div>
+          <h3 class="section-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" color="#5B16A8"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+            <span>Classroom Management</span>
+          </h3>
+
+          <div class="classrooms-cards-grid">
+            <!-- 1. Public Classroom Card (Trigger) -->
+            <a href="public-classroom.html" class="classroom-action-card" id="card-public-classroom">
+              <div class="card-icon-pill" style="background: #F3EEFF; color: #5B16A8;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+              </div>
+              <h4 class="card-title-lg">Public Classroom</h4>
+              <p class="card-desc-sm">Schedule open lectures, bridge courses, and multi-batch public study sessions for enrolled and BPL students.</p>
+              <span class="card-action-link">Create Public Class &rarr;</span>
+            </a>
+
+            <!-- 2. Private Classroom -->
+            <div class="classroom-action-card" style="opacity: 0.95;">
+              <div class="card-icon-pill" style="background: #FFF7ED; color: #EA580C;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+              <h4 class="card-title-lg">Private Classroom</h4>
+              <p class="card-desc-sm">1-on-1 mentorship, restricted batch review, and specialized accessibility support sessions.</p>
+              <span class="card-action-link" style="color: #EA580C;">Manage Sessions &rarr;</span>
+            </div>
+
+            <!-- 3. Tutor Assignment -->
+            <div class="classroom-action-card" style="opacity: 0.95;">
+              <div class="card-icon-pill" style="background: #F0FDF4; color: #16A34A;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+              </div>
+              <h4 class="card-title-lg">Tutor Assignments</h4>
+              <p class="card-desc-sm">Assign peer tutors, track mentor evaluations, and inspect homework submission queues.</p>
+              <span class="card-action-link" style="color: #16A34A;">Review Tutors &rarr;</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Classes Table -->
+        <div class="classes-list-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3 class="section-title" style="margin-bottom:0;">Active Public Classes</h3>
+            <a href="teacher-create-public-class.html" style="font-size:0.79rem; color:var(--elaris-royal-purple); font-weight:700; text-decoration:none;">+ New Class</a>
+          </div>
+
+          <table class="classes-table">
+            <thead>
+              <tr>
+                <th>Subject</th>
+                <th>Instructor</th>
+                <th>Department</th>
+                <th>Schedule</th>
+                <th>Capacity</th>
+                <th>Mode</th>
+                <th>Meet / Venue</th>
+              </tr>
+            </thead>
+            <tbody id="classes-table-body">
+              <tr>
+                <td colspan="7" style="text-align:center; color:#64748B;">Loading public classes...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    async function loadClasses() {
+      const tbody = document.getElementById('classes-table-body');
+      try {
+        const res = await fetch('/api/classes/public');
+        if (res.ok) {
+          const data = await res.json();
+          if (data.classes && data.classes.length > 0) {
+            tbody.innerHTML = data.classes.map(c => `
+              <tr>
+                <td style="font-weight:700; color:#5B16A8;">${c.subject}</td>
+                <td>${c.teacher}</td>
+                <td>${c.department}</td>
+                <td>${c.day} • ${c.startTime} - ${c.endTime}</td>
+                <td>${c.capacity} Students</td>
+                <td>
+                  <span class="mode-badge ${c.mode}">
+                    ${c.mode === 'online' ? '● Online (Google Meet)' : '○ Offline'}
+                  </span>
+                </td>
+                <td>
+                  ${c.mode === 'online' 
+                    ? (c.meetUrl 
+                        ? `<a href="${c.meetUrl}" target="_blank" rel="noopener noreferrer" style="color:#15803D; font-weight:700; text-decoration:underline;">Open Meet ↗</a>` 
+                        : `<span style="color:#B45309; font-size:0.75rem;">Link Needed</span>`)
+                    : `<span style="color:#475569; font-size:0.75rem;">Hall 302</span>`
+                  }
+                </td>
+              </tr>
+            `).join('');
+            return;
+          }
+        }
+      } catch(e) {
+        console.warn('Could not load classes from backend:', e);
+      }
+
+      // Fallback to local
+      const local = JSON.parse(localStorage.getItem('elaris_public_classes') || '[]');
+      if (local.length > 0) {
+        tbody.innerHTML = local.map(c => `
+          <tr>
+            <td style="font-weight:700; color:#5B16A8;">${c.subject}</td>
+            <td>${c.teacher}</td>
+            <td>${c.department}</td>
+            <td>${c.day} • ${c.startTime} - ${c.endTime}</td>
+            <td>${c.capacity}</td>
+            <td><span class="mode-badge ${c.mode}">${c.mode}</span></td>
+            <td>${c.meetUrl ? `<a href="${c.meetUrl}" target="_blank" style="color:#15803D; font-weight:700;">Open Meet ↗</a>` : 'Offline'}</td>
+          </tr>
+        `).join('');
+      } else {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#64748B;">No public classes yet. Click "Create Public Class" to add one!</td></tr>`;
+      }
+    }
+
+    loadClasses();
+  </script>
+</body>
+</html>

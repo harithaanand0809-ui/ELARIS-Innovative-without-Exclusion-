@@ -7,7 +7,7 @@ const NotificationSchema = new mongoose.Schema({
   message: { type: String, required: true },
   type: {
     type: String,
-    enum: ['classroom', 'assignment', 'scholarship', 'tutor', 'safety', 'system', 'opportunity', 'career', 'OPPORTUNITY', 'certificate', 'CERTIFICATE', 'payment', 'payout'],
+    enum: ['classroom', 'assignment', 'scholarship', 'tutor', 'safety', 'system', 'opportunity', 'career', 'OPPORTUNITY', 'certificate', 'CERTIFICATE', 'payment', 'payout', 'doubt'],
     default: 'system',
   },
   read: { type: Boolean, default: false },

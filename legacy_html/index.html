@@ -1,0 +1,2289 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ELARIS – Inclusive Educational Platform. Login to access your personalised learning journey." />
+  <meta name="theme-color" content="#5B16A8" />
+  <title>ELARIS – Login | Innovation Without Exclusion</title>
+
+  <!-- Preconnect for Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Malayalam:wght@400;600&family=Noto+Sans+Kannada:wght@400;600&family=Noto+Nastaliq+Urdu:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Gujarati:wght@400;600&family=Noto+Sans+Gurmukhi:wght@400;600&family=Noto+Sans+Oriya:wght@400;600&family=Noto+Sans+Myanmar:wght@400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ═══════════════════════════════════════════
+       ELARIS DESIGN SYSTEM – CSS CUSTOM PROPERTIES
+    ═══════════════════════════════════════════ */
+    :root {
+      --elaris-royal-purple:  #5B16A8;
+      --elaris-deep-purple:   #35106F;
+      --elaris-violet:        #8138D6;
+      --elaris-magenta:       #C026D3;
+      --elaris-orange:        #F59E0B;
+      --elaris-orange-light:  #FCD34D;
+      --elaris-white:         #FFFFFF;
+      --elaris-lavender:      #F5F0FF;
+      --elaris-lavender-mid:  #EDE9FE;
+      --elaris-glass:         rgba(255,255,255,0.92);
+      --elaris-glass-border:  rgba(255,255,255,0.6);
+      --elaris-shadow:        0 20px 60px rgba(91,22,168,0.25);
+      --elaris-shadow-soft:   0 4px 24px rgba(91,22,168,0.12);
+      --elaris-radius-card:   24px;
+      --elaris-radius-input:  12px;
+      --elaris-radius-btn:    12px;
+      --elaris-transition:    0.25s cubic-bezier(0.4,0,0.2,1);
+      --elaris-font-primary:  'Inter', 'Noto Sans', system-ui, sans-serif;
+      --input-border:         #DDD6FE;
+      --input-focus:          #5B16A8;
+      --text-primary:         #1E0A3C;
+      --text-secondary:       #6B5FA3;
+      --text-muted:           #9CA3AF;
+      --error-color:          #DC2626;
+      --success-color:        #16A34A;
+    }
+
+    /* ═══════════════════════════════════════════
+       RESET & BASE
+    ═══════════════════════════════════════════ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--elaris-font-primary);
+      background: var(--elaris-deep-purple);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow: hidden;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* RTL support */
+    [dir="rtl"] {
+      font-family: 'Noto Nastaliq Urdu', 'Noto Sans', system-ui, sans-serif;
+      text-align: right;
+    }
+
+    /* ═══════════════════════════════════════════
+       SKIP NAVIGATION (Accessibility)
+    ═══════════════════════════════════════════ */
+    .skip-nav {
+      position: absolute;
+      top: -100%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--elaris-royal-purple);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 0 0 12px 12px;
+      font-weight: 600;
+      text-decoration: none;
+      z-index: 9999;
+      transition: top 0.2s;
+    }
+    .skip-nav:focus { top: 0; }
+
+    /* ═══════════════════════════════════════════
+       PAGE LAYOUT
+    ═══════════════════════════════════════════ */
+    .elaris-page {
+      position: relative;
+      display: flex;
+      min-height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    /* ═══════════════════════════════════════════
+       LEFT PANEL – CAMPUS ANIMATION
+    ═══════════════════════════════════════════ */
+    .campus-panel {
+      position: relative;
+      flex: 0 0 65%;
+      width: 65%;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--elaris-deep-purple) 0%, #1A0540 100%);
+    }
+
+    /* Campus GIF/video background */
+    .campus-video-wrapper {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    #campus-video {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      min-width: 100%;
+      min-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: cover;
+      object-position: center center;
+    }
+
+    /*
+     * GIF background – The source GIF contains both the campus scene (left ~65%)
+     * and an embedded login card (right ~35%). Since our left panel is 65% of the
+     * viewport and the GIF is proportional, we scale the GIF to fill the full panel
+     * width relative to the GIF's total width, anchoring left so the right portion
+     * (with the baked-in login card) is clipped by overflow:hidden.
+     *
+     * Math: Our panel = 65vw. Full GIF width represents 100%. 
+     * To show only left 65% → set background-size to (100/0.65)% = ~154% of panel width.
+     * background-position: left center keeps the campus scene anchored correctly.
+     */
+    .campus-gif-fallback {
+      position: absolute;
+      inset: 0;
+      background-image: url('public/assets/campus-animation.gif');
+      background-size: 154% auto;
+      background-position: left center;
+      background-repeat: no-repeat;
+      display: none; /* shown via JS */
+    }
+
+    /* Static image fallback */
+    .campus-static-fallback {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #2D0A70 0%, #0F0330 50%, #1A0540 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Purple overlay */
+    .campus-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(53, 16, 111, 0.55) 0%,
+        rgba(91, 22, 168, 0.35) 50%,
+        rgba(26, 5, 64, 0.65) 100%
+      );
+      z-index: 1;
+    }
+
+    /* Left panel content */
+    .campus-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      padding: 36px 48px;
+    }
+
+    /* ELARIS brand on left */
+    .campus-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .campus-brand-logo {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      /* White background on JPEG logo — show in a rounded purple container */
+      border-radius: 12px;
+      background: white;
+      padding: 4px;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+    }
+
+    .campus-brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .campus-brand-name {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--elaris-white);
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .campus-brand-tagline {
+      font-size: 0.75rem;
+      color: var(--elaris-orange-light);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* Feature pills */
+    .campus-features {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .campus-feature {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      animation: slideInLeft 0.6s ease-out both;
+    }
+
+    .campus-feature:nth-child(1) { animation-delay: 0.2s; }
+    .campus-feature:nth-child(2) { animation-delay: 0.35s; }
+    .campus-feature:nth-child(3) { animation-delay: 0.5s; }
+
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-30px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    .campus-feature-icon {
+      width: 52px;
+      height: 52px;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      transition: transform var(--elaris-transition), background var(--elaris-transition);
+    }
+
+    .campus-feature-icon:hover {
+      transform: scale(1.08);
+      background: rgba(255,255,255,0.22);
+    }
+
+    .campus-feature-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .campus-feature-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--elaris-white);
+      line-height: 1.2;
+    }
+
+    .campus-feature-desc {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.72);
+      margin-top: 2px;
+    }
+
+    /* ═══════════════════════════════════════════
+       RIGHT PANEL – LOGIN
+    ═══════════════════════════════════════════ */
+    .login-panel {
+      flex: 0 0 35%;
+      width: 35%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(160deg, #F5F0FF 0%, #EDE9FE 40%, #DDD6FE 100%);
+      position: relative;
+      padding: 24px;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    /* Decorative background blobs */
+    .login-panel::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(129,56,214,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .login-panel::after {
+      content: '';
+      position: absolute;
+      bottom: -60px;
+      left: -60px;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(192,38,211,0.1) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    /* Language selector & Navigation – top of right panel */
+    .lang-selector-wrapper {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .page-switch-link {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px solid rgba(91, 22, 168, 0.2);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--elaris-royal-purple);
+      text-decoration: none;
+      transition: all var(--elaris-transition);
+      box-shadow: 0 2px 8px rgba(91, 22, 168, 0.08);
+      white-space: nowrap;
+    }
+
+    .page-switch-link:hover {
+      border-color: var(--elaris-royal-purple);
+      background: white;
+      box-shadow: 0 4px 16px rgba(91, 22, 168, 0.18);
+      transform: translateY(-1px);
+    }
+
+    [dir="rtl"] .lang-selector-wrapper {
+      right: auto;
+      left: 20px;
+    }
+
+    .lang-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      border: 1.5px solid rgba(91,22,168,0.2);
+      border-radius: 10px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--elaris-royal-purple);
+      transition: all var(--elaris-transition);
+      box-shadow: 0 2px 8px rgba(91,22,168,0.08);
+      white-space: nowrap;
+    }
+
+    .lang-btn:hover, .lang-btn:focus-visible {
+      border-color: var(--elaris-royal-purple);
+      box-shadow: 0 4px 16px rgba(91,22,168,0.18);
+      outline: none;
+    }
+
+    .lang-btn svg {
+      flex-shrink: 0;
+    }
+
+    /* Language dropdown */
+    .lang-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 240px;
+      background: white;
+      border: 1.5px solid rgba(91,22,168,0.15);
+      border-radius: 14px;
+      box-shadow: 0 16px 48px rgba(91,22,168,0.2);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(-8px) scale(0.97);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+    }
+
+    [dir="rtl"] .lang-dropdown {
+      right: auto;
+      left: 0;
+    }
+
+    .lang-dropdown.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: all;
+    }
+
+    .lang-search-wrapper {
+      padding: 10px;
+      border-bottom: 1px solid #F3F4F6;
+    }
+
+    .lang-search {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1.5px solid #E5E7EB;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      outline: none;
+      transition: border-color 0.2s;
+      font-family: var(--elaris-font-primary);
+    }
+
+    .lang-search:focus {
+      border-color: var(--elaris-royal-purple);
+    }
+
+    .lang-list {
+      max-height: 260px;
+      overflow-y: auto;
+      padding: 4px 0;
+      scrollbar-width: thin;
+      scrollbar-color: #DDD6FE transparent;
+    }
+
+    .lang-list::-webkit-scrollbar { width: 4px; }
+    .lang-list::-webkit-scrollbar-thumb { background: #DDD6FE; border-radius: 4px; }
+
+    .lang-group-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding: 8px 14px 4px;
+    }
+
+    .lang-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: background 0.15s;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+    }
+
+    .lang-option[dir="rtl"] { text-align: right; }
+
+    .lang-option:hover, .lang-option:focus-visible {
+      background: var(--elaris-lavender);
+      outline: none;
+    }
+
+    .lang-option.active {
+      background: var(--elaris-lavender-mid);
+      color: var(--elaris-royal-purple);
+      font-weight: 700;
+    }
+
+    .lang-option-check {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: var(--elaris-royal-purple);
+      margin-left: auto;
+    }
+
+    /* ═══════════════════════════════════════════
+       LOGIN CARD
+    ═══════════════════════════════════════════ */
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--elaris-glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1.5px solid var(--elaris-glass-border);
+      border-radius: var(--elaris-radius-card);
+      box-shadow: var(--elaris-shadow);
+      padding: 40px 36px;
+      position: relative;
+      animation: cardEntrance 0.6s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+
+    @keyframes cardEntrance {
+      from { opacity: 0; transform: translateY(32px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Card Header */
+    .card-logo-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .card-logo {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      /* JPEG logo has white bg — display in a clean circle container */
+      border-radius: 50%;
+      background: white;
+      padding: 6px;
+      box-shadow: 0 6px 24px rgba(91,22,168,0.25);
+      animation: logoFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-6px); }
+    }
+
+    /* Reduce motion */
+    @media (prefers-reduced-motion: reduce) {
+      .card-logo { animation: none; }
+      .campus-feature { animation: none; opacity: 1; transform: none; }
+      * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+
+    .card-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      text-align: center;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+
+    .card-title span {
+      color: var(--elaris-royal-purple);
+    }
+
+    .card-subtitle {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      text-align: center;
+      margin-bottom: 28px;
+      line-height: 1.5;
+      padding: 0 4px;
+    }
+
+    /* ═══════════════════════════════════════════
+       FORM VIEWS (Login + Forgot Password)
+    ═══════════════════════════════════════════ */
+    .form-view {
+      display: none;
+    }
+
+    .form-view.active {
+      display: block;
+    }
+
+    /* Form groups */
+    .form-group {
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      letter-spacing: 0.03em;
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+    }
+
+    [dir="rtl"] .input-icon {
+      left: auto;
+      right: 14px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 14px 12px 42px;
+      border: 1.5px solid var(--input-border);
+      border-radius: var(--elaris-radius-input);
+      font-size: 0.9rem;
+      font-family: var(--elaris-font-primary);
+      color: var(--text-primary);
+      background: rgba(255,255,255,0.8);
+      transition: border-color var(--elaris-transition), box-shadow var(--elaris-transition), background var(--elaris-transition);
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    [dir="rtl"] .form-input {
+      padding: 12px 42px 12px 14px;
+      text-align: right;
+    }
+
+    .form-input:focus {
+      border-color: var(--elaris-royal-purple);
+      background: white;
+      box-shadow: 0 0 0 4px rgba(91,22,168,0.08);
+    }
+
+    .form-input.error {
+      border-color: var(--error-color);
+      box-shadow: 0 0 0 4px rgba(220,38,38,0.08);
+    }
+
+    .form-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    /* Password toggle */
+    .password-toggle {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-muted);
+      padding: 4px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      transition: color var(--elaris-transition);
+    }
+
+    [dir="rtl"] .password-toggle {
+      right: auto;
+      left: 14px;
+    }
+
+    .password-toggle:hover { color: var(--elaris-royal-purple); }
+    .password-toggle:focus-visible {
+      outline: 2px solid var(--elaris-royal-purple);
+      outline-offset: 2px;
+    }
+
+    /* Field error message */
+    .field-error {
+      font-size: 0.75rem;
+      color: var(--error-color);
+      margin-top: 5px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity 0.2s, max-height 0.2s;
+    }
+
+    .field-error.visible {
+      opacity: 1;
+      max-height: 40px;
+    }
+
+    /* Remember me + Forgot password row */
+    .form-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .remember-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+      user-select: none;
+    }
+
+    .remember-checkbox {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--elaris-royal-purple);
+      border-radius: 4px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .forgot-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--elaris-magenta);
+      text-decoration: none;
+      transition: color var(--elaris-transition), opacity var(--elaris-transition);
+    }
+
+    .forgot-link:hover { color: var(--elaris-royal-purple); }
+    .forgot-link:focus-visible {
+      outline: 2px solid var(--elaris-royal-purple);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* ═══════════════════════════════════════════
+       BUTTONS
+    ═══════════════════════════════════════════ */
+    .btn-primary {
+      width: 100%;
+      padding: 14px 24px;
+      background: linear-gradient(135deg, var(--elaris-royal-purple) 0%, var(--elaris-violet) 100%);
+      color: white;
+      border: none;
+      border-radius: var(--elaris-radius-btn);
+      font-size: 0.95rem;
+      font-weight: 700;
+      font-family: var(--elaris-font-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all var(--elaris-transition);
+      box-shadow: 0 4px 20px rgba(91,22,168,0.35);
+      position: relative;
+      overflow: hidden;
+      letter-spacing: 0.02em;
+      text-transform: none;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity var(--elaris-transition);
+    }
+
+    .btn-primary:hover::before { opacity: 1; }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(91,22,168,0.45);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 10px rgba(91,22,168,0.3);
+    }
+
+    .btn-primary:focus-visible {
+      outline: 3px solid var(--elaris-orange);
+      outline-offset: 3px;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Loading spinner */
+    .btn-spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255,255,255,0.4);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Google button */
+    .btn-google {
+      width: 100%;
+      padding: 12px 20px;
+      background: white;
+      color: #374151;
+      border: 1.5px solid #E5E7EB;
+      border-radius: var(--elaris-radius-btn);
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: var(--elaris-font-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all var(--elaris-transition);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+
+    .btn-google:hover {
+      border-color: #D1D5DB;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transform: translateY(-1px);
+    }
+
+    .btn-google:focus-visible {
+      outline: 3px solid var(--elaris-royal-purple);
+      outline-offset: 3px;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 12px 20px;
+      background: transparent;
+      color: var(--elaris-royal-purple);
+      border: 1.5px solid var(--elaris-royal-purple);
+      border-radius: var(--elaris-radius-btn);
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: var(--elaris-font-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all var(--elaris-transition);
+      margin-top: 10px;
+    }
+
+    .btn-secondary:hover {
+      background: var(--elaris-lavender);
+    }
+
+    .btn-secondary:focus-visible {
+      outline: 3px solid var(--elaris-royal-purple);
+      outline-offset: 3px;
+    }
+
+    /* Divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 18px 0;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #DDD6FE, transparent);
+    }
+
+    /* Create account */
+    .create-account {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 18px;
+    }
+
+    .create-account a {
+      color: var(--elaris-royal-purple);
+      font-weight: 700;
+      text-decoration: none;
+      transition: color var(--elaris-transition);
+    }
+
+    .create-account a:hover { color: var(--elaris-magenta); }
+    .create-account a:focus-visible {
+      outline: 2px solid var(--elaris-royal-purple);
+      outline-offset: 2px;
+      border-radius: 3px;
+    }
+
+    /* ═══════════════════════════════════════════
+       TOAST NOTIFICATIONS
+    ═══════════════════════════════════════════ */
+    .toast-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    [dir="rtl"] .toast-container {
+      right: auto;
+      left: 20px;
+    }
+
+    .toast {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      max-width: 340px;
+      pointer-events: all;
+      animation: toastIn 0.35s cubic-bezier(0.34,1.56,0.64,1) both;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateX(100%); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    .toast.removing {
+      animation: toastOut 0.25s ease forwards;
+    }
+
+    @keyframes toastOut {
+      to { opacity: 0; transform: translateX(120%); }
+    }
+
+    .toast-success {
+      background: #F0FDF4;
+      color: #15803D;
+      border: 1px solid #BBF7D0;
+    }
+
+    .toast-error {
+      background: #FEF2F2;
+      color: #DC2626;
+      border: 1px solid #FECACA;
+    }
+
+    .toast-info {
+      background: var(--elaris-lavender);
+      color: var(--elaris-royal-purple);
+      border: 1px solid #DDD6FE;
+    }
+
+    /* ═══════════════════════════════════════════
+       GLOBAL ALERT BAR (above card)
+    ═══════════════════════════════════════════ */
+    .alert-bar {
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      border: 1px solid transparent;
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity 0.3s, max-height 0.3s;
+    }
+
+    .alert-bar.visible {
+      opacity: 1;
+      max-height: 100px;
+    }
+
+    .alert-error {
+      background: #FEF2F2;
+      color: #DC2626;
+      border-color: #FECACA;
+    }
+
+    .alert-success {
+      background: #F0FDF4;
+      color: #15803D;
+      border-color: #BBF7D0;
+    }
+
+    /* ═══════════════════════════════════════════
+       RESPONSIVE LAYOUTS
+    ═══════════════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .campus-panel { flex: 0 0 55%; width: 55%; }
+      .login-panel  { flex: 0 0 45%; width: 45%; }
+      .campus-content { padding: 28px 32px; }
+    }
+
+    @media (max-width: 768px) {
+      body { overflow: auto; }
+
+      .elaris-page {
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      .campus-panel {
+        flex: none;
+        width: 100%;
+        height: 220px;
+        min-height: 220px;
+      }
+
+      .campus-content {
+        padding: 20px 24px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        height: 220px;
+      }
+
+      .campus-features {
+        flex-direction: row;
+        gap: 10px;
+      }
+
+      .campus-feature-desc { display: none; }
+      .campus-feature-icon { width: 42px; height: 42px; font-size: 1.2rem; }
+      .campus-feature-title { font-size: 0.75rem; }
+      .campus-brand-name { font-size: 1.3rem; }
+      .campus-brand-tagline { font-size: 0.65rem; }
+      .campus-brand-logo { width: 40px; height: 40px; }
+
+      .login-panel {
+        flex: none;
+        width: 100%;
+        padding: 20px 16px 32px;
+        overflow-y: visible;
+        background: linear-gradient(160deg, #F5F0FF 0%, #EDE9FE 100%);
+      }
+
+      .login-card {
+        padding: 28px 24px;
+        border-radius: 20px;
+      }
+
+      .lang-selector-wrapper {
+        top: 14px;
+        right: 14px;
+      }
+
+      .card-logo { width: 64px; height: 64px; }
+      .card-title { font-size: 1.3rem; }
+    }
+
+    @media (max-width: 480px) {
+      .login-card { padding: 24px 18px; border-radius: 16px; }
+      .card-title { font-size: 1.2rem; }
+      .btn-primary { font-size: 0.9rem; }
+    }
+
+    /* ═══════════════════════════════════════════
+       FOCUS VISIBLE (High contrast)
+    ═══════════════════════════════════════════ */
+    :focus-visible {
+      outline: 2px solid var(--elaris-royal-purple);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-contrast: high) {
+      :root {
+        --elaris-royal-purple: #4A0E9A;
+        --text-primary: #0A0020;
+        --input-border: #6B21A8;
+      }
+    }
+
+    /* ═══════════════════════════════════════════
+       UTILITY
+    ═══════════════════════════════════════════ */
+    .visually-hidden {
+      position: absolute;
+      width: 1px; height: 1px;
+      margin: -1px; padding: 0;
+      overflow: hidden; clip: rect(0,0,0,0);
+      white-space: nowrap; border: 0;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ELARIS Dashboards Quick Switcher */
+    .dash-nav-pill-bar {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 999;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid #E2D9F3;
+      border-radius: 9999px;
+      padding: 4px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 20px rgba(91, 22, 168, 0.14);
+      user-select: none;
+    }
+
+    .dash-nav-pill-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #5B16A8;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding-right: 6px;
+      border-right: 1px solid #E2D9F3;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dash-nav-btn {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      text-decoration: none;
+      color: #4B5563;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dash-nav-btn:hover {
+      background: #F3E8FF;
+      color: #5B16A8;
+    }
+
+    .dash-nav-btn.active {
+      background: #5B16A8;
+      color: #FFFFFF;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(91, 22, 168, 0.25);
+    }
+  </style>
+</head>
+<body>
+
+<!-- Skip navigation link for screen readers -->
+<a href="#login-form" class="skip-nav">Skip to login form</a>
+
+<!-- Toast notification container -->
+<div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+<!-- ═══════════════════════════════════════════
+     MAIN PAGE LAYOUT
+═══════════════════════════════════════════ -->
+<main class="elaris-page" role="main">
+
+  <!-- ─────────────────────────────────────
+       LEFT: CAMPUS ANIMATION PANEL
+  ───────────────────────────────────── -->
+  <section class="campus-panel" aria-label="ELARIS Campus" aria-hidden="true">
+
+    <!-- Campus animation: GIF shown directly (no MP4 available) -->
+    <div class="campus-video-wrapper" style="display:none;" aria-hidden="true">
+      <video id="campus-video" muted loop playsinline aria-hidden="true" preload="none">
+        <source src="public/assets/campus-animation.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+    <!-- GIF campus background (cropped to hide baked-in login UI) -->
+    <div class="campus-gif-fallback" id="campus-gif" aria-hidden="true" style="display:block;"></div>
+
+    <!-- Purple brand overlay -->
+    <div class="campus-overlay" aria-hidden="true"></div>
+
+    <!-- Left panel content -->
+    <div class="campus-content">
+
+      <!-- ELARIS brand -->
+      <div class="campus-brand">
+        <img
+          src="public/assets/elaris-logo.png"
+          alt="ELARIS Logo"
+          class="campus-brand-logo"
+          id="campus-logo-img"
+          onerror="this.style.display='none'; document.getElementById('campus-logo-svg').style.display='flex';"
+        />
+        <!-- SVG fallback logo if PNG not found -->
+        <div id="campus-logo-svg" style="display:none; width:56px; height:56px; background:linear-gradient(135deg,#F59E0B,#C026D3); border-radius:14px; align-items:center; justify-content:center; font-size:1.5rem;">🎓</div>
+        <div class="campus-brand-text">
+          <span class="campus-brand-name">ELARIS</span>
+          <span class="campus-brand-tagline" id="campus-tagline">Innovation Without Exclusion</span>
+        </div>
+      </div>
+
+      <!-- Feature pills -->
+      <div class="campus-features" role="list">
+        <div class="campus-feature" role="listitem">
+          <div class="campus-feature-icon" aria-hidden="true">📚</div>
+          <div class="campus-feature-text">
+            <span class="campus-feature-title" id="feat-learn">Learn</span>
+            <span class="campus-feature-desc">Personalised courses for every learner</span>
+          </div>
+        </div>
+        <div class="campus-feature" role="listitem">
+          <div class="campus-feature-icon" aria-hidden="true">💬</div>
+          <div class="campus-feature-text">
+            <span class="campus-feature-title" id="feat-communicate">Communicate</span>
+            <span class="campus-feature-desc">Connect with teachers and peers</span>
+          </div>
+        </div>
+        <div class="campus-feature" role="listitem">
+          <div class="campus-feature-icon" aria-hidden="true">📈</div>
+          <div class="campus-feature-text">
+            <span class="campus-feature-title" id="feat-grow">Grow</span>
+            <span class="campus-feature-desc">Track progress and achieve goals</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────
+       RIGHT: LOGIN PANEL
+  ───────────────────────────────────── -->
+  <section class="login-panel" aria-label="Login">
+
+    <!-- Navigation & Language Selector -->
+    <div class="lang-selector-wrapper" role="navigation" aria-label="Navigation and Language selector">
+      <a href="profile-setup.html" class="page-switch-link" title="Open Page 2: Set Up Your Profile">
+        <span>Page 2: Profile Setup</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+
+      <button
+        class="lang-btn"
+        id="lang-btn"
+        aria-haspopup="listbox"
+        aria-expanded="false"
+        aria-label="Select language"
+        type="button"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+        <span id="lang-btn-text">Language / மொழி</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </button>
+
+      <div
+        class="lang-dropdown"
+        id="lang-dropdown"
+        role="listbox"
+        aria-label="Available languages"
+        tabindex="-1"
+      >
+        <div class="lang-search-wrapper">
+          <input
+            type="search"
+            class="lang-search"
+            id="lang-search"
+            placeholder="Search language..."
+            aria-label="Search language"
+            autocomplete="off"
+          />
+        </div>
+        <div class="lang-list" id="lang-list" role="group"></div>
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────────────
+         SINGLE LOGIN CARD
+    ───────────────────────────────────── -->
+    <div
+      class="login-card"
+      id="login-card"
+      role="region"
+      aria-label="ELARIS Login"
+    >
+
+      <!-- Logo + heading -->
+      <div class="card-logo-wrapper">
+        <img
+          src="public/assets/elaris-logo.png"
+          alt="ELARIS – Inclusive Educational Platform"
+          class="card-logo"
+          id="card-logo-img"
+          onerror="this.style.display='none'; document.getElementById('card-logo-fallback').style.display='block';"
+        />
+        <div
+          id="card-logo-fallback"
+          style="display:none; font-size:3.5rem; line-height:1;"
+          aria-hidden="true"
+        >🎓</div>
+      </div>
+
+      <h1 class="card-title" id="card-title">
+        Welcome to <span>ELARIS</span>
+      </h1>
+      <p class="card-subtitle" id="card-subtitle">
+        Your Journey Towards Inclusive Learning Begins Here.
+      </p>
+
+      <!-- Global alert bar -->
+      <div
+        class="alert-bar"
+        id="global-alert"
+        role="alert"
+        aria-live="assertive"
+        aria-atomic="true"
+      ></div>
+
+      <!-- ═══════════════════════════
+           VIEW 1: LOGIN FORM
+      ═══════════════════════════ -->
+      <div class="form-view active" id="view-login">
+        <form
+          id="login-form"
+          novalidate
+          autocomplete="on"
+          aria-label="Login form"
+        >
+
+          <!-- Email / Username -->
+          <div class="form-group" id="group-email">
+            <label class="form-label" for="input-email" id="label-email">
+              Email / Username
+            </label>
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+              </span>
+              <input
+                type="text"
+                class="form-input"
+                id="input-email"
+                name="email"
+                autocomplete="username email"
+                aria-required="true"
+                aria-describedby="error-email"
+                spellcheck="false"
+              />
+            </div>
+            <div class="field-error" id="error-email" role="alert" aria-live="polite">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+              </svg>
+              <span id="error-email-text"></span>
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group" id="group-password">
+            <label class="form-label" for="input-password" id="label-password">
+              Password
+            </label>
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+              </span>
+              <input
+                type="password"
+                class="form-input"
+                id="input-password"
+                name="password"
+                autocomplete="current-password"
+                aria-required="true"
+                aria-describedby="error-password"
+                style="padding-right: 46px;"
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                id="password-toggle"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                <!-- Eye icon -->
+                <svg id="eye-icon-show" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+                <!-- Eye-off icon (hidden) -->
+                <svg id="eye-icon-hide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="hidden">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                  <line x1="1" y1="1" x2="23" y2="23"/>
+                </svg>
+              </button>
+            </div>
+            <div class="field-error" id="error-password" role="alert" aria-live="polite">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+              </svg>
+              <span id="error-password-text"></span>
+            </div>
+          </div>
+
+          <!-- Remember Me + Forgot Password -->
+          <div class="form-row">
+            <label class="remember-label">
+              <input
+                type="checkbox"
+                class="remember-checkbox"
+                id="remember-me"
+                name="remember"
+                autocomplete="off"
+              />
+              <span id="label-remember">Remember Me</span>
+            </label>
+            <a
+              href="#"
+              class="forgot-link"
+              id="forgot-link"
+              role="button"
+              aria-label="Forgot password - click to reset"
+            >Forgot Password?</a>
+          </div>
+
+          <!-- Login Button (ONE and only) -->
+          <button
+            type="submit"
+            class="btn-primary"
+            id="btn-login"
+            aria-label="Login to ELARIS"
+          >
+            <span id="btn-login-text">Login</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" id="btn-login-arrow" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </button>
+
+        </form>
+
+        <!-- Divider + Google -->
+        <div class="divider"><span id="label-or">OR</span></div>
+
+        <button
+          type="button"
+          class="btn-google"
+          id="btn-google"
+          aria-label="Continue with Google"
+        >
+          <!-- Google G icon -->
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+          </svg>
+          <span id="btn-google-text">Continue with Google</span>
+        </button>
+
+        <!-- Create account link -->
+        <p class="create-account" id="create-account-text">
+          Don't have an account? <a href="#" id="signup-link" aria-label="Create a new ELARIS account">Sign Up</a>
+        </p>
+
+      </div><!-- end view-login -->
+
+      <!-- ═══════════════════════════
+           VIEW 2: FORGOT PASSWORD
+      ═══════════════════════════ -->
+      <div class="form-view" id="view-forgot">
+        <form
+          id="forgot-form"
+          novalidate
+          aria-label="Password reset form"
+        >
+          <div class="form-group" id="group-reset-email">
+            <label class="form-label" for="input-reset-email" id="label-reset-email">
+              Email / Username
+            </label>
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+              </span>
+              <input
+                type="text"
+                class="form-input"
+                id="input-reset-email"
+                name="reset-email"
+                autocomplete="email"
+                aria-required="true"
+                aria-describedby="error-reset-email"
+              />
+            </div>
+            <div class="field-error" id="error-reset-email" role="alert">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+              </svg>
+              <span id="error-reset-email-text"></span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary" id="btn-send-reset">
+            <span id="btn-reset-text">Send Reset Link</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </button>
+
+          <button type="button" class="btn-secondary" id="btn-back-login">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            <span id="btn-back-text">Back to Login</span>
+          </button>
+        </form>
+      </div><!-- end view-forgot -->
+
+    </div><!-- end login-card -->
+
+  </section>
+
+</main>
+
+<!-- ═══════════════════════════════════════════
+     TRANSLATION DATA
+═══════════════════════════════════════════ -->
+<script src="src/i18n/translations.js"></script>
+
+<!-- ═══════════════════════════════════════════
+     APPLICATION SCRIPT
+═══════════════════════════════════════════ -->
+<script>
+/* ════════════════════════════════════════════════════════════
+   ELARIS LOGIN PAGE – Application Logic
+   Version: 1.0.0
+   Author : ELARIS Development
+════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  // ── State ──────────────────────────────────────────────
+  let currentLang   = 'en';
+  let dropdownOpen  = false;
+  let currentView   = 'login'; // 'login' | 'forgot'
+
+  // ── DOM refs ───────────────────────────────────────────
+  const $ = id => document.getElementById(id);
+
+  // Video
+  const campusVideo   = $('campus-video');
+  const campusGif     = $('campus-gif');
+
+  // Language
+  const langBtn       = $('lang-btn');
+  const langBtnText   = $('lang-btn-text');
+  const langDropdown  = $('lang-dropdown');
+  const langSearch    = $('lang-search');
+  const langList      = $('lang-list');
+
+  // Card
+  const cardTitle     = $('card-title');
+  const cardSubtitle  = $('card-subtitle');
+  const campusTagline = $('campus-tagline');
+
+  // Login form
+  const loginForm     = $('login-form');
+  const inputEmail    = $('input-email');
+  const inputPassword = $('input-password');
+  const rememberMe    = $('remember-me');
+  const forgotLink    = $('forgot-link');
+  const btnLogin      = $('btn-login');
+  const globalAlert   = $('global-alert');
+  const viewLogin     = $('view-login');
+
+  // Password toggle
+  const passToggle    = $('password-toggle');
+  const eyeShow       = $('eye-icon-show');
+  const eyeHide       = $('eye-icon-hide');
+
+  // Forgot form
+  const viewForgot    = $('view-forgot');
+  const forgotForm    = $('forgot-form');
+  const inputResetEmail = $('input-reset-email');
+  const btnSendReset  = $('btn-send-reset');
+  const btnBackLogin  = $('btn-back-login');
+
+  // Toast
+  const toastContainer = $('toast-container');
+
+  // Feature labels
+  const featLearn     = $('feat-learn');
+  const featComm      = $('feat-communicate');
+  const featGrow      = $('feat-grow');
+
+
+  /* ══════════════════════════════════════════════════════
+     1. VIDEO MANAGEMENT
+  ══════════════════════════════════════════════════════ */
+  function initVideo() {
+    // GIF is shown directly via HTML (style="display:block")
+    // No MP4 available – video element is hidden, GIF handles animation
+    // If a campus-animation.mp4 is added later, remove display:none from .campus-video-wrapper
+    // and re-enable autoplay logic below.
+    const gifEl = document.getElementById('campus-gif');
+    if (gifEl) gifEl.style.display = 'block';
+  }
+
+
+  /* ══════════════════════════════════════════════════════
+     2. LANGUAGE SYSTEM
+  ══════════════════════════════════════════════════════ */
+  function initLanguage() {
+    // Restore saved preference
+    const saved = localStorage.getItem('elaris_lang') || 'en';
+    buildLangList(ELARIS_LANGUAGES);
+    applyLanguage(saved);
+    updateLangSearch('');
+  }
+
+  function buildLangList(langs) {
+    langList.innerHTML = '';
+
+    // Priority group
+    const priorityLangs = langs.filter(l => l.priority);
+    const otherLangs    = langs.filter(l => !l.priority);
+
+    if (priorityLangs.length) {
+      const lbl = document.createElement('div');
+      lbl.className = 'lang-group-label';
+      lbl.textContent = 'Priority Languages';
+      langList.appendChild(lbl);
+      priorityLangs.forEach(addLangOption);
+
+      const sep = document.createElement('div');
+      sep.className = 'lang-group-label';
+      sep.textContent = 'All Languages';
+      langList.appendChild(sep);
+    }
+
+    otherLangs.forEach(addLangOption);
+  }
+
+  function addLangOption(lang) {
+    const btn  = document.createElement('button');
+    const t    = ELARIS_TRANSLATIONS[lang.code] || {};
+    btn.type   = 'button';
+    btn.role   = 'option';
+    btn.className = 'lang-option' + (lang.code === currentLang ? ' active' : '');
+    btn.dataset.code = lang.code;
+    btn.dir    = t.dir || 'ltr';
+    btn.setAttribute('aria-selected', lang.code === currentLang ? 'true' : 'false');
+    btn.textContent = lang.name;
+
+    if (lang.code === currentLang) {
+      const check = document.createElement('svg');
+      check.setAttribute('width','16'); check.setAttribute('height','16');
+      check.setAttribute('viewBox','0 0 24 24'); check.setAttribute('fill','none');
+      check.setAttribute('stroke','currentColor'); check.setAttribute('stroke-width','2.5');
+      check.setAttribute('aria-hidden','true');
+      check.className = 'lang-option-check';
+      check.innerHTML = '<polyline points="20 6 9 17 4 12"/>';
+      btn.appendChild(check);
+    }
+
+    btn.addEventListener('click', () => {
+      applyLanguage(lang.code);
+      closeLangDropdown();
+    });
+
+    langList.appendChild(btn);
+  }
+
+  function applyLanguage(code) {
+    if (!ELARIS_TRANSLATIONS[code]) code = 'en';
+    currentLang = code;
+    const t = ELARIS_TRANSLATIONS[code];
+    const dir = t.dir || 'ltr';
+
+    // Save preference
+    localStorage.setItem('elaris_lang', code);
+
+    // Apply document direction
+    document.documentElement.lang = code;
+    document.documentElement.dir  = dir;
+
+    // Update language button
+    langBtnText.textContent = t.langName + (code !== 'en' ? ' / Language' : '');
+
+    // Update card title & subtitle
+    cardTitle.innerHTML = '';
+    const welcome = t.welcome || '';
+    // Split "Welcome to ELARIS" so ELARIS is highlighted
+    const elarisIdx = welcome.toUpperCase().indexOf('ELARIS');
+    if (elarisIdx > -1) {
+      cardTitle.textContent = welcome.substring(0, elarisIdx);
+      const span = document.createElement('span');
+      span.textContent = 'ELARIS';
+      cardTitle.appendChild(span);
+      cardTitle.append(welcome.substring(elarisIdx + 6));
+    } else {
+      cardTitle.textContent = welcome;
+    }
+
+    cardSubtitle.textContent   = t.subtitle        || '';
+    campusTagline.textContent  = t.tagline          || 'Innovation Without Exclusion';
+
+    // Form placeholders and labels
+    inputEmail.placeholder     = t.emailPlaceholder || 'Email / Username';
+    inputPassword.placeholder  = t.passwordPlaceholder || 'Password';
+    $('label-email').textContent     = t.emailPlaceholder   || 'Email / Username';
+    $('label-password').textContent  = t.passwordPlaceholder || 'Password';
+    $('label-remember').textContent  = t.rememberMe         || 'Remember Me';
+    forgotLink.textContent           = t.forgotPassword     || 'Forgot Password?';
+    $('btn-login-text').textContent  = t.loginBtn           || 'Login';
+    $('label-or').textContent        = t.orContinue         || 'OR';
+    $('btn-google-text').textContent = t.googleLogin        || 'Continue with Google';
+    $('create-account-text').innerHTML = t.createAccount || "Don't have an account? <a href='#' id='signup-link'>Sign Up</a>";
+
+    // Password toggle aria labels
+    passToggle.setAttribute('aria-label',
+      inputPassword.type === 'password' ? (t.showPassword || 'Show password') : (t.hidePassword || 'Hide password'));
+
+    // Forgot form
+    $('label-reset-email').textContent = t.emailPlaceholder || 'Email / Username';
+    inputResetEmail.placeholder        = t.emailPlaceholder || 'Email / Username';
+    $('btn-reset-text').textContent    = t.sendReset        || 'Send Reset Link';
+    $('btn-back-text').textContent     = t.backToLogin      || 'Back to Login';
+
+    // Search placeholder
+    langSearch.placeholder = t.searchLang || 'Search language...';
+
+    // Campus feature labels
+    featLearn.textContent = t.learn       || 'Learn';
+    featComm.textContent  = t.communicate || 'Communicate';
+    featGrow.textContent  = t.grow        || 'Grow';
+
+    // RTL adjustments
+    if (dir === 'rtl') {
+      document.body.style.fontFamily = "'Noto Nastaliq Urdu', 'Noto Sans', system-ui, sans-serif";
+    } else {
+      document.body.style.fontFamily = '';
+    }
+
+    // Rebuild lang list to reflect active selection
+    buildLangList(ELARIS_LANGUAGES);
+  }
+
+  function updateLangSearch(query) {
+    const q = query.trim().toLowerCase();
+    const filtered = ELARIS_LANGUAGES.filter(l =>
+      l.name.toLowerCase().includes(q) ||
+      l.code.toLowerCase().includes(q) ||
+      (ELARIS_TRANSLATIONS[l.code]?.langName || '').toLowerCase().includes(q)
+    );
+
+    langList.innerHTML = '';
+    if (!filtered.length) {
+      langList.innerHTML = '<p style="padding:12px 14px;color:#9CA3AF;font-size:0.82rem;">No languages found</p>';
+      return;
+    }
+
+    const priority = filtered.filter(l => l.priority);
+    const other    = filtered.filter(l => !l.priority);
+
+    if (priority.length && !q) {
+      const lbl = document.createElement('div');
+      lbl.className = 'lang-group-label';
+      lbl.textContent = 'Priority Languages';
+      langList.appendChild(lbl);
+    }
+    priority.forEach(addLangOption);
+
+    if (other.length && !q && priority.length) {
+      const lbl = document.createElement('div');
+      lbl.className = 'lang-group-label';
+      lbl.textContent = 'All Languages';
+      langList.appendChild(lbl);
+    }
+    other.forEach(addLangOption);
+  }
+
+
+  /* ══════════════════════════════════════════════════════
+     3. LANGUAGE DROPDOWN TOGGLE
+  ══════════════════════════════════════════════════════ */
+  function openLangDropdown() {
+    langDropdown.classList.add('open');
+    langBtn.setAttribute('aria-expanded', 'true');
+    dropdownOpen = true;
+    langSearch.value = '';
+    updateLangSearch('');
+    setTimeout(() => langSearch.focus(), 50);
+  }
+
+  function closeLangDropdown() {
+    langDropdown.classList.remove('open');
+    langBtn.setAttribute('aria-expanded', 'false');
+    dropdownOpen = false;
+  }
+
+  langBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    dropdownOpen ? closeLangDropdown() : openLangDropdown();
+  });
+
+  langBtn.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      dropdownOpen ? closeLangDropdown() : openLangDropdown();
+    }
+    if (e.key === 'Escape') closeLangDropdown();
+  });
+
+  langSearch.addEventListener('input', () => {
+    updateLangSearch(langSearch.value);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!langBtn.contains(e.target) && !langDropdown.contains(e.target)) {
+      closeLangDropdown();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && dropdownOpen) closeLangDropdown();
+  });
+
+
+  /* ══════════════════════════════════════════════════════
+     4. PASSWORD VISIBILITY TOGGLE
+  ══════════════════════════════════════════════════════ */
+  function initPasswordToggle() {
+    passToggle.addEventListener('click', () => {
+      const isHidden = inputPassword.type === 'password';
+      inputPassword.type = isHidden ? 'text' : 'password';
+      eyeShow.classList.toggle('hidden', isHidden);
+      eyeHide.classList.toggle('hidden', !isHidden);
+      passToggle.setAttribute('aria-pressed', isHidden ? 'true' : 'false');
+      const t = ELARIS_TRANSLATIONS[currentLang] || {};
+      passToggle.setAttribute('aria-label', isHidden ? (t.hidePassword || 'Hide password') : (t.showPassword || 'Show password'));
+      inputPassword.focus();
+    });
+  }
+
+
+  /* ══════════════════════════════════════════════════════
+     5. FORM VALIDATION
+  ══════════════════════════════════════════════════════ */
+  function getTranslations() {
+    return ELARIS_TRANSLATIONS[currentLang] || ELARIS_TRANSLATIONS['en'];
+  }
+
+  function validateEmail(value) {
+    const t = getTranslations();
+    if (!value.trim()) return t.emailRequired;
+    // Allow email or username (at least 3 chars, or email format)
+    const emailReg = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (value.includes('@') && !emailReg.test(value)) return t.emailInvalid;
+    if (!value.includes('@') && value.trim().length < 3) return t.emailInvalid;
+    return '';
+  }
+
+  function validatePassword(value) {
+    const t = getTranslations();
+    if (!value) return t.passwordRequired;
+    if (value.length < 6) return t.passwordMinLength;
+    return '';
+  }
+
+  function showFieldError(inputEl, errorEl, errorTextEl, msg) {
+    if (msg) {
+      inputEl.classList.add('error');
+      inputEl.setAttribute('aria-invalid', 'true');
+      errorEl.classList.add('visible');
+      errorTextEl.textContent = msg;
+    } else {
+      inputEl.classList.remove('error');
+      inputEl.setAttribute('aria-invalid', 'false');
+      errorEl.classList.remove('visible');
+      errorTextEl.textContent = '';
+    }
+    return !msg;
+  }
+
+  function showGlobalAlert(msg, type = 'error') {
+    globalAlert.className = 'alert-bar alert-' + type + ' visible';
+    globalAlert.innerHTML = `
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" flex-shrink="0" aria-hidden="true">
+        ${type === 'error'
+          ? '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>'
+          : '<path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>'}
+      </svg>
+      <span>${msg}</span>`;
+  }
+
+  function hideGlobalAlert() {
+    globalAlert.className = 'alert-bar';
+    globalAlert.innerHTML = '';
+  }
+
+  // Live validation on blur
+  inputEmail.addEventListener('blur', () => {
+    const err = validateEmail(inputEmail.value);
+    showFieldError(inputEmail, $('error-email'), $('error-email-text'), err);
+  });
+
+  inputPassword.addEventListener('blur', () => {
+    const err = validatePassword(inputPassword.value);
+    showFieldError(inputPassword, $('error-password'), $('error-password-text'), err);
+  });
+
+  // Clear errors on input
+  inputEmail.addEventListener('input', () => {
+    if (inputEmail.classList.contains('error')) {
+      showFieldError(inputEmail, $('error-email'), $('error-email-text'), '');
+    }
+    hideGlobalAlert();
+  });
+
+  inputPassword.addEventListener('input', () => {
+    if (inputPassword.classList.contains('error')) {
+      showFieldError(inputPassword, $('error-password'), $('error-password-text'), '');
+    }
+    hideGlobalAlert();
+  });
+
+
+  /* ══════════════════════════════════════════════════════
+     6. LOGIN FORM SUBMISSION
+  ══════════════════════════════════════════════════════ */
+  loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    hideGlobalAlert();
+
+    const emailVal = inputEmail.value;
+    const passVal  = inputPassword.value;
+    const t        = getTranslations();
+
+    // Validate
+    const emailErr = validateEmail(emailVal);
+    const passErr  = validatePassword(passVal);
+
+    const emailOk = showFieldError(inputEmail, $('error-email'), $('error-email-text'), emailErr);
+    const passOk  = showFieldError(inputPassword, $('error-password'), $('error-password-text'), passErr);
+
+    if (!emailOk) { inputEmail.focus(); return; }
+    if (!passOk)  { inputPassword.focus(); return; }
+
+    // Loading state
+    setLoginLoading(true);
+
+    try {
+      // ── INTEGRATION POINT ─────────────────────────────────────────────
+      // Replace this block with your actual backend authentication call.
+      // Example: const res = await fetch('/api/auth/login', { method:'POST', body: JSON.stringify({email, password}) });
+      // On success: redirect to dashboard. On failure: show error message.
+      //
+      // Current behaviour: simulates a network call for demonstration.
+      // ─────────────────────────────────────────────────────────────────
+      await simulateAuthRequest(emailVal, passVal);
+
+      // Handle Remember Me
+      if (rememberMe.checked) {
+        localStorage.setItem('elaris_remember', emailVal);
+      } else {
+        localStorage.removeItem('elaris_remember');
+      }
+
+      // Success feedback
+      showToast(t.loginSuccess || 'Login successful!', 'success');
+      showGlobalAlert(t.loginSuccess || 'Login successful!', 'success');
+
+      // ── Redirect to dashboard / Page 2: Set Up Your Profile ──
+      setTimeout(() => {
+        window.location.href = 'profile-setup.html';
+      }, 1000);
+
+    } catch (err) {
+      showGlobalAlert(t.loginError || 'Invalid credentials. Please try again.', 'error');
+      showToast(t.loginError || 'Invalid credentials. Please try again.', 'error');
+      inputPassword.value = '';
+      inputPassword.focus();
+    } finally {
+      setLoginLoading(false);
+    }
+  });
+
+  /**
+   * Auth request: When backend is connected, replace with real fetch().
+   * In prototype demonstration: accepts any valid email and password >= 6 chars,
+   * allowing seamless transition to Page 2: Set Up Your Profile.
+   */
+  function simulateAuthRequest(email, password) {
+    return new Promise((resolve, reject) => {
+      setTimeout(() => {
+        if (email && password && password.length >= 6) {
+          try {
+            localStorage.setItem('elaris_user', JSON.stringify({ email }));
+          } catch(e) {}
+          resolve({ success: true, email });
+        } else {
+          reject(new Error('AUTH_FAILED'));
+        }
+      }, 1000);
+    });
+  }
+
+  function setLoginLoading(loading) {
+    btnLogin.disabled = loading;
+    const t = getTranslations();
+    if (loading) {
+      btnLogin.innerHTML = `
+        <div class="btn-spinner" aria-hidden="true"></div>
+        <span>${t.loading || 'Logging in...'}</span>`;
+    } else {
+      btnLogin.innerHTML = `
+        <span id="btn-login-text">${t.loginBtn || 'Login'}</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>`;
+    }
+  }
+
+  // Restore remembered email
+  function restoreRemembered() {
+    const saved = localStorage.getItem('elaris_remember');
+    if (saved) {
+      inputEmail.value = saved;
+      rememberMe.checked = true;
+    }
+  }
+
+  /* ══════════════════════════════════════════════════════
+     7. FORGOT PASSWORD FLOW
+  ══════════════════════════════════════════════════════ */
+  function showForgotView() {
+    viewLogin.classList.remove('active');
+    viewForgot.classList.add('active');
+    currentView = 'forgot';
+    const t = getTranslations();
+    cardTitle.textContent   = t.forgotTitle  || 'Reset Password';
+    cardSubtitle.textContent = t.forgotSubtitle || 'Enter your email and we\'ll send you a reset link.';
+    hideGlobalAlert();
+    inputResetEmail.focus();
+  }
+
+  function showLoginView() {
+    viewForgot.classList.remove('active');
+    viewLogin.classList.add('active');
+    currentView = 'login';
+    applyLanguage(currentLang);
+    hideGlobalAlert();
+    inputEmail.focus();
+  }
+
+  forgotLink.addEventListener('click', (e) => { e.preventDefault(); showForgotView(); });
+  btnBackLogin.addEventListener('click', showLoginView);
+
+  forgotForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const t = getTranslations();
+    const email = inputResetEmail.value;
+    const err   = validateEmail(email);
+
+    if (!showFieldError(inputResetEmail, $('error-reset-email'), $('error-reset-email-text'), err)) {
+      inputResetEmail.focus();
+      return;
+    }
+
+    btnSendReset.disabled = true;
+    $('btn-reset-text').textContent = t.loading || 'Sending...';
+
+    await new Promise(r => setTimeout(r, 1200));
+
+    // ── INTEGRATION POINT ──
+    // Replace with: await fetch('/api/auth/forgot-password', { method:'POST', body: JSON.stringify({email}) });
+    // ───────────────────────
+
+    showToast(t.resetSent || 'Reset link sent! Check your inbox.', 'success');
+    showGlobalAlert(t.resetSent || 'Reset link sent! Check your inbox.', 'success');
+
+    btnSendReset.disabled = false;
+    $('btn-reset-text').textContent = t.sendReset || 'Send Reset Link';
+    inputResetEmail.value = '';
+
+    setTimeout(showLoginView, 2500);
+  });
+
+
+  /* ══════════════════════════════════════════════════════
+     8. GOOGLE LOGIN
+  ══════════════════════════════════════════════════════ */
+  $('btn-google').addEventListener('click', () => {
+    // ── INTEGRATION POINT ──
+    // Replace with: window.location.href = '/auth/google';
+    // ───────────────────────
+    const t = getTranslations();
+    showToast('Google login integration pending.', 'info');
+  });
+
+
+  /* ══════════════════════════════════════════════════════
+     9. TOAST NOTIFICATION SYSTEM
+  ══════════════════════════════════════════════════════ */
+  function showToast(message, type = 'info', duration = 4000) {
+    const toast = document.createElement('div');
+    toast.className = 'toast toast-' + type;
+    toast.setAttribute('role', 'status');
+    toast.setAttribute('aria-live', 'polite');
+
+    const icons = {
+      success: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+      error:   '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+      info:    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
+    };
+
+    toast.innerHTML = (icons[type] || icons.info) + `<span>${message}</span>`;
+    toastContainer.appendChild(toast);
+
+    setTimeout(() => {
+      toast.classList.add('removing');
+      setTimeout(() => toast.remove(), 300);
+    }, duration);
+  }
+
+
+  /* ══════════════════════════════════════════════════════
+     10. KEYBOARD NAVIGATION
+  ══════════════════════════════════════════════════════ */
+  document.addEventListener('keydown', (e) => {
+    // Tab trapping within dropdown when open
+    if (dropdownOpen && e.key === 'Tab') {
+      const focusable = langDropdown.querySelectorAll('input, button');
+      const first = focusable[0];
+      const last  = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault(); first.focus();
+      }
+    }
+  });
+
+  // Allow navigating lang options with arrow keys
+  langList.addEventListener('keydown', (e) => {
+    const options = Array.from(langList.querySelectorAll('.lang-option'));
+    const idx = options.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      (options[idx + 1] || options[0]).focus();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      (options[idx - 1] || options[options.length - 1]).focus();
+    } else if (e.key === 'Escape') {
+      closeLangDropdown(); langBtn.focus();
+    }
+  });
+
+
+  /* ══════════════════════════════════════════════════════
+     11. SIGN UP LINK
+  ══════════════════════════════════════════════════════ */
+  document.addEventListener('click', (e) => {
+    if (e.target && e.target.id === 'signup-link') {
+      e.preventDefault();
+      // ── INTEGRATION POINT ──
+      // window.location.href = '/register';
+      // ───────────────────────
+      showToast('Registration page coming soon.', 'info');
+    }
+  });
+
+
+  /* ══════════════════════════════════════════════════════
+     12. INIT
+  ══════════════════════════════════════════════════════ */
+  function init() {
+    initVideo();
+    initLanguage();
+    initPasswordToggle();
+    restoreRemembered();
+
+    // Announce page load to screen readers
+    const sr = document.createElement('div');
+    sr.className = 'visually-hidden';
+    sr.setAttribute('aria-live', 'polite');
+    sr.textContent = 'ELARIS login page loaded. Please enter your credentials.';
+    document.body.appendChild(sr);
+    setTimeout(() => sr.remove(), 3000);
+  }
+
+  // Run after DOM is fully ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+})();
+</script>
+
+<!-- ELARIS Dashboards Quick Switcher Navigation Bar -->
+<nav class="dash-nav-pill-bar" aria-label="Switch ELARIS Dashboards">
+  <span class="dash-nav-pill-title">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/>
+    </svg>
+    Dashboards:
+  </span>
+  <a href="index.html" class="dash-nav-btn active" title="Dashboard 1: ELARIS Login Page">
+    <span>1. Login</span>
+  </a>
+  <a href="profile-setup.html" class="dash-nav-btn" title="Dashboard 2: Set Up Your Profile">
+    <span>2. Set Up Profile</span>
+  </a>
+  <a href="student-dashboard.html" class="dash-nav-btn" title="Dashboard 3: Student Dashboard">
+    <span>3. Student Dashboard</span>
+  </a>
+  <a href="resume-learning-ebooks.html" class="dash-nav-btn" title="Dashboard 4: Resume Learning – E-Books">
+    <span>4. E-Books</span>
+  </a>
+  <a href="student-public-classroom.html" class="dash-nav-btn" title="Student Public Classroom">
+    <span>5. Public Classroom</span>
+  </a>
+  <a href="teacher-create-public-class.html" class="dash-nav-btn" title="Teacher Portal: Create Class">
+    <span>6. Teacher Portal</span>
+  </a>
+  <a href="student-settings.html" class="dash-nav-btn" title="Student Settings">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    <span>Settings</span>
+  </a>
+</nav>
+
+</body>
+</html>

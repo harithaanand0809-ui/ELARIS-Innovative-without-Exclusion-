@@ -488,6 +488,20 @@ exports.submitStudentEnrollmentRequest = async (req, res) => {
       console.warn('Teacher notification skipped:', e.message);
     }
 
+    // 6. Notify Student for confirmation
+    try {
+      await Notification.create({
+        id: `notif-${Date.now()}-${Math.random().toString(36).substr(2, 5)}`,
+        studentId: studentId,
+        title: 'Enrolment Request Submitted',
+        message: `Your request to join "${classroomName}" has been submitted and is pending teacher review.`,
+        type: 'classroom',
+        link: '/returning-learner/public-classroom',
+      });
+    } catch (e) {
+      console.warn('Student submission notification skipped:', e.message);
+    }
+
     return res.status(201).json({
       success: true,
       message: 'Student enrollment request submitted successfully.',
@@ -495,6 +509,98 @@ exports.submitStudentEnrollmentRequest = async (req, res) => {
     });
   } catch (err) {
     console.error('submitStudentEnrollmentRequest error:', err);
+    return res.status(500).json({ success: false, error: err.message });
+  }
+};
+
+/**
+ * 4b. GET /api/teacher/student-requests/my-requests
+ * Returns all enrollment requests submitted by the authenticated student / returning learner
+ */
+exports.getMyEnrollmentRequests = async (req, res) => {
+  try {
+    let studentId = req.query.studentId || req.headers['x-student-id'];
+    if (req.headers.authorization && req.headers.authorization.startsWith('Bearer ')) {
+      try {
+        const { verifyAccessToken } = require('../utils/auth');
+        const decoded = verifyAccessToken(req.headers.authorization.split(' ')[1]);
+        if (decoded && decoded.userId) {
+          studentId = decoded.userId;
+        }
+      } catch (e) {}
+    }
+    if (!studentId && req.user) {
+      studentId = req.user.userId || String(req.user._id);
+    }
+
+    if (!studentId) {
+      return res.status(400).json({ success: false, error: 'Student identifier required.' });
+    }
+
+    // Look for requests by studentId (or user ID / portalLearnerId)
+    const user = await User.findOne({
+      $or: [{ userId: studentId }, { studentId }, { portalLearnerId: studentId }, { email: studentId }],
+    });
+    const idSet = new Set([studentId]);
+    if (user) {
+      if (user.userId) idSet.add(user.userId);
+      if (user.studentId) idSet.add(user.studentId);
+      if (user.portalLearnerId) idSet.add(user.portalLearnerId);
+    }
+    if (req.query.studentId) idSet.add(req.query.studentId);
+
+    const requests = await ClassroomEnrollmentRequest.find({
+      studentId: { $in: Array.from(idSet) },
+    }).sort({ requestDate: -1, createdAt: -1 });
+
+    return res.json({
+      success: true,
+      requests,
+    });
+  } catch (err) {
+    console.error('getMyEnrollmentRequests error:', err);
+    return res.status(500).json({ success: false, error: err.message });
+  }
+};
+
+/**
+ * 4c. DELETE /api/teacher/student-requests/:requestId/cancel
+ * Allows a student to cancel their own pending request
+ */
+exports.cancelStudentEnrollmentRequest = async (req, res) => {
+  try {
+    const { requestId } = req.params;
+    let studentId = req.query.studentId || req.headers['x-student-id'];
+    if (req.headers.authorization && req.headers.authorization.startsWith('Bearer ')) {
+      try {
+        const { verifyAccessToken } = require('../utils/auth');
+        const decoded = verifyAccessToken(req.headers.authorization.split(' ')[1]);
+        if (decoded && decoded.userId) {
+          studentId = decoded.userId;
+        }
+      } catch (e) {}
+    }
+    if (!studentId && req.user) {
+      studentId = req.user.userId || String(req.user._id);
+    }
+
+    const request = await ClassroomEnrollmentRequest.findOne({ requestId });
+    if (!request) {
+      return res.status(404).json({ success: false, error: 'Request not found.' });
+    }
+
+    if (request.studentId !== studentId && studentId !== 'usr-admin-001') {
+      return res.status(403).json({ success: false, error: 'Unauthorized to cancel this request.' });
+    }
+
+    if (request.requestStatus !== 'Pending') {
+      return res.status(400).json({ success: false, error: 'Only pending requests can be cancelled.' });
+    }
+
+    await ClassroomEnrollmentRequest.deleteOne({ requestId });
+    return res.json({ success: true, message: 'Enrollment request cancelled successfully.' });
+  } catch (err) {
+    console.error('cancelStudentEnrollmentRequest error:', err);
     return res.status(500).json({ success: false, error: err.message });
   }
 };

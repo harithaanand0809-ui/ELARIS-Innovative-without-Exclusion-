@@ -24,6 +24,7 @@ export interface User {
   studentId?: string;
   employeeId?: string;
   adminId?: string;
+  portalLearnerId?: string;
   avatar?: string;
   department?: string;
   designation?: string;
@@ -75,6 +76,7 @@ export interface StudentEnrollment {
   studentId: string;
   studentName: string;
   enrolledAt: string;
+  status?: string;
 }
 
 export interface BplDocMeta {

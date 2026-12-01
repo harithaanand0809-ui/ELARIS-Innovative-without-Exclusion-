@@ -313,7 +313,7 @@ export const LoginPage: React.FC = () => {
               </button>
             </div>
 
-            {/* PORTAL SELECTION CARDS GRID (4 TILES: Student Portal, Teacher Portal, Admin Portal, Returning Learner) */}
+            {/* PORTAL SELECTION CARDS GRID (6 TILES: Student, Teacher, Admin, Returning Learner, Skill Dev, ISL) */}
             <div className={styles.portalCardsGrid} role="tablist" aria-label="ELARIS Portals">
               {/* Card 1: Student Portal */}
               <div
@@ -382,13 +382,13 @@ export const LoginPage: React.FC = () => {
               <div
                 role="tab"
                 tabIndex={0}
-                aria-selected={activeTab === 'returning_learner'}
-                className={`${styles.portalCard} ${activeTab === 'returning_learner' ? styles.portalCardActive : ''}`}
-                onClick={() => handleTabChange('returning_learner')}
+                aria-selected={false}
+                className={styles.portalCard}
+                onClick={() => navigate('/returning-learner/login')}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
-                    handleTabChange('returning_learner');
+                    navigate('/returning-learner/login');
                   }
                 }}
               >
@@ -396,6 +396,48 @@ export const LoginPage: React.FC = () => {
                 <div className={styles.portalCardContent}>
                   <span className={styles.portalCardTitle}>Returning Learner</span>
                   <span className={styles.portalCardSub}>Resume Your Education &bull; Rebuild Your Future</span>
+                </div>
+              </div>
+
+              {/* Card 5: Skill Development */}
+              <div
+                role="tab"
+                tabIndex={0}
+                aria-selected={false}
+                className={styles.portalCard}
+                onClick={() => navigate('/skill-development/login')}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    navigate('/skill-development/login');
+                  }
+                }}
+              >
+                <div className={styles.portalCardIcon}>⚡</div>
+                <div className={styles.portalCardContent}>
+                  <span className={styles.portalCardTitle}>Skill Development</span>
+                  <span className={styles.portalCardSub}>Practical Skills &bull; Career Pathways</span>
+                </div>
+              </div>
+
+              {/* Card 6: ISL Portal */}
+              <div
+                role="tab"
+                tabIndex={0}
+                aria-selected={false}
+                className={styles.portalCard}
+                onClick={() => navigate('/isl/login')}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    navigate('/isl/login');
+                  }
+                }}
+              >
+                <div className={styles.portalCardIcon}>🤟</div>
+                <div className={styles.portalCardContent}>
+                  <span className={styles.portalCardTitle}>ISL Portal</span>
+                  <span className={styles.portalCardSub}>Indian Sign Language &bull; Visual Learning</span>
                 </div>
               </div>
             </div>

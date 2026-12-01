@@ -11,8 +11,14 @@ interface AuthContextType {
   studentLogin: (credentials: { emailOrPhone: string; password: string; rememberMe?: boolean }) => Promise<{ success: boolean; user: User }>;
   teacherLogin: (credentials: { emailOrPhone: string; password: string; rememberMe?: boolean }) => Promise<{ success: boolean; user: User }>;
   adminLogin: (credentials: { emailOrPhone: string; password: string; rememberMe?: boolean }) => Promise<{ success: boolean; user: User }>;
+  returningLearnerLogin: (credentials: { emailOrPhone: string; password: string; rememberMe?: boolean }) => Promise<{ success: boolean; user: User; portalProfile?: any }>;
+  skillLearnerLogin: (credentials: { emailOrPhone: string; password: string; rememberMe?: boolean }) => Promise<{ success: boolean; user: User; portalProfile?: any }>;
+  islLearnerLogin: (credentials: { emailOrPhone: string; password: string; rememberMe?: boolean }) => Promise<{ success: boolean; user: User; portalProfile?: any }>;
   studentRegister: (data: any) => Promise<{ success: boolean; message: string; user: User }>;
   teacherRegister: (data: any) => Promise<{ success: boolean; message: string; pendingApproval?: boolean }>;
+  returningLearnerRegister: (data: any) => Promise<{ success: boolean; message: string; user: User; portalProfile?: any }>;
+  skillLearnerRegister: (data: any) => Promise<{ success: boolean; message: string; user: User; portalProfile?: any }>;
+  islLearnerRegister: (data: any) => Promise<{ success: boolean; message: string; user: User; portalProfile?: any }>;
   forgotPassword: (email: string) => Promise<{ success: boolean; message: string; demoResetToken?: string }>;
   resetPassword: (data: { resetToken: string; newPassword: string; confirmPassword: string }) => Promise<{ success: boolean; message: string }>;
   logout: () => void;
@@ -165,6 +171,51 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+  // 3a. Returning Learner Login
+  const returningLearnerLogin = async (credentials: { emailOrPhone: string; password: string; rememberMe?: boolean }) => {
+    setLoading(true);
+    try {
+      const res = await api.post<{ success: boolean; token: string; refreshToken: string; user: any; portalProfile?: any }>(
+        '/auth/returning-learner/login',
+        credentials
+      );
+      const mappedUser = handleAuthSuccess(res.data);
+      return { success: true, user: mappedUser, portalProfile: res.data.portalProfile };
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // 3b. Skill Learner Login
+  const skillLearnerLogin = async (credentials: { emailOrPhone: string; password: string; rememberMe?: boolean }) => {
+    setLoading(true);
+    try {
+      const res = await api.post<{ success: boolean; token: string; refreshToken: string; user: any; portalProfile?: any }>(
+        '/auth/skill-development/login',
+        credentials
+      );
+      const mappedUser = handleAuthSuccess(res.data);
+      return { success: true, user: mappedUser, portalProfile: res.data.portalProfile };
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // 3c. ISL Learner Login
+  const islLearnerLogin = async (credentials: { emailOrPhone: string; password: string; rememberMe?: boolean }) => {
+    setLoading(true);
+    try {
+      const res = await api.post<{ success: boolean; token: string; refreshToken: string; user: any; portalProfile?: any }>(
+        '/auth/isl/login',
+        credentials
+      );
+      const mappedUser = handleAuthSuccess(res.data);
+      return { success: true, user: mappedUser, portalProfile: res.data.portalProfile };
+    } finally {
+      setLoading(false);
+    }
+  };
+
   // 4. Student Register
   const studentRegister = async (data: any) => {
     setLoading(true);
@@ -189,6 +240,51 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         data
       );
       return { success: true, message: res.data.message, pendingApproval: res.data.pendingApproval };
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // 5a. Returning Learner Register
+  const returningLearnerRegister = async (data: any) => {
+    setLoading(true);
+    try {
+      const res = await api.post<{ success: boolean; message: string; token: string; refreshToken: string; user: any; portalProfile?: any }>(
+        '/auth/returning-learner/register',
+        data
+      );
+      const mappedUser = handleAuthSuccess(res.data);
+      return { success: true, message: res.data.message, user: mappedUser, portalProfile: res.data.portalProfile };
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // 5b. Skill Learner Register
+  const skillLearnerRegister = async (data: any) => {
+    setLoading(true);
+    try {
+      const res = await api.post<{ success: boolean; message: string; token: string; refreshToken: string; user: any; portalProfile?: any }>(
+        '/auth/skill-development/register',
+        data
+      );
+      const mappedUser = handleAuthSuccess(res.data);
+      return { success: true, message: res.data.message, user: mappedUser, portalProfile: res.data.portalProfile };
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // 5c. ISL Learner Register
+  const islLearnerRegister = async (data: any) => {
+    setLoading(true);
+    try {
+      const res = await api.post<{ success: boolean; message: string; token: string; refreshToken: string; user: any; portalProfile?: any }>(
+        '/auth/isl/register',
+        data
+      );
+      const mappedUser = handleAuthSuccess(res.data);
+      return { success: true, message: res.data.message, user: mappedUser, portalProfile: res.data.portalProfile };
     } finally {
       setLoading(false);
     }
@@ -264,8 +360,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         studentLogin,
         teacherLogin,
         adminLogin,
+        returningLearnerLogin,
+        skillLearnerLogin,
+        islLearnerLogin,
         studentRegister,
         teacherRegister,
+        returningLearnerRegister,
+        skillLearnerRegister,
+        islLearnerRegister,
         forgotPassword,
         resetPassword,
         logout,

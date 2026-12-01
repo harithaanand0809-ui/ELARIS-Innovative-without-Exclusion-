@@ -66,6 +66,32 @@ import { ReportsAnalyticsPage } from '../pages/admin/ReportsAnalyticsPage';
 import { AdminProfilePage } from '../pages/admin/AdminProfilePage';
 import { AdminFinancePage } from '../pages/admin/AdminFinancePage';
 
+// Three New Dedicated Portals (Login, Register & Dashboards)
+import { ReturningLearnerLayout } from '../pages/returningLearner/ReturningLearnerLayout';
+import { ReturningLearnerLoginPage } from '../pages/returningLearner/ReturningLearnerLoginPage';
+import { ReturningLearnerRegisterPage } from '../pages/returningLearner/ReturningLearnerRegisterPage';
+import { ReturningLearnerDashboardPage } from '../pages/returningLearner/ReturningLearnerDashboardPage';
+import { ReturningLearnerPublicClassroomPage } from '../pages/returningLearner/ReturningLearnerPublicClassroomPage';
+import { ReturningLearnerPrivateClassroomPage } from '../pages/returningLearner/ReturningLearnerPrivateClassroomPage';
+import { ReturningLearnerTutorAssignmentPage } from '../pages/returningLearner/ReturningLearnerTutorAssignmentPage';
+import { ReturningLearnerCertificatesPage } from '../pages/returningLearner/ReturningLearnerCertificatesPage';
+import { ReturningLearnerTestManagementPage } from '../pages/returningLearner/ReturningLearnerTestManagementPage';
+import { ReturningLearnerHomeworkPage } from '../pages/returningLearner/ReturningLearnerHomeworkPage';
+import { EducationEligibilityPage } from '../pages/returningLearner/EducationEligibilityPage';
+import { MyLearningPage } from '../pages/returningLearner/MyLearningPage';
+import { GovernmentEducationSupportPage } from '../pages/returningLearner/GovernmentEducationSupportPage';
+import { FinancialAssistancePage } from '../pages/returningLearner/FinancialAssistancePage';
+import { ScholarshipsSupportPage } from '../pages/returningLearner/ScholarshipsSupportPage';
+import { DoubtClearingPage } from '../pages/returningLearner/DoubtClearingPage';
+
+import { SkillDevelopmentLoginPage } from '../pages/skillDevelopment/SkillDevelopmentLoginPage';
+import { SkillDevelopmentRegisterPage } from '../pages/skillDevelopment/SkillDevelopmentRegisterPage';
+import { SkillDevelopmentDashboardPage } from '../pages/skillDevelopment/SkillDevelopmentDashboardPage';
+
+import { IslLoginPage } from '../pages/islPortal/IslLoginPage';
+import { IslRegisterPage } from '../pages/islPortal/IslRegisterPage';
+import { IslDashboardPage } from '../pages/islPortal/IslDashboardPage';
+
 const RootRedirect: React.FC = () => {
   const { user, isAuthenticated } = useAuth();
   if (!isAuthenticated || !user) {
@@ -76,6 +102,15 @@ const RootRedirect: React.FC = () => {
   }
   if (user.role === 'teacher') {
     return <Navigate to="/teacher/dashboard" replace />;
+  }
+  if (user.role === 'returning_learner') {
+    return <Navigate to="/returning-learner/dashboard" replace />;
+  }
+  if (user.role === 'skill_learner') {
+    return <Navigate to="/skill-development/dashboard" replace />;
+  }
+  if (user.role === 'isl_student') {
+    return <Navigate to="/isl/dashboard" replace />;
   }
   return <Navigate to="/student/dashboard" replace />;
 };
@@ -197,6 +232,73 @@ export const AppRoutes: React.FC = () => {
         <Route path="finance" element={<AdminFinancePage />} />
         <Route path="settings" element={<SystemSettingsPage />} />
       </Route>
+
+      {/* ───────────────────────────────────────────────────────────── */}
+      {/* 1. RETURNING LEARNER PORTAL ROUTES */}
+      {/* ───────────────────────────────────────────────────────────── */}
+      <Route path="/returning-learner/login" element={<ReturningLearnerLoginPage />} />
+      <Route path="/returning-learner/register" element={<ReturningLearnerRegisterPage />} />
+      <Route
+        path="/returning-learner"
+        element={
+          <ProtectedRoute allowedRoles={['returning_learner', 'primary_admin', 'admin']}>
+            <ReturningLearnerLayout />
+          </ProtectedRoute>
+        }
+      >
+        <Route index element={<Navigate to="/returning-learner/dashboard" replace />} />
+        <Route path="dashboard" element={<ReturningLearnerDashboardPage />} />
+        <Route path="public-classroom" element={<ReturningLearnerPublicClassroomPage />} />
+        <Route path="private-classroom" element={<ReturningLearnerPrivateClassroomPage />} />
+        <Route path="tutor-assignment" element={<ReturningLearnerTutorAssignmentPage />} />
+        <Route path="certificates" element={<ReturningLearnerCertificatesPage />} />
+        <Route path="education-eligibility" element={<EducationEligibilityPage />} />
+        <Route path="eligibility" element={<EducationEligibilityPage />} />
+        <Route path="tests" element={<ReturningLearnerTestManagementPage />} />
+        <Route path="test-management" element={<ReturningLearnerTestManagementPage />} />
+        <Route path="homework" element={<ReturningLearnerHomeworkPage />} />
+        <Route path="homework-management" element={<ReturningLearnerHomeworkPage />} />
+        <Route path="my-learning" element={<MyLearningPage />} />
+        <Route path="learning" element={<MyLearningPage />} />
+        <Route path="government-support" element={<GovernmentEducationSupportPage />} />
+        <Route path="government-education-support" element={<GovernmentEducationSupportPage />} />
+        <Route path="financial-assistance" element={<FinancialAssistancePage />} />
+        <Route path="assistance" element={<FinancialAssistancePage />} />
+        <Route path="scholarships" element={<ScholarshipsSupportPage />} />
+        <Route path="scholarships-support" element={<ScholarshipsSupportPage />} />
+        <Route path="doubts" element={<DoubtClearingPage />} />
+        <Route path="doubt-clearing" element={<DoubtClearingPage />} />
+      </Route>
+
+      {/* ───────────────────────────────────────────────────────────── */}
+      {/* 2. SKILL DEVELOPMENT PORTAL ROUTES */}
+      {/* ───────────────────────────────────────────────────────────── */}
+      <Route path="/skill-development/login" element={<SkillDevelopmentLoginPage />} />
+      <Route path="/skill-development/register" element={<SkillDevelopmentRegisterPage />} />
+      <Route
+        path="/skill-development/dashboard"
+        element={
+          <ProtectedRoute allowedRoles={['skill_learner', 'primary_admin', 'admin']}>
+            <SkillDevelopmentDashboardPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route path="/skill-development" element={<Navigate to="/skill-development/dashboard" replace />} />
+
+      {/* ───────────────────────────────────────────────────────────── */}
+      {/* 3. ISL (INDIAN SIGN LANGUAGE) PORTAL ROUTES */}
+      {/* ───────────────────────────────────────────────────────────── */}
+      <Route path="/isl/login" element={<IslLoginPage />} />
+      <Route path="/isl/register" element={<IslRegisterPage />} />
+      <Route
+        path="/isl/dashboard"
+        element={
+          <ProtectedRoute allowedRoles={['isl_student', 'primary_admin', 'admin']}>
+            <IslDashboardPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route path="/isl" element={<Navigate to="/isl/dashboard" replace />} />
 
       {/* 404 NOT FOUND */}
       <Route path="*" element={<NotFoundPage />} />

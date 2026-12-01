@@ -45,6 +45,15 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children, allowe
       if (user.role === 'teacher') {
         return <Navigate to="/teacher/dashboard" replace />;
       }
+      if (user.role === 'returning_learner') {
+        return <Navigate to="/returning-learner/dashboard" replace />;
+      }
+      if (user.role === 'skill_learner') {
+        return <Navigate to="/skill-development/dashboard" replace />;
+      }
+      if (user.role === 'isl_student') {
+        return <Navigate to="/isl/dashboard" replace />;
+      }
       return <Navigate to="/student/dashboard" replace />;
     }
   }

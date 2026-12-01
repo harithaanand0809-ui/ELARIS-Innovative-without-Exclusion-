@@ -41,6 +41,24 @@ const getStudentId = (req) => {
   return req.headers['x-student-id'] || 'usr-student-001';
 };
 
+// Helper to resolve all student aliases (userId, studentId, portalLearnerId)
+const getStudentAliases = async (req) => {
+  const rawId = getStudentId(req);
+  const aliases = new Set([rawId]);
+  try {
+    const user = await User.findOne({
+      $or: [{ userId: rawId }, { studentId: rawId }, { portalLearnerId: rawId }, { email: rawId }]
+    }).lean();
+    if (user) {
+      if (user.userId) aliases.add(user.userId);
+      if (user.studentId) aliases.add(user.studentId);
+      if (user.portalLearnerId) aliases.add(user.portalLearnerId);
+    }
+  } catch (e) {}
+  if (req.headers['x-student-id']) aliases.add(req.headers['x-student-id']);
+  return { primaryId: rawId, idList: Array.from(aliases) };
+};
+
 // 1. Profile
 exports.getProfile = async (req, res) => {
   try {
@@ -377,27 +395,57 @@ exports.getTutors = async (req, res) => {
 
 exports.getTutorRequests = async (req, res) => {
   try {
-    const studentId = getStudentId(req);
-    const requests = await TutorRequest.find({ studentId }).sort({ createdAt: -1 });
+    const rawId = req.query.studentId || getStudentId(req);
+    const User = require('../models/User');
+    const user = await User.findOne({
+      $or: [{ userId: rawId }, { studentId: rawId }, { portalLearnerId: rawId }, { email: rawId }],
+    });
+    const ids = new Set([rawId]);
+    if (user) {
+      if (user.userId) ids.add(user.userId);
+      if (user.studentId) ids.add(user.studentId);
+      if (user.portalLearnerId) ids.add(user.portalLearnerId);
+    }
+    if (req.headers['x-student-id']) ids.add(req.headers['x-student-id']);
+
+    const filter = { studentId: { $in: Array.from(ids) } };
+    if (req.query.mentorshipType && req.query.mentorshipType !== 'ALL') {
+      filter.mentorshipType = req.query.mentorshipType.toUpperCase();
+    }
+
+    const requests = await TutorRequest.find(filter).sort({ createdAt: -1 });
     res.json({ success: true, requests });
   } catch (err) {
-    res.status(500).json({ error: 'Failed to fetch tutoring requests.' });
+    res.status(500).json({ error: 'Failed to fetch tutoring requests: ' + err.message });
   }
 };
 
 exports.createTutorRequest = async (req, res) => {
   try {
-    const studentId = getStudentId(req);
-    const user = await User.findOne({ userId: studentId });
+    const rawStudentId = getStudentId(req);
+    const User = require('../models/User');
+    const user = await User.findOne({
+      $or: [{ userId: rawStudentId }, { studentId: rawStudentId }, { portalLearnerId: rawStudentId }],
+    });
+    const studentId = user?.studentId || user?.portalLearnerId || rawStudentId;
     const studentName = user?.name || 'Student';
     const studentEmail = user?.email || '';
     const studentDepartment = user?.department || '';
+
+    const ids = new Set([rawStudentId, studentId]);
+    if (user) {
+      if (user.userId) ids.add(user.userId);
+      if (user.studentId) ids.add(user.studentId);
+      if (user.portalLearnerId) ids.add(user.portalLearnerId);
+    }
 
     const {
       tutorId,
       tutorName,
       mentorshipType = 'PUBLIC',
       subject,
+      learningLevel = 'Higher Secondary / Bridge Course',
+      learningRequirements = '',
       reason,
       preferredSchedule,
       preferredLanguage,
@@ -410,26 +458,32 @@ exports.createTutorRequest = async (req, res) => {
       return res.status(400).json({ error: 'Tutor ID and concern message are required.' });
     }
 
+    const targetSubject = subject || 'General Mentorship';
+    const finalMentorshipType = mentorshipType.toUpperCase() === 'PRIVATE' ? 'PRIVATE' : 'PUBLIC';
+
     const tutor = await Tutor.findOne({ id: tutorId, isVerified: true, status: 'active' });
     if (!tutor) {
       return res.status(404).json({ error: 'Selected tutor not found or is currently unavailable.' });
     }
 
-    // Duplicate prevention: Check if student already has a pending/active request with this tutor
+    // STRICT DUPLICATE PREVENTION:
+    // Prevent duplicate active requests for the same learner, teacher, subject, and classroom type
     const existingActive = await TutorRequest.findOne({
-      studentId,
+      studentId: { $in: Array.from(ids) },
       tutorId,
+      subject: targetSubject,
+      mentorshipType: finalMentorshipType,
       status: { $in: ['Pending Approval', 'Accepted', 'Tutor Assigned', 'Active Mentorship', 'Session Scheduled'] },
     });
     if (existingActive) {
       return res.status(400).json({
-        error: `You already have an active mentorship request with ${tutor.name} (Ref: ${existingActive.id}).`,
+        error: `You already have an active ${finalMentorshipType.toLowerCase()} mentorship request with ${tutor.name} for ${targetSubject} (Status: ${existingActive.status}).`,
       });
     }
 
     let slotDetails = { day: '', startTime: '', endTime: '' };
 
-    if (mentorshipType === 'PRIVATE') {
+    if (finalMentorshipType === 'PRIVATE') {
       if (!selectedSlotId) {
         return res.status(400).json({ error: 'Please select an available time slot for private 1-on-1 mentorship.' });
       }
@@ -469,7 +523,9 @@ exports.createTutorRequest = async (req, res) => {
         tutorId: tutor.id,
         tutorName: tutor.name,
         mentorshipType: 'PRIVATE',
-        subject: subject || tutor.subject,
+        subject: targetSubject,
+        learningLevel,
+        learningRequirements: learningRequirements || reason || '',
         reason: reason || 'One-on-one academic support',
         preferredSchedule: `${slotDetails.day} ${slotDetails.startTime} – ${slotDetails.endTime}`,
         preferredLanguage: preferredLanguage || (tutor.languages && tutor.languages[0]) || 'English',
@@ -488,13 +544,24 @@ exports.createTutorRequest = async (req, res) => {
         ],
       });
 
+      // Notification for student
       await Notification.create({
-        id: `notif-${Date.now()}`,
+        id: `notif-${Date.now()}-s`,
         studentId,
         title: 'Private Mentorship Requested',
         message: `Your 1-on-1 private mentorship booking with ${tutor.name} on ${slotDetails.day} (${slotDetails.startTime}) has been submitted for confirmation.`,
         type: 'tutor',
-        link: '/student/dashboard',
+        link: '/returning-learner/tutor-assignment',
+      });
+
+      // Notification for teacher
+      await Notification.create({
+        id: `notif-${Date.now()}-t`,
+        studentId: tutor.userId || tutor.id,
+        title: `New Private Mentorship Request: ${studentName}`,
+        message: `${studentName} requested a private 1-on-1 session for ${targetSubject} on ${slotDetails.day} (${slotDetails.startTime}).`,
+        type: 'tutor',
+        link: '/teacher/dashboard',
       });
 
       return res.status(201).json({
@@ -529,7 +596,9 @@ exports.createTutorRequest = async (req, res) => {
       tutorId: tutor.id,
       tutorName: tutor.name,
       mentorshipType: 'PUBLIC',
-      subject: subject || tutor.subject,
+      subject: targetSubject,
+      learningLevel,
+      learningRequirements: learningRequirements || reason || '',
       reason: reason || 'Academic mentorship and doubt clearing',
       preferredSchedule: preferredSchedule || tutor.publicDays || 'Evenings',
       preferredLanguage: preferredLanguage || (tutor.languages && tutor.languages[0]) || 'English',
@@ -546,13 +615,24 @@ exports.createTutorRequest = async (req, res) => {
       ],
     });
 
+    // Notification for student
     await Notification.create({
-      id: `notif-${Date.now()}`,
+      id: `notif-${Date.now()}-s`,
       studentId,
       title: 'Public Mentorship Request Submitted',
       message: `Your request to join ${tutor.name}'s peer cohort for ${request.subject} has been submitted.`,
       type: 'tutor',
-      link: '/student/dashboard',
+      link: '/returning-learner/tutor-assignment',
+    });
+
+    // Notification for teacher
+    await Notification.create({
+      id: `notif-${Date.now()}-t`,
+      studentId: tutor.userId || tutor.id,
+      title: `New Public Mentorship Request: ${studentName}`,
+      message: `${studentName} submitted a public classroom mentorship request for ${request.subject}.`,
+      type: 'tutor',
+      link: '/teacher/dashboard',
     });
 
     res.status(201).json({
@@ -1683,28 +1763,40 @@ exports.getCertificates = async (req, res) => {
 // 12. Continuous Tests & Practice Assessments (Teacher-to-Student Synchronization)
 exports.getAssessments = async (req, res) => {
   try {
-    const studentId = getStudentId(req);
+    const { primaryId: studentId, idList } = await getStudentAliases(req);
     const now = new Date();
 
     // 1. Retrieve all enrolled classrooms for this student
-    const [enrollments, privateClassrooms, user] = await Promise.all([
-      Enrollment.find({ studentId }).lean(),
-      PrivateClassroom.find({ members: studentId }).lean(),
-      User.findOne({ userId: studentId }).lean(),
+    const [enrollments, privateClassrooms] = await Promise.all([
+      Enrollment.find({ studentId: { $in: idList } }).lean(),
+      PrivateClassroom.find({ members: { $in: idList } }).lean(),
     ]);
 
     const enrolledClassIds = [
       ...enrollments.map((e) => e.classId),
       ...privateClassrooms.map((p) => p._id ? p._id.toString() : p.id),
       ...privateClassrooms.map((p) => p.id),
+      ...privateClassrooms.map((p) => p.classId),
     ].filter(Boolean);
+
+    // Also include classrooms from tutor requests accepted for this returning learner
+    try {
+      const TutorRequest = require('../models/TutorRequest');
+      const tutorReqs = await TutorRequest.find({ studentId: { $in: idList }, status: 'ACCEPTED' }).lean();
+      for (const tr of tutorReqs) {
+        if (tr.classroomId) enrolledClassIds.push(tr.classroomId);
+        for (const sc of (tr.scheduledClasses || [])) {
+          if (sc.classId) enrolledClassIds.push(sc.classId);
+        }
+      }
+    } catch (e) {}
 
     // 2. Query only tests assigned to this student through classroom or direct assignment
     const query = {
       isPublished: { $ne: false },
       status: { $ne: 'DRAFT' },
       $or: [
-        { assignedStudentIds: studentId },
+        { assignedStudentIds: { $in: idList } },
         { classroomId: { $in: enrolledClassIds } },
         { assignmentType: 'ALL' },
       ],
@@ -1712,7 +1804,7 @@ exports.getAssessments = async (req, res) => {
 
     const [assessments, submissions] = await Promise.all([
       Assessment.find(query).sort({ startDateTime: 1, createdAt: -1 }),
-      AssessmentSubmission.find({ studentId }),
+      AssessmentSubmission.find({ studentId: { $in: idList } }),
     ]);
 
     // 3. Deduplicate by original MongoDB Test ID
@@ -1822,13 +1914,13 @@ exports.getAssessments = async (req, res) => {
 
 exports.getAssessmentById = async (req, res) => {
   try {
-    const studentId = getStudentId(req);
+    const { primaryId: studentId, idList } = await getStudentAliases(req);
     const { id } = req.params;
 
     const test = await Assessment.findOne({ id });
     if (!test) return res.status(404).json({ error: 'Assessment not found.' });
 
-    const submission = await AssessmentSubmission.findOne({ assessmentId: id, studentId });
+    const submission = await AssessmentSubmission.findOne({ assessmentId: id, studentId: { $in: idList } }).sort({ attemptNumber: -1 });
     const isCompleted = submission && ['SUBMITTED', 'GRADED', 'PENDING_EVALUATION'].includes(submission.status);
 
     const sanitizedQuestions = (test.questions || []).map((q) => {
@@ -1858,7 +1950,7 @@ exports.getAssessmentById = async (req, res) => {
 
 exports.startAssessment = async (req, res) => {
   try {
-    const studentId = getStudentId(req);
+    const { primaryId: studentId, idList } = await getStudentAliases(req);
     const { id } = req.params;
     const now = new Date();
 
@@ -1883,8 +1975,8 @@ exports.startAssessment = async (req, res) => {
       return res.status(403).json({ error: 'The assessment deadline has expired.' });
     }
 
-    // Check for existing submission or in-progress attempt
-    let existingSub = await AssessmentSubmission.findOne({ assessmentId: id, studentId });
+    // Check for existing submission or in-progress attempt across aliases
+    let existingSub = await AssessmentSubmission.findOne({ assessmentId: id, studentId: { $in: idList } }).sort({ startedAt: -1 });
 
     if (existingSub) {
       if (['SUBMITTED', 'GRADED', 'PENDING_EVALUATION'].includes(existingSub.status)) {
@@ -1919,27 +2011,41 @@ exports.startAssessment = async (req, res) => {
     }
 
     // Retrieve student name
-    const studentUser = await User.findOne({ userId: studentId });
+    const studentUser = await User.findOne({ $or: [{ userId: studentId }, { studentId: { $in: idList } }] });
     const studentName = studentUser ? studentUser.name : 'Student';
+    const effectiveStudentId = studentUser ? (studentUser.studentId || studentUser.userId) : studentId;
 
-    // Create a new in-progress attempt
-    const newAttempt = await AssessmentSubmission.create({
-      id: `sub-${Date.now()}`,
-      assessmentId: id,
-      assessmentTitle: test.title,
-      subject: test.subject,
-      studentId,
-      studentName,
-      classroomId: test.classroomId || '',
-      teacherId: test.teacherId || '',
-      attemptNumber: 1,
-      startedAt: now,
-      status: 'IN_PROGRESS',
-      totalMarks: test.totalMarks,
-      totalQuestions: (test.questions || []).length,
-      answers: {},
-      markedForReview: [],
-    });
+    // Calculate next attempt number
+    const lastAttempt = await AssessmentSubmission.findOne({ assessmentId: id, studentId: { $in: idList } }).sort({ attemptNumber: -1 });
+    const attemptNumber = lastAttempt && lastAttempt.attemptNumber ? (lastAttempt.attemptNumber + 1) : 1;
+
+    // Create a new in-progress attempt with duplicate prevention
+    let newAttempt;
+    try {
+      newAttempt = await AssessmentSubmission.create({
+        id: `sub-${Date.now()}`,
+        assessmentId: id,
+        assessmentTitle: test.title,
+        subject: test.subject,
+        studentId: effectiveStudentId,
+        studentName,
+        classroomId: test.classroomId || '',
+        teacherId: test.teacherId || '',
+        attemptNumber,
+        startedAt: now,
+        status: 'IN_PROGRESS',
+        totalMarks: test.totalMarks,
+        totalQuestions: (test.questions || []).length,
+        answers: {},
+        markedForReview: [],
+      });
+    } catch (dupErr) {
+      if (dupErr.code === 11000) {
+        newAttempt = await AssessmentSubmission.findOne({ assessmentId: id, studentId: { $in: idList } }).sort({ startedAt: -1 });
+      } else {
+        throw dupErr;
+      }
+    }
 
     const sanitizedQuestions = (test.questions || []).map((q) => {
       const qObj = q.toObject ? q.toObject() : { ...q };
@@ -1951,12 +2057,16 @@ exports.startAssessment = async (req, res) => {
       return qObj;
     });
 
+    const elapsedMs = now.getTime() - new Date(newAttempt.startedAt).getTime();
+    const durationMs = (test.durationMinutes || 30) * 60000;
+    const remainingSeconds = Math.max(0, Math.floor((durationMs - elapsedMs) / 1000));
+
     res.json({
       success: true,
       message: 'Assessment session started successfully.',
       attempt: newAttempt,
       assessment: { ...test.toObject(), questions: sanitizedQuestions },
-      remainingSeconds: (test.durationMinutes || 30) * 60,
+      remainingSeconds,
     });
   } catch (err) {
     console.error('Error starting assessment:', err);
@@ -1966,7 +2076,7 @@ exports.startAssessment = async (req, res) => {
 
 exports.updateAssessmentAttempt = async (req, res) => {
   try {
-    const studentId = getStudentId(req);
+    const { primaryId: studentId, idList } = await getStudentAliases(req);
     const { id } = req.params;
     const { answers, markedForReview } = req.body;
     const now = new Date();
@@ -1974,7 +2084,7 @@ exports.updateAssessmentAttempt = async (req, res) => {
     const test = await Assessment.findOne({ id });
     if (!test) return res.status(404).json({ error: 'Assessment not found.' });
 
-    const attempt = await AssessmentSubmission.findOne({ assessmentId: id, studentId, status: 'IN_PROGRESS' });
+    const attempt = await AssessmentSubmission.findOne({ assessmentId: id, studentId: { $in: idList }, status: 'IN_PROGRESS' });
     if (!attempt) {
       return res.status(404).json({ error: 'No active in-progress attempt found.' });
     }
@@ -1999,7 +2109,7 @@ exports.updateAssessmentAttempt = async (req, res) => {
 
 exports.submitAssessment = async (req, res) => {
   try {
-    const studentId = getStudentId(req);
+    const { primaryId: studentId, idList } = await getStudentAliases(req);
     const { id } = req.params;
     const { answers, timeTakenMinutes } = req.body;
     const now = new Date();
@@ -2007,8 +2117,13 @@ exports.submitAssessment = async (req, res) => {
     const assessment = await Assessment.findOne({ id });
     if (!assessment) return res.status(404).json({ error: 'Assessment not found.' });
 
+    // Retrieve student details across aliases
+    const studentUser = await User.findOne({ $or: [{ userId: studentId }, { studentId: { $in: idList } }] });
+    const studentName = studentUser ? studentUser.name : 'Student';
+    const effectiveStudentId = studentUser ? (studentUser.studentId || studentUser.userId) : studentId;
+
     // Find in-progress attempt or create final
-    let submission = await AssessmentSubmission.findOne({ assessmentId: id, studentId, status: 'IN_PROGRESS' });
+    let submission = await AssessmentSubmission.findOne({ assessmentId: id, studentId: { $in: idList }, status: 'IN_PROGRESS' });
     const finalAnswers = answers || (submission ? submission.answers : {}) || {};
 
     let score = 0;
@@ -2091,7 +2206,7 @@ exports.submitAssessment = async (req, res) => {
     } else {
       // Idempotency check: prevent duplicate submissions caused by network retries or rapid double-clicks
       const recentSubmission = await AssessmentSubmission.findOne({
-        studentId,
+        studentId: { $in: idList },
         assessmentId: id,
         submittedAt: { $gte: new Date(now.getTime() - 15000) },
       });
@@ -2105,7 +2220,7 @@ exports.submitAssessment = async (req, res) => {
       }
 
       // Calculate next attempt number
-      const lastAttempt = await AssessmentSubmission.findOne({ studentId, assessmentId: id }).sort({ attemptNumber: -1 });
+      const lastAttempt = await AssessmentSubmission.findOne({ studentId: { $in: idList }, assessmentId: id }).sort({ attemptNumber: -1 });
       const attemptNumber = lastAttempt && lastAttempt.attemptNumber ? (lastAttempt.attemptNumber + 1) : 1;
 
       try {
@@ -2114,8 +2229,8 @@ exports.submitAssessment = async (req, res) => {
           assessmentId: id,
           assessmentTitle: assessment.title,
           subject: assessment.subject || 'Data Structures and Algorithms',
-          studentId,
-          studentName: (await User.findOne({ userId: studentId }))?.name || 'Student',
+          studentId: effectiveStudentId,
+          studentName,
           classroomId: assessment.classroomId || '',
           teacherId: assessment.teacherId || '',
           answers: finalAnswers,
@@ -2137,7 +2252,7 @@ exports.submitAssessment = async (req, res) => {
         });
       } catch (dupErr) {
         if (dupErr.code === 11000) {
-          submission = await AssessmentSubmission.findOne({ studentId, assessmentId: id }).sort({ submittedAt: -1 });
+          submission = await AssessmentSubmission.findOne({ studentId: { $in: idList }, assessmentId: id }).sort({ submittedAt: -1 });
         } else {
           throw dupErr;
         }
@@ -2147,7 +2262,7 @@ exports.submitAssessment = async (req, res) => {
     // In-app Notification for student
     await Notification.create({
       id: `notif-${Date.now()}`,
-      studentId,
+      studentId: effectiveStudentId,
       title: hasDescriptive ? 'Test Submitted for Evaluation' : 'Assessment Graded',
       message: hasDescriptive
         ? `Your assessment '${assessment.title}' has been submitted. Objective score: ${score}/${totalMarks}. Descriptive review pending.`
@@ -2159,7 +2274,7 @@ exports.submitAssessment = async (req, res) => {
     if (finalStatus === 'GRADED') {
       try {
         const { evaluateAssessmentSubmission } = require('../services/certificateEligibilityEngine');
-        await evaluateAssessmentSubmission(studentId, submission, assessment);
+        await evaluateAssessmentSubmission(effectiveStudentId, submission, assessment);
       } catch (certEvalErr) {
         console.warn('[Auto-Certificate Error]:', certEvalErr.message);
       }
@@ -2178,12 +2293,12 @@ exports.submitAssessment = async (req, res) => {
 
 exports.getAssessmentResult = async (req, res) => {
   try {
-    const studentId = getStudentId(req);
+    const { primaryId: studentId, idList } = await getStudentAliases(req);
     const { id } = req.params;
 
     const [test, submission] = await Promise.all([
       Assessment.findOne({ id }),
-      AssessmentSubmission.findOne({ assessmentId: id, studentId }),
+      AssessmentSubmission.findOne({ assessmentId: id, studentId: { $in: idList } }),
     ]);
 
     if (!test) return res.status(404).json({ error: 'Assessment not found.' });
@@ -2800,7 +2915,22 @@ exports.sendAnonymousFollowUp = async (req, res) => {
 exports.getNotifications = async (req, res) => {
   try {
     const studentId = getStudentId(req);
-    const notifications = await Notification.find({ studentId }).sort({ createdAt: -1 });
+    const User = require('../models/User');
+    const user = await User.findOne({
+      $or: [{ userId: studentId }, { studentId }, { portalLearnerId: studentId }],
+    });
+    const ids = new Set([studentId]);
+    if (user) {
+      if (user.userId) ids.add(user.userId);
+      if (user.studentId) ids.add(user.studentId);
+      if (user.portalLearnerId) ids.add(user.portalLearnerId);
+    }
+    if (req.headers['x-student-id']) ids.add(req.headers['x-student-id']);
+
+    const notifications = await Notification.find({
+      studentId: { $in: Array.from(ids) },
+    }).sort({ createdAt: -1 });
+
     res.json({ success: true, notifications });
   } catch (err) {
     res.status(500).json({ error: 'Failed to fetch notifications.' });

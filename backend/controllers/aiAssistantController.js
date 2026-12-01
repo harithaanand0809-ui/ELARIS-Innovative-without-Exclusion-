@@ -278,6 +278,19 @@ exports.sendMessage = async (req, res) => {
     };
     chat.messages.push(studentMsg);
 
+    // Determine portal persona (Returning Learner vs Student)
+    let portalType = 'student';
+    if (
+      student.role === 'returning_learner' ||
+      (student.email && student.email.includes('return')) ||
+      (req.headers['x-portal-type'] && req.headers['x-portal-type'].includes('return')) ||
+      (req.baseUrl && req.baseUrl.includes('returning-learner')) ||
+      (req.originalUrl && req.originalUrl.includes('returning-learner')) ||
+      (req.body && req.body.portalType === 'returning_learner')
+    ) {
+      portalType = 'returning_learner';
+    }
+
     // Call Gemini with subject-aware academic engine & generate dynamic title in parallel
     const [smartTitle, aiResponseText] = await Promise.all([
       (priorStudentMsgs.length === 0 || isGenericTitle) && userPrompt
@@ -287,9 +300,10 @@ exports.sendMessage = async (req, res) => {
           })
         : Promise.resolve(null),
       askAcademicAssistant({
+        portalType,
         studentName: student.name,
-        department: chat.department || student.department || 'General Studies',
-        academicYear: chat.academicYear || student.yearOfStudy || '1st Year',
+        department: chat.department || student.department || (portalType === 'returning_learner' ? 'Continuing Education & Bridge Studies' : 'General Studies'),
+        academicYear: chat.academicYear || student.yearOfStudy || 'Current Academic Year',
         semester: 1,
         userMessage: userPrompt || 'Explain the attached problem or diagram step-by-step.',
         conversationHistory: priorHistory,
@@ -462,11 +476,25 @@ exports.streamMessage = async (req, res) => {
         ? generateSmartTitle(userPrompt).catch(() => null)
         : Promise.resolve(null);
 
+    // Determine portal persona (Returning Learner vs Student)
+    let portalType = 'student';
+    if (
+      student.role === 'returning_learner' ||
+      (student.email && student.email.includes('return')) ||
+      (req.headers['x-portal-type'] && req.headers['x-portal-type'].includes('return')) ||
+      (req.baseUrl && req.baseUrl.includes('returning-learner')) ||
+      (req.originalUrl && req.originalUrl.includes('returning-learner')) ||
+      (req.body && req.body.portalType === 'returning_learner')
+    ) {
+      portalType = 'returning_learner';
+    }
+
     // Stream generation from Gemini
     accumulatedText = await streamAcademicAssistant({
+      portalType,
       studentName: student.name,
-      department: chat.department || student.department || 'General Studies',
-      academicYear: chat.academicYear || student.yearOfStudy || '1st Year',
+      department: chat.department || student.department || (portalType === 'returning_learner' ? 'Continuing Education & Bridge Studies' : 'General Studies'),
+      academicYear: chat.academicYear || student.yearOfStudy || 'Current Academic Year',
       semester: 1,
       userMessage: userPrompt || 'Explain the attached problem or diagram step-by-step.',
       conversationHistory: priorHistory,

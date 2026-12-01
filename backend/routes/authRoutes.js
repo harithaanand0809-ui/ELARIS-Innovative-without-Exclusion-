@@ -6,11 +6,17 @@ const { authenticate } = require('../middleware/auth');
 // Public Registration
 router.post('/student/register', authController.studentRegister);
 router.post('/teacher/register', authController.teacherRegister);
+router.post('/returning-learner/register', authController.returningLearnerRegister);
+router.post('/skill-development/register', authController.skillLearnerRegister);
+router.post('/isl/register', authController.islLearnerRegister);
 
 // Public Logins
 router.post('/student/login', authController.studentLogin);
 router.post('/teacher/login', authController.teacherLogin);
 router.post('/admin/login', authController.adminLogin);
+router.post('/returning-learner/login', authController.returningLearnerLogin);
+router.post('/skill-development/login', authController.skillLearnerLogin);
+router.post('/isl/login', authController.islLearnerLogin);
 
 // Token Refresh & Session
 router.post('/refresh', authController.refreshToken);

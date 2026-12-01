@@ -1,0 +1,1641 @@
+/* ───────────────────────────────────────────────────────────── */
+/* ELARIS SCHOLARSHIPS & SUPPORT STYLING                         */
+/* Theme: Purple (#7C18D4) & White with Orange Accents (#EA580C) */
+/* ───────────────────────────────────────────────────────────── */
+
+.pageContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px 32px 64px;
+  box-sizing: border-box;
+  font-family: inherit;
+  color: #1E293B;
+  overflow-x: hidden;
+  min-height: calc(100vh - 70px);
+}
+
+/* ───────────────────────────────────────────────────────────── */
+/* 1. HEADER BANNER & STATS                                      */
+/* ───────────────────────────────────────────────────────────── */
+.headerBanner {
+  background: linear-gradient(135deg, #4C1D95 0%, #7C18D4 55%, #9333EA 100%);
+  border-radius: 20px;
+  padding: 32px 36px;
+  color: #FFFFFF;
+  box-shadow: 0 10px 25px -5px rgba(124, 24, 212, 0.25);
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.headerBanner::after {
+  content: '';
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, rgba(234, 88, 12, 0.25) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.bannerTop {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.bannerIcon {
+  font-size: 2.2rem;
+  background: rgba(255, 255, 255, 0.15);
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  backdrop-filter: blur(8px);
+}
+
+.bannerTitle {
+  font-size: 1.85rem;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.bannerSubtitle {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #E9D5FF;
+  max-width: 820px;
+  margin: 0 0 24px;
+}
+
+.statsRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.statPill {
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 10px 20px;
+  border-radius: 12px;
+  backdrop-filter: blur(6px);
+  min-width: 120px;
+}
+
+.statPillVal {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.1;
+}
+
+.statPillLabel {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #FED7AA;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-top: 4px;
+}
+
+/* ───────────────────────────────────────────────────────────── */
+/* 2. MODE NAVIGATION TABS                                       */
+/* ───────────────────────────────────────────────────────────── */
+.tabsContainer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  border-bottom: 2px solid #E2E8F0;
+  padding-bottom: 12px;
+  overflow-x: auto;
+}
+
+.navTab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: #F8FAFC;
+  color: #475569;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.navTab:hover {
+  background: #F1F5F9;
+  color: #1E293B;
+}
+
+.navTabActive {
+  background: #7C18D4;
+  color: #FFFFFF;
+  border-color: #7C18D4;
+  box-shadow: 0 4px 12px rgba(124, 24, 212, 0.2);
+}
+
+.navTabActive:hover {
+  background: #6D14BD;
+  color: #FFFFFF;
+}
+
+.tabBadge {
+  background: rgba(255, 255, 255, 0.25);
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+
+.navTab:not(.navTabActive) .tabBadge {
+  background: #E2E8F0;
+  color: #475569;
+}
+
+/* ───────────────────────────────────────────────────────────── */
+/* 3. SEARCH & FILTER CONTROLS                                   */
+/* ───────────────────────────────────────────────────────────── */
+.controlsCard {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.searchBarWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 14px;
+  width: 18px;
+  height: 18px;
+  color: #94A3B8;
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  height: 46px;
+  padding: 0 40px 0 44px;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  color: #0F172A;
+  outline: none;
+  background: #F8FAFC;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.searchInput:focus {
+  border-color: #7C18D4;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(124, 24, 212, 0.12);
+}
+
+.clearSearchBtn {
+  position: absolute;
+  right: 12px;
+  background: #E2E8F0;
+  border: none;
+  color: #64748B;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.75rem;
+  z-index: 2;
+  transition: all 0.15s ease;
+}
+
+.clearSearchBtn:hover {
+  background: #CBD5E1;
+  color: #0F172A;
+}
+
+.filterPillsRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filterPill {
+  background: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  color: #475569;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.filterPill:hover {
+  background: #E2E8F0;
+  color: #0F172A;
+}
+
+.filterPillActive {
+  background: #7C18D4;
+  color: #FFFFFF;
+  border-color: #7C18D4;
+  box-shadow: 0 2px 6px rgba(124, 24, 212, 0.18);
+}
+
+.filterPillActive:hover {
+  background: #6D14BD;
+  color: #FFFFFF;
+}
+
+.filterStatusRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #F1F5F9;
+  flex-wrap: wrap;
+}
+
+.resultsCountText {
+  font-size: 0.88rem;
+  color: #64748B;
+}
+
+.resultsCountText strong {
+  color: #0F172A;
+  font-weight: 700;
+}
+
+.resetFiltersBtn {
+  background: #FFF7ED;
+  border: 1px solid #FFEDD5;
+  color: #EA580C;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.resetFiltersBtn:hover {
+  background: #FFEDD5;
+  color: #C2410C;
+}
+
+/* ───────────────────────────────────────────────────────────── */
+/* 4. SCHOLARSHIP CARDS GRID                                     */
+/* ───────────────────────────────────────────────────────────── */
+.schemeGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 22px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.schemeCard {
+  background: #FFFFFF;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  transition: all 0.2s ease;
+  min-width: 0;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.schemeCard:hover {
+  border-color: #C4B5FD;
+  box-shadow: 0 8px 24px rgba(124, 24, 212, 0.08);
+  transform: translateY(-2px);
+}
+
+.schemeCardHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.badgeRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sectorBadge {
+  background: #F3E8FF;
+  color: #6B21A8;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 6px;
+  border: 1px solid #DDD6FE;
+}
+
+.categoryBadge {
+  background: #F1F5F9;
+  color: #475569;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.statusBadgeOpen {
+  background: #ECFDF5;
+  color: #047857;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid #A7F3D0;
+}
+
+.statusBadgeClosed {
+  background: #FEF2F2;
+  color: #B91C1C;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid #FECACA;
+}
+
+.schemeTitle {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.schemeDept {
+  font-size: 0.82rem;
+  color: #64748B;
+  margin: 0;
+  line-height: 1.35;
+  font-weight: 500;
+}
+
+.schemeDescription {
+  font-size: 0.86rem;
+  color: #334155;
+  margin: 0;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.schemeMetaBox {
+  background: #F8FAFC;
+  border: 1px solid #F1F5F9;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.metaRow {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.metaLabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #94A3B8;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.metaValueHighlight {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #7C18D4;
+}
+
+.metaSubValue {
+  font-size: 0.8rem;
+  color: #64748B;
+  line-height: 1.3;
+}
+
+.pillGroup {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.smallPill {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  color: #475569;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.verificationNoteRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: #64748B;
+  padding-top: 4px;
+  border-top: 1px dashed #E2E8F0;
+}
+
+.verifiedCheck {
+  color: #10B981;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.sourceText {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+}
+
+.cardActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.btnActionView {
+  flex: 1.1;
+  background: #F3E8FF;
+  border: 1px solid #DDD6FE;
+  color: #6B21A8;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 9px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btnActionView:hover {
+  background: #7C18D4;
+  color: #FFFFFF;
+  border-color: #7C18D4;
+}
+
+.btnActionElig {
+  background: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  color: #15803D;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 9px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btnActionElig:hover {
+  background: #16A34A;
+  color: #FFFFFF;
+  border-color: #16A34A;
+}
+
+.btnActionTracker {
+  flex: 1.2;
+  background: #FFF7ED;
+  border: 1px solid #FED7AA;
+  color: #EA580C;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 9px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btnActionTracker:hover:not(:disabled) {
+  background: #EA580C;
+  color: #FFFFFF;
+  border-color: #EA580C;
+}
+
+.btnActionTrackerActive {
+  background: #ECFDF5;
+  border-color: #A7F3D0;
+  color: #059669;
+  cursor: default;
+}
+
+.btnActionSave {
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  color: #475569;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 9px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: all 0.2s ease;
+}
+
+.btnActionSave:hover {
+  background: #FEF08A;
+  border-color: #EAB308;
+  color: #854D0E;
+}
+
+.btnActionSaveActive {
+  background: #FEF9C3;
+  border-color: #FACC15;
+  color: #A16207;
+}
+
+/* ───────────────────────────────────────────────────────────── */
+/* 5. PAGINATION STYLES                                          */
+/* ───────────────────────────────────────────────────────────── */
+.paginationRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 32px;
+  padding: 16px 22px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.paginationInfo {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #64748B;
+}
+
+.paginationControls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pageBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #4C1D95;
+  background: #F3E8FF;
+  border: 1px solid #DDD6FE;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pageBtn:hover:not(:disabled) {
+  background: #7C18D4;
+  color: #FFFFFF;
+  border-color: #7C18D4;
+}
+
+.pageBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  background: #F1F5F9;
+  color: #94A3B8;
+  border-color: #E2E8F0;
+}
+
+.pageIndicator {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #1E293B;
+  padding: 0 4px;
+}
+
+/* ───────────────────────────────────────────────────────────── */
+/* 6. TRACKER TAB & 10 STATUSES                                  */
+/* ───────────────────────────────────────────────────────────── */
+.trackerNoticeBanner {
+  background: #EFF6FF;
+  border: 1px solid #DBEAFE;
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 24px;
+  color: #1E40AF;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.noticeIcon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.trackerGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.trackerCard {
+  background: #FFFFFF;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 22px 26px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: all 0.2s ease;
+}
+
+.trackerCard:hover {
+  border-color: #CBD5E1;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+}
+
+.trackerCardTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.trackerTitleBox {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.trackerStatusBadge {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 6px;
+  display: inline-block;
+  width: fit-content;
+}
+
+/* 10 Status Badges */
+.trackerStatusBadge[data-status='Interested'] {
+  background: #F3E8FF;
+  color: #6B21A8;
+}
+.trackerStatusBadge[data-status='Checking Eligibility'] {
+  background: #EEF2FF;
+  color: #4338CA;
+}
+.trackerStatusBadge[data-status='Preparing Documents'] {
+  background: #E0F2FE;
+  color: #0369A1;
+}
+.trackerStatusBadge[data-status='Ready to Apply'] {
+  background: #FEF3C7;
+  color: #B45309;
+}
+.trackerStatusBadge[data-status='Applied'] {
+  background: #E0E7FF;
+  color: #3730A3;
+}
+.trackerStatusBadge[data-status='Awaiting Verification'] {
+  background: #FFF7ED;
+  color: #C2410C;
+}
+.trackerStatusBadge[data-status='Additional Documents Required'] {
+  background: #FFE4E6;
+  color: #BE123C;
+}
+.trackerStatusBadge[data-status='Approved'] {
+  background: #DCFCE7;
+  color: #15803D;
+}
+.trackerStatusBadge[data-status='Rejected'] {
+  background: #FEE2E2;
+  color: #B91C1C;
+}
+.trackerStatusBadge[data-status='Closed'] {
+  background: #F1F5F9;
+  color: #64748B;
+}
+
+.trackerDatesBox {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-size: 0.8rem;
+}
+
+.dateLabel {
+  color: #94A3B8;
+  font-weight: 500;
+}
+
+.dateVal {
+  color: #1E293B;
+  font-weight: 700;
+}
+
+.notesBlock {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.notesLabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #64748B;
+  text-transform: uppercase;
+}
+
+.notesText {
+  font-size: 0.88rem;
+  color: #334155;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.trackerFooterActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  border-top: 1px solid #F1F5F9;
+}
+
+.btnActionPrimary {
+  background: #7C18D4;
+  color: #FFFFFF;
+  border: none;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.btnActionPrimary:hover {
+  background: #6D14BD;
+}
+
+.btnActionApply {
+  background: #EA580C;
+  color: #FFFFFF;
+  border: none;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btnActionApply:hover {
+  background: #C2410C;
+}
+
+.btnActionHistory {
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  color: #334155;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.btnActionHistory:hover {
+  background: #E2E8F0;
+  color: #0F172A;
+}
+
+.btnActionDelete {
+  background: #FFF1F2;
+  border: 1px solid #FECDD3;
+  color: #E11D48;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  transition: all 0.2s ease;
+}
+
+.btnActionDelete:hover {
+  background: #E11D48;
+  color: #FFFFFF;
+  border-color: #E11D48;
+}
+
+/* ───────────────────────────────────────────────────────────── */
+/* 7. SAVED SCHOLARSHIPS TAB                                     */
+/* ───────────────────────────────────────────────────────────── */
+.savedGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 20px;
+}
+
+/* ───────────────────────────────────────────────────────────── */
+/* 8. ELIGIBILITY EVALUATION BOX                                 */
+/* ───────────────────────────────────────────────────────────── */
+.eligibilityCard {
+  background: #F0FDF4;
+  border: 1.5px solid #86EFAC;
+  border-radius: 14px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.eligibilityHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.eligibilityTitle {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #166534;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.matchScoreBadge {
+  background: #15803D;
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.criteriaListEvaluated {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.criterionItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
+.criterionMatched {
+  color: #166534;
+}
+
+.criterionMissing {
+  color: #9A3412;
+}
+
+.learnerProfileUsedRow {
+  font-size: 0.78rem;
+  color: #64748B;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #DCFCE7;
+}
+
+/* ───────────────────────────────────────────────────────────── */
+/* 9. EMPTY STATES & LOADERS                                     */
+/* ───────────────────────────────────────────────────────────── */
+.emptyStateCard {
+  background: #FFFFFF;
+  border: 1px dashed #CBD5E1;
+  border-radius: 16px;
+  padding: 56px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.emptyIcon {
+  font-size: 3rem;
+  color: #94A3B8;
+  margin-bottom: 4px;
+}
+
+.emptyTitle {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #1E293B;
+  margin: 0;
+}
+
+.emptyMessage {
+  font-size: 0.95rem;
+  color: #64748B;
+  max-width: 480px;
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+
+.loadingCard {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 56px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  color: #64748B;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.spinner {
+  font-size: 2.2rem;
+  animation: spin 1.5s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ───────────────────────────────────────────────────────────── */
+/* 10. MODALS                                                    */
+/* ───────────────────────────────────────────────────────────── */
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.modalCard {
+  background: #FFFFFF;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 840px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  position: relative;
+}
+
+.modalCardSmall {
+  background: #FFFFFF;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 580px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  position: relative;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 28px;
+  border-bottom: 1px solid #E2E8F0;
+  background: #F8FAFC;
+}
+
+.modalTitleBox {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.modalTitle {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.modalSubtitle {
+  font-size: 0.88rem;
+  color: #64748B;
+  margin: 0;
+}
+
+.modalCloseBtn {
+  background: #E2E8F0;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #475569;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.modalCloseBtn:hover {
+  background: #CBD5E1;
+  color: #0F172A;
+}
+
+.modalBody {
+  padding: 24px 28px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.detailSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sectionHeading {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #7C18D4;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sectionContent {
+  font-size: 0.92rem;
+  color: #334155;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.criteriaList,
+.documentsList {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.criteriaList li,
+.documentsList li {
+  font-size: 0.88rem;
+  color: #334155;
+  line-height: 1.45;
+}
+
+.disclaimerNotice {
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: #92400E;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.modalFooter {
+  padding: 18px 28px;
+  border-top: 1px solid #E2E8F0;
+  background: #F8FAFC;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.footerLeft,
+.footerRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modalBtnTracker {
+  background: #FFF7ED;
+  border: 1px solid #FED7AA;
+  color: #EA580C;
+  font-size: 0.86rem;
+  font-weight: 700;
+  padding: 9px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.modalBtnTracker:hover:not(:disabled) {
+  background: #EA580C;
+  color: #FFFFFF;
+}
+
+.modalBtnSave {
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  color: #475569;
+  font-size: 0.86rem;
+  font-weight: 700;
+  padding: 9px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.modalBtnSave:hover {
+  background: #FEF08A;
+  color: #854D0E;
+  border-color: #EAB308;
+}
+
+.btnSecondaryLink {
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  color: #334155;
+  font-size: 0.86rem;
+  font-weight: 700;
+  padding: 9px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btnSecondaryLink:hover {
+  background: #E2E8F0;
+  color: #0F172A;
+}
+
+.btnPrimaryApply {
+  background: #EA580C;
+  border: none;
+  color: #FFFFFF;
+  font-size: 0.86rem;
+  font-weight: 700;
+  padding: 9px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btnPrimaryApply:hover {
+  background: #C2410C;
+}
+
+.btnDisabledApply {
+  background: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  color: #94A3B8;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 9px 14px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: not-allowed;
+}
+
+.modalBtnClose {
+  background: #E2E8F0;
+  border: none;
+  color: #334155;
+  font-size: 0.86rem;
+  font-weight: 700;
+  padding: 9px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.modalBtnClose:hover {
+  background: #CBD5E1;
+  color: #0F172A;
+}
+
+/* ───────────────────────────────────────────────────────────── */
+/* 11. FORM CONTROLS (EDIT MODAL)                                */
+/* ───────────────────────────────────────────────────────────── */
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.formLabel {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.formSelect,
+.formInput,
+.formTextarea {
+  width: 100%;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.92rem;
+  color: #0F172A;
+  background: #FFFFFF;
+  outline: none;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.formSelect:focus,
+.formInput:focus,
+.formTextarea:focus {
+  border-color: #7C18D4;
+  box-shadow: 0 0 0 3px rgba(124, 24, 212, 0.12);
+}
+
+.formTextarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+/* ───────────────────────────────────────────────────────────── */
+/* 12. TIMELINE HISTORY                                          */
+/* ───────────────────────────────────────────────────────────── */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  padding-left: 24px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 7px;
+  width: 2px;
+  background: #E2E8F0;
+}
+
+.timelineEntry {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: relative;
+}
+
+.timelineDot {
+  position: absolute;
+  left: -24px;
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #7C18D4;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 2px #C4B5FD;
+}
+
+.timelineHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.timelineStatus {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #4C1D95;
+}
+
+.timelineDate {
+  font-size: 0.74rem;
+  color: #94A3B8;
+  font-weight: 500;
+}
+
+.timelineNotes {
+  font-size: 0.86rem;
+  color: #475569;
+  background: #F8FAFC;
+  border: 1px solid #F1F5F9;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 0;
+}
+
+/* ───────────────────────────────────────────────────────────── */
+/* 13. TOAST ALERTS                                              */
+/* ───────────────────────────────────────────────────────────── */
+.toastWrap {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1100;
+}
+
+.toast {
+  padding: 12px 20px;
+  border-radius: 12px;
+  color: #FFFFFF;
+  font-size: 0.9rem;
+  font-weight: 700;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: slideIn 0.3s ease-out;
+}
+
+.toastSuccess {
+  background: #059669;
+}
+
+.toastError {
+  background: #DC2626;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────── */
+/* 14. RESPONSIVE MEDIA QUERIES                                  */
+/* ───────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .pageContainer {
+    padding: 18px 20px 48px;
+  }
+  .headerBanner {
+    padding: 24px;
+  }
+  .schemeGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .pageContainer {
+    padding: 12px 10px 36px;
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100vw;
+  }
+  .headerBanner {
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+  .bannerTop {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .bannerIcon {
+    width: 44px;
+    height: 44px;
+    font-size: 1.8rem;
+  }
+  .bannerTitle {
+    font-size: 1.45rem;
+  }
+  .bannerSubtitle {
+    font-size: 0.88rem;
+  }
+  .statPill {
+    flex: 1 1 calc(50% - 10px);
+    padding: 8px 14px;
+  }
+  .statPillVal {
+    font-size: 1.25rem;
+  }
+  .paginationRow {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+    padding: 12px 8px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .paginationControls {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pageBtn {
+    padding: 7px 12px;
+    font-size: 0.8rem;
+  }
+  .cardActions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .btnActionView,
+  .btnActionElig,
+  .btnActionTracker,
+  .btnActionSave {
+    width: 100%;
+    justify-content: center;
+  }
+  .trackerCardTop {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .trackerDatesBox {
+    align-items: flex-start;
+  }
+  .trackerFooterActions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .btnActionPrimary,
+  .btnActionApply,
+  .btnActionHistory,
+  .btnActionDelete {
+    width: 100%;
+    justify-content: center;
+    margin-left: 0;
+  }
+  .modalFooter {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .footerLeft,
+  .footerRight {
+    width: 100%;
+    flex-direction: column;
+  }
+  .modalBtnTracker,
+  .modalBtnSave,
+  .btnSecondaryLink,
+  .btnPrimaryApply,
+  .modalBtnClose {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -47,6 +47,12 @@ const teacherStudyMaterialsRoutes = require('./routes/teacherStudyMaterialsRoute
 const teacherAssignmentEvaluationRoutes = require('./routes/teacherAssignmentEvaluationRoutes');
 const homeworkRoutes = require('./routes/homeworkRoutes');
 const teacherAiRoutes = require('./routes/teacherAiRoutes');
+const educationEligibilityRoutes = require('./routes/educationEligibilityRoutes');
+const myLearningRoutes = require('./routes/myLearningRoutes');
+const governmentEducationRoutes = require('./routes/governmentEducationRoutes');
+const financialAssistanceRoutes = require('./routes/financialAssistanceRoutes');
+const returningLearnerScholarshipRoutes = require('./routes/returningLearnerScholarshipRoutes');
+const doubtClearingRoutes = require('./routes/doubtClearingRoutes');
 const classController = require('./controllers/classController');
 
 const app = express();
@@ -171,6 +177,41 @@ app.use('/api/v1/teacher/ai', teacherAiRoutes);
 
 app.use('/api/admin/finance', adminFinanceRoutes);
 app.use('/api/v1/admin/finance', adminFinanceRoutes);
+
+// Education Eligibility Checker for Returning Learners
+app.use('/api/returning-learner/eligibility', educationEligibilityRoutes);
+app.use('/api/v1/returning-learner/eligibility', educationEligibilityRoutes);
+app.use('/api/eligibility', educationEligibilityRoutes);
+
+// My Learning: Personal Reflections, Key Takeaways & Personal Notes
+app.use('/api/returning-learner/my-learning', myLearningRoutes);
+app.use('/api/v1/returning-learner/my-learning', myLearningRoutes);
+app.use('/api/my-learning', myLearningRoutes);
+
+// Government Education Support: Verified Scheme Catalogue, Personal Application Tracker & Saved Schemes
+app.use('/api/returning-learner/government-schemes', governmentEducationRoutes);
+app.use('/api/v1/returning-learner/government-schemes', governmentEducationRoutes);
+app.use('/api/government-schemes', governmentEducationRoutes);
+
+// Financial Assistance: Education Loans, Fee Concessions, Grants, Charitable & CSR Support
+app.use('/api/returning-learner/financial-assistance', financialAssistanceRoutes);
+app.use('/api/v1/returning-learner/financial-assistance', financialAssistanceRoutes);
+app.use('/api/financial-assistance', financialAssistanceRoutes);
+
+// Returning Learner Scholarships & Support (1,000+ Verified Scholarships & Application Tracker)
+app.use('/api/returning-learner/scholarships', returningLearnerScholarshipRoutes);
+app.use('/api/v1/returning-learner/scholarships', returningLearnerScholarshipRoutes);
+
+// Returning Learner AI Assistant Support
+app.use('/api/returning-learner/ai', aiAssistantRoutes);
+app.use('/api/v1/returning-learner/ai', aiAssistantRoutes);
+
+// Returning Learner & Teacher Doubt Clearing Module (Two-Way Messaging)
+app.use('/api/returning-learner/doubts', doubtClearingRoutes);
+app.use('/api/v1/returning-learner/doubts', doubtClearingRoutes);
+app.use('/api/teacher/doubts', doubtClearingRoutes);
+app.use('/api/v1/teacher/doubts', doubtClearingRoutes);
+app.use('/api/doubts', doubtClearingRoutes);
 
 // Direct /api/public-classroom compatibility aliases
 app.get('/api/public-classroom', classController.getPublicClassroom);

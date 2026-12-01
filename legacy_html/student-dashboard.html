@@ -1,0 +1,3890 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ELARIS – Student Dashboard. Empowering Every Learner with inclusive education and equal opportunities." />
+  <meta name="theme-color" content="#5B16A8" />
+  <title>ELARIS – Student Dashboard | Innovation Without Exclusion</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ═══════════════════════════════════════════
+       ELARIS DESIGN SYSTEM & VARIABLES
+    ═══════════════════════════════════════════ */
+    :root {
+      --elaris-royal-purple: #5B16A8;
+      --elaris-deep-purple:  #35106F;
+      --elaris-violet:       #8138D6;
+      --elaris-magenta:      #C026D3;
+      --elaris-orange:       #F59E0B;
+      --elaris-orange-dark:  #EA580C;
+      --elaris-green:        #15803D;
+      --elaris-green-light:  #DCFCE7;
+      --elaris-white:        #FFFFFF;
+      --elaris-lavender:     #F5F0FF;
+      --elaris-lavender-subtle: #FAF8FF;
+      --elaris-border:       #EDE9FE;
+      --text-primary:        #1E0A3C;
+      --text-secondary:      #475569;
+      --text-muted:          #64748B;
+      --sidebar-width:       210px;
+      --right-panel-width:   295px;
+      --radius-card:         16px;
+      --radius-sm:           10px;
+      --transition:          0.18s cubic-bezier(0.4, 0, 0.2, 1);
+      --font-family:         'Inter', 'Noto Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Single screen fit: zero scroll */
+    html, body {
+      height: 100vh;
+      max-height: 100vh;
+      overflow: hidden;
+      font-family: var(--font-family);
+      background-color: #F8F6FC;
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ═══════════════════════════════════════════
+       DASHBOARD WRAPPER LAYOUT
+    ═══════════════════════════════════════════ */
+    .dashboard-app {
+      display: flex;
+      height: 100vh;
+      max-height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ═══════════════════════════════════════════
+       LEFT SIDEBAR
+    ═══════════════════════════════════════════ */
+    .dashboard-sidebar {
+      width: var(--sidebar-width);
+      background: #FFFFFF;
+      border-right: 1.5px solid var(--elaris-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px 10px 12px;
+      flex-shrink: 0;
+      height: 100vh;
+      max-height: 100vh;
+      overflow: hidden;
+      z-index: 20;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 12px;
+      text-decoration: none;
+      border-bottom: 1px solid #F1EDFA;
+      margin-bottom: 8px;
+    }
+
+    .sidebar-logo-img {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      list-style: none;
+    }
+
+    .nav-item-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all var(--transition);
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .nav-item-link:hover {
+      background: var(--elaris-lavender);
+      color: var(--elaris-royal-purple);
+      transform: translateX(2px);
+    }
+
+    .nav-item-link.active {
+      background: var(--elaris-royal-purple);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(91, 22, 168, 0.25);
+    }
+
+    .nav-item-link.active svg {
+      color: #FFFFFF;
+    }
+
+    .nav-icon {
+      width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Sidebar Bottom BPL Card */
+    .sidebar-bpl-card {
+      background: #FFFFFF;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 10px 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+      margin-top: auto;
+    }
+
+    .sidebar-bpl-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--elaris-green);
+      margin-bottom: 3px;
+    }
+
+    .sidebar-bpl-desc {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .sidebar-bpl-btn {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 9999px;
+      background: var(--elaris-royal-purple);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all var(--transition);
+    }
+
+    .sidebar-bpl-btn:hover {
+      background: var(--elaris-violet);
+    }
+
+    /* ═══════════════════════════════════════════
+       MAIN VIEW (Center + Right Columns)
+    ═══════════════════════════════════════════ */
+    .dashboard-main {
+      flex: 1;
+      height: 100vh;
+      max-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 0;
+      position: relative;
+    }
+
+    /* TOP HEADER */
+    .dashboard-topbar {
+      height: 54px;
+      min-height: 54px;
+      max-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 20px;
+      background: #FFFFFF;
+      border-bottom: 1.5px solid var(--elaris-border);
+      position: relative;
+      z-index: 15;
+      flex-shrink: 0;
+    }
+
+    .welcome-text-wrap {
+      display: flex;
+      flex-direction: column;
+      z-index: 2;
+    }
+
+    .welcome-heading {
+      font-size: 1.30rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      line-height: 1.2;
+    }
+
+    .welcome-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+      margin-top: 1px;
+    }
+
+    /* Search Bar */
+    .topbar-search-wrap {
+      flex: 1;
+      max-width: 380px;
+      position: relative;
+      margin: 0 16px;
+      z-index: 2;
+    }
+
+    .topbar-search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .topbar-search-input {
+      width: 100%;
+      height: 36px;
+      padding: 6px 14px 6px 36px;
+      border-radius: 9999px;
+      border: 1.5px solid #E2E8F0;
+      background: #FAF8FE;
+      font-size: 0.86rem;
+      font-family: var(--font-family);
+      outline: none;
+      color: var(--text-primary);
+      transition: all var(--transition);
+    }
+
+    .topbar-search-input:focus {
+      border-color: var(--elaris-royal-purple);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(91, 22, 168, 0.1);
+    }
+
+    /* Header Actions */
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 2;
+    }
+
+    /* Notification Bell */
+    .bell-btn {
+      position: relative;
+      background: #FAF8FE;
+      border: 1px solid #EDE9FE;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--elaris-royal-purple);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .bell-btn:hover {
+      background: var(--elaris-lavender);
+    }
+
+    .bell-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #EF4444;
+      border: 1.5px solid #FFFFFF;
+    }
+
+    /* Student User Menu */
+    .user-menu-wrapper {
+      position: relative;
+    }
+
+    .user-menu-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #FAF8FE;
+      border: 1.5px solid #EDE9FE;
+      border-radius: 9999px;
+      padding: 4px 12px 4px 4px;
+      cursor: pointer;
+      transition: all var(--transition);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .user-menu-btn:hover {
+      border-color: var(--elaris-royal-purple);
+      background: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(91, 22, 168, 0.1);
+    }
+
+    .user-avatar-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--elaris-royal-purple), var(--elaris-magenta));
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .user-avatar-circle svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Dropdown Panel */
+    .user-dropdown-panel {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      width: 200px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--elaris-border);
+      border-radius: 14px;
+      box-shadow: 0 12px 32px rgba(91, 22, 168, 0.16);
+      padding: 6px;
+      display: none;
+      flex-direction: column;
+      gap: 3px;
+      z-index: 50;
+      animation: dropIn 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    @keyframes dropIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .user-dropdown-panel.open {
+      display: flex;
+    }
+
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: all var(--transition);
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .dropdown-item:hover {
+      background: var(--elaris-lavender);
+      color: var(--elaris-royal-purple);
+    }
+
+    .dropdown-divider {
+      height: 1px;
+      background: #F1EDFA;
+      margin: 3px 0;
+    }
+
+    /* Top right header background wave artwork */
+    .bg-header-swoop {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 260px;
+      height: 60px;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-header-swoop svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* ═══════════════════════════════════════════
+       CONTENT TWO-COLUMN SPLIT (Single Screen)
+    ═══════════════════════════════════════════ */
+    .dashboard-body {
+      flex: 1;
+      height: calc(100vh - 54px);
+      max-height: calc(100vh - 54px);
+      display: flex;
+      padding: 8px 16px 8px;
+      gap: 14px;
+      align-items: stretch;
+      overflow: hidden;
+    }
+
+    .dashboard-center {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .dashboard-right-rail {
+      width: var(--right-panel-width);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 7px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    /* ═══════════════════════════════════════════
+       HERO BANNER
+    ═══════════════════════════════════════════ */
+    .hero-banner {
+      height: clamp(100px, 14.5vh, 126px);
+      min-height: 100px;
+      max-height: 126px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #FAF5FF 60%, #F5F0FF 100%);
+      border: 1.5px solid #EDE9FE;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      position: relative;
+      box-shadow: 0 3px 12px rgba(124, 58, 237, 0.05);
+      flex-shrink: 0;
+    }
+
+    .hero-content {
+      width: 52%;
+      padding: 10px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .hero-title {
+      font-size: clamp(1.25rem, 1.85vw, 1.58rem);
+      font-weight: 800;
+      color: var(--elaris-royal-purple);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title span {
+      color: var(--elaris-orange);
+    }
+
+    .hero-desc {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.3;
+      margin-top: 3px;
+      max-width: 90%;
+    }
+
+    .hero-artwork-wrap {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 46%;
+      height: 100%;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.8) 8%, black 16%, black 100%);
+      mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.8) 8%, black 16%, black 100%);
+    }
+
+    .hero-artwork-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* ═══════════════════════════════════════════
+       DASHBOARD SECTIONS & CARDS
+    ═══════════════════════════════════════════ */
+    .section-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 18px;
+      padding: 0 2px;
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-title-wrap svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 0.90rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .view-all-link {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--elaris-royal-purple);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      transition: all var(--transition);
+    }
+
+    .view-all-link:hover {
+      color: var(--elaris-magenta);
+      transform: translateX(2px);
+    }
+
+    .cards-row {
+      display: grid;
+      gap: 8px;
+    }
+
+    .cards-row-6 {
+      grid-template-columns: repeat(6, 1fr);
+    }
+
+    .cards-row-5 {
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    /* Feature Action Card */
+    .action-card {
+      background: #FFFFFF;
+      border: 1.5px solid #F1EDFA;
+      border-radius: 12px;
+      padding: 5px 3px 4px;
+      height: clamp(52px, 7.8vh, 65px);
+      min-height: 52px;
+      max-height: 65px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      transition: all var(--transition);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+      user-select: none;
+    }
+
+    .action-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(91, 22, 168, 0.12);
+      border-color: #DDD6FE;
+    }
+
+    .action-card-icon {
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--elaris-royal-purple);
+      margin-bottom: 2px;
+      transition: transform var(--transition);
+    }
+
+    .action-card-icon svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .action-card:hover .action-card-icon {
+      transform: scale(1.1);
+    }
+
+    .action-card-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+
+    /* Badge on Card (e.g. Offline Learning Limited) */
+    .card-badge-top {
+      position: absolute;
+      top: -5px;
+      right: 4px;
+      background: #15803D;
+      color: #FFFFFF;
+      font-size: 0.56rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 9999px;
+      letter-spacing: 0.02em;
+    }
+
+    /* ═══════════════════════════════════════════
+       RIGHT RAIL WIDGETS
+    ═══════════════════════════════════════════ */
+    /* 1. BPL Free Access Widget */
+    .bpl-widget {
+      background: #FFFFFF;
+      border: 1.5px solid #DCFCE7;
+      border-radius: 14px;
+      padding: 9px 12px;
+      box-shadow: 0 3px 12px rgba(21, 128, 61, 0.05);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .bpl-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #15803D;
+      color: #FFFFFF;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 3px;
+      width: fit-content;
+    }
+
+    .bpl-subtitle {
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+      line-height: 1.25;
+      margin-bottom: 5px;
+      max-width: 72%;
+    }
+
+    .bpl-features-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-bottom: 6px;
+    }
+
+    .bpl-feature-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .bpl-feature-item svg {
+      color: var(--elaris-green);
+      flex-shrink: 0;
+      width: 13px;
+      height: 13px;
+    }
+
+    .btn-verify-bpl {
+      width: 100%;
+      padding: 6px 10px;
+      border-radius: 9999px;
+      background: #15803D;
+      color: #FFFFFF;
+      font-size: 0.80rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all var(--transition);
+      box-shadow: 0 2px 8px rgba(21, 128, 61, 0.2);
+    }
+
+    .btn-verify-bpl:hover {
+      background: #166534;
+      transform: translateY(-1px);
+    }
+
+    .bpl-graphic-wrap {
+      position: absolute;
+      right: 6px;
+      top: 30px;
+      width: 66px;
+      height: 66px;
+      pointer-events: none;
+    }
+
+    /* 2. Education Restart Widget */
+    .restart-widget {
+      background: linear-gradient(135deg, #FFFDF8 0%, #FFF7ED 100%);
+      border: 1.5px solid #FFEDD5;
+      border-radius: 14px;
+      padding: 8px 12px;
+      box-shadow: 0 3px 12px rgba(234, 88, 12, 0.05);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .widget-header-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
+    .widget-header-row svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .widget-title-orange {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--elaris-orange-dark);
+    }
+
+    .widget-subtext {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+      max-width: 68%;
+      line-height: 1.2;
+    }
+
+    .btn-resume-learning {
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background: var(--elaris-orange-dark);
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all var(--transition);
+      width: fit-content;
+    }
+
+    .btn-resume-learning:hover {
+      background: #C2410C;
+      transform: translateY(-1px);
+    }
+
+    .restart-graphic-wrap {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 76px;
+      height: 60px;
+      pointer-events: none;
+    }
+
+    /* 3. Doubt Clearing & Assignments Widget */
+    .doubt-widget {
+      background: linear-gradient(135deg, #FAF8FF 0%, #F5F0FF 100%);
+      border: 1.5px solid #EDE9FE;
+      border-radius: 14px;
+      padding: 8px 12px;
+      box-shadow: 0 3px 12px rgba(124, 58, 237, 0.05);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .widget-title-purple {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--elaris-royal-purple);
+    }
+
+    .btn-go-classroom {
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background: var(--elaris-royal-purple);
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all var(--transition);
+      width: fit-content;
+      white-space: nowrap;
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn-go-classroom:hover {
+      background: var(--elaris-violet);
+      transform: translateY(-1px);
+    }
+
+    .doubt-graphic-wrap {
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      width: 86px;
+      height: 64px;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    /* Decorative corner swoops matching 3rd dashboard asset */
+    .bg-bottom-left-swoop {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 220px;
+      height: 48px;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      opacity: 0.9;
+    }
+
+    .bg-bottom-left-swoop svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .bg-bottom-right-swoop {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      width: 220px;
+      height: 48px;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      opacity: 0.9;
+    }
+
+    .bg-bottom-right-swoop svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* ELARIS Dashboards Switcher in Topbar Header (Zero Occlusion with Cards) */
+    .topbar-dashboards-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #E2D9F3;
+      border-radius: 9999px;
+      padding: 2px 6px;
+      margin-right: 8px;
+    }
+
+    .dashboards-nav-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--elaris-royal-purple);
+      padding-right: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .dash-top-btn {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 9999px;
+      text-decoration: none;
+      color: var(--text-secondary);
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .dash-top-btn:hover {
+      background: var(--elaris-lavender);
+      color: var(--elaris-royal-purple);
+    }
+
+    .dash-top-btn.active {
+      background: var(--elaris-royal-purple);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    /* ═══════════════════════════════════════════
+       BPL FREE ACCESS VERIFICATION MODAL
+    ═══════════════════════════════════════════ */
+    .bpl-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 10, 60, 0.65);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 16px;
+    }
+
+    .bpl-modal-overlay.open {
+      display: flex;
+      animation: modalFadeIn 0.25s ease-out;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .bpl-modal-window {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 890px;
+      max-height: 94vh;
+      border-radius: 18px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      box-shadow: 0 25px 70px rgba(91, 22, 168, 0.32);
+      border: 1.5px solid #EDE9FE;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Modal Top Header */
+    .bpl-modal-header {
+      background: linear-gradient(135deg, #5B16A8 0%, #6D28D9 50%, #7C3AED 100%);
+      color: #FFFFFF;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: 16px 16px 0 0;
+    }
+
+    .bpl-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .bpl-id-badge {
+      width: 38px;
+      height: 38px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .bpl-modal-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+    }
+
+    .bpl-modal-sub {
+      font-size: 0.80rem;
+      color: #E9D5FF;
+      margin-top: 1px;
+    }
+
+    .bpl-close-btn {
+      background: none;
+      border: none;
+      color: #FFFFFF;
+      font-size: 1.6rem;
+      line-height: 1;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .bpl-close-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.08);
+    }
+
+    /* Stepper Track */
+    .bpl-stepper-wrap {
+      background: #FAF8FF;
+      padding: 12px 32px 10px;
+      border-bottom: 1px solid #EDE9FE;
+    }
+
+    .bpl-stepper-track {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .bpl-step-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.80rem;
+      font-weight: 700;
+      color: #6B7280;
+      z-index: 2;
+      user-select: none;
+    }
+
+    .bpl-step-bubble {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #E5E7EB;
+      color: #4B5563;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.74rem;
+      font-weight: 800;
+      transition: all 0.3s;
+    }
+
+    .bpl-step-item.active .bpl-step-bubble,
+    .bpl-step-item.completed .bpl-step-bubble {
+      background: #8138D6;
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(129, 56, 214, 0.4);
+    }
+
+    .bpl-step-item.active .bpl-step-label,
+    .bpl-step-item.completed .bpl-step-label {
+      color: #5B16A8;
+    }
+
+    .bpl-step-line {
+      flex: 1;
+      height: 2px;
+      background: #E5E7EB;
+      margin: 0 12px;
+      z-index: 1;
+      transition: all 0.3s;
+    }
+
+    .bpl-step-line.active {
+      background: linear-gradient(90deg, #8138D6, #A855F7);
+    }
+
+    /* 3-Column Content Grid */
+    .bpl-modal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      padding: 16px 20px 20px;
+      background: #FFFFFF;
+    }
+
+    .bpl-col-card {
+      background: #FFFFFF;
+      border: 1.5px solid #EDE9FE;
+      border-radius: 14px;
+      padding: 14px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 12px rgba(124, 58, 237, 0.04);
+    }
+
+    .bpl-col-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bpl-col-icon {
+      color: #5B16A8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bpl-col-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #5B16A8;
+    }
+
+    .bpl-col-desc {
+      font-size: 0.74rem;
+      color: #6B7280;
+      line-height: 1.35;
+    }
+
+    /* Dropzone */
+    .bpl-dropzone {
+      border: 2px dashed #C4B5FD;
+      background: #F8F5FF;
+      border-radius: 12px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all 0.2s;
+    }
+
+    .bpl-dropzone:hover, .bpl-dropzone.dragover {
+      border-color: #7C3AED;
+      background: #F3E8FF;
+      transform: translateY(-1px);
+    }
+
+    .bpl-cloud-icon {
+      margin-bottom: 2px;
+    }
+
+    .bpl-drop-prompt {
+      font-size: 0.80rem;
+      font-weight: 700;
+      color: #5B16A8;
+    }
+
+    .bpl-drop-formats {
+      font-size: 0.68rem;
+      color: #6B7280;
+      line-height: 1.25;
+    }
+
+    .bpl-dropzone-sm {
+      padding: 8px 10px;
+      border-width: 1.5px;
+    }
+
+    .bpl-drop-prompt-sm {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #7C3AED;
+    }
+
+    /* File pill preview */
+    .bpl-file-pill {
+      background: #FFFFFF;
+      border: 1px solid #E9D5FF;
+      border-radius: 8px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bpl-file-icon {
+      width: 26px;
+      height: 26px;
+      background: #F5F0FF;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #7C3AED;
+      flex-shrink: 0;
+    }
+
+    .bpl-file-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .bpl-filename {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #1F2937;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bpl-filesize {
+      font-size: 0.66rem;
+      color: #6B7280;
+    }
+
+    .bpl-file-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #16A34A;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .bpl-income-section {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 4px;
+      padding-top: 8px;
+      border-top: 1px dashed #E2D9F3;
+    }
+
+    .bpl-income-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .bpl-income-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #5B16A8;
+    }
+
+    .bpl-req-tag {
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 9999px;
+      background: #FEF3C7;
+      color: #B45309;
+    }
+
+    .bpl-submit-btn {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #5B16A8 0%, #7C3AED 100%);
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s;
+      box-shadow: 0 4px 12px rgba(91, 22, 168, 0.25);
+    }
+
+    .bpl-submit-btn:hover {
+      background: linear-gradient(90deg, #4C0D91 0%, #6D28D9 100%);
+      transform: translateY(-1px);
+    }
+
+    /* Column 2: Ration Card Preview Graphic */
+    .bpl-card-graphic {
+      background: #FAFFF9;
+      border: 1.5px solid #86EFAC;
+      border-radius: 10px;
+      padding: 8px 10px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: 0 2px 8px rgba(22, 163, 74, 0.08);
+    }
+
+    .ration-card-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid #BBF7D0;
+      padding-bottom: 4px;
+    }
+
+    .ration-card-state-emblem {
+      color: #15803D;
+      flex-shrink: 0;
+    }
+
+    .ration-card-state-text {
+      flex: 1;
+      line-height: 1.1;
+    }
+
+    .tn-tamil {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #15803D;
+    }
+
+    .tn-eng {
+      font-size: 0.60rem;
+      font-weight: 700;
+      color: #166534;
+    }
+
+    .ration-bpl-badge {
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      background: #15803D;
+      color: #FFFFFF;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    .ration-card-subhead {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: #166534;
+      text-align: center;
+      background: #DCFCE7;
+      padding: 1px 4px;
+      border-radius: 4px;
+      margin-bottom: 2px;
+    }
+
+    .ration-details-table {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .ration-detail-row {
+      display: grid;
+      grid-template-columns: 82px 8px 1fr;
+      align-items: baseline;
+      font-size: 0.64rem;
+      line-height: 1.2;
+    }
+
+    .ration-field-label {
+      color: #374151;
+      font-weight: 600;
+    }
+
+    .ration-field-colon {
+      color: #4B5563;
+      font-weight: 700;
+    }
+
+    .ration-field-val {
+      color: #1F2937;
+      font-weight: 600;
+    }
+
+    .ration-field-val.bold {
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .ration-field-val.green-bpl {
+      color: #15803D;
+      font-weight: 800;
+    }
+
+    .ration-qr-wrap {
+      position: absolute;
+      right: 8px;
+      bottom: 6px;
+      opacity: 0.85;
+    }
+
+    /* Verification Checklist */
+    .bpl-verification-checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 4px;
+    }
+
+    .bpl-check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #374151;
+    }
+
+    .bpl-dot-check {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #16A34A;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .bpl-pill-green {
+      background: #DCFCE7;
+      color: #15803D;
+      padding: 1px 6px;
+      border-radius: 9999px;
+      font-size: 0.70rem;
+      font-weight: 800;
+    }
+
+    /* Review Status Box */
+    .bpl-review-status-box {
+      background: #F3F4F6;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      color: #4B5563;
+      font-weight: 600;
+    }
+
+    .bpl-review-status-box.pending {
+      background: #FEF3C7;
+      border-color: #FDE68A;
+      color: #92400E;
+    }
+
+    .bpl-review-status-box.verified {
+      background: #DCFCE7;
+      border-color: #BBF7D0;
+      color: #166534;
+    }
+
+    .bpl-review-status-box.rejected {
+      background: #FEE2E2;
+      border-color: #FECACA;
+      color: #991B1B;
+    }
+
+    .status-indicator-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #9CA3AF;
+      flex-shrink: 0;
+    }
+
+    .bpl-review-status-box.pending .status-indicator-dot {
+      background: #F59E0B;
+      animation: pulse 1.5s infinite;
+    }
+
+    .bpl-review-status-box.verified .status-indicator-dot {
+      background: #16A34A;
+    }
+
+    .bpl-review-status-box.rejected .status-indicator-dot {
+      background: #EF4444;
+    }
+
+    /* Admin test bar */
+    .bpl-admin-sim-bar {
+      background: #FAF8FF;
+      border: 1px dashed #C4B5FD;
+      border-radius: 8px;
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.68rem;
+    }
+
+    .admin-sim-label {
+      font-weight: 700;
+      color: #5B16A8;
+    }
+
+    .btn-sim-approve {
+      background: #15803D;
+      color: #FFFFFF;
+      border: none;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-sim-approve:hover {
+      background: #166534;
+    }
+
+    .btn-sim-reject {
+      background: #DC2626;
+      color: #FFFFFF;
+      border: none;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-sim-reject:hover {
+      background: #B91C1C;
+    }
+
+    /* Column 3: Success & Activated */
+    .bpl-celebration-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin: 8px auto 4px;
+      width: 72px;
+      height: 72px;
+    }
+
+    .green-circle-check {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #16A34A;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: 900;
+      box-shadow: 0 4px 16px rgba(22, 163, 74, 0.45);
+      z-index: 2;
+    }
+
+    .sunburst-rays {
+      position: absolute;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(74, 222, 128, 0.35) 0%, rgba(22, 163, 74, 0) 70%);
+      animation: spinRays 8s linear infinite;
+    }
+
+    @keyframes spinRays {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .bpl-success-heading {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #15803D;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .bpl-success-sub {
+      font-size: 0.74rem;
+      color: #4B5563;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    /* Benefits Unlocked Card */
+    .bpl-benefits-unlocked-card {
+      background: #FAF5FF;
+      border: 1px solid #E9D5FF;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .benefits-card-header {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #5B16A8;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid #EDE9FE;
+      padding-bottom: 4px;
+    }
+
+    .benefits-unlocked-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .benefits-unlocked-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: #374151;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .benefit-check {
+      color: #15803D;
+      font-weight: 800;
+      font-size: 0.74rem;
+      flex-shrink: 0;
+    }
+
+    .btn-continue-dashboard {
+      width: 100%;
+      padding: 9px 16px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #5B16A8 0%, #7C3AED 100%);
+      color: #FFFFFF;
+      font-size: 0.86rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s;
+      box-shadow: 0 4px 14px rgba(91, 22, 168, 0.3);
+    }
+
+    .btn-continue-dashboard:hover {
+      background: linear-gradient(90deg, #4C0D91 0%, #6D28D9 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(91, 22, 168, 0.4);
+    }
+
+    .btn-continue-dashboard:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    @media (max-width: 860px) {
+      .bpl-modal-grid {
+        grid-template-columns: 1fr;
+      }
+      .bpl-stepper-wrap {
+        padding: 10px 14px;
+      }
+    }
+
+    /* ═══════════════════════════════════════════
+       INTERACTIVE MODAL
+    ═══════════════════════════════════════════ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 10, 30, 0.5);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: 20px;
+      max-width: 500px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+      animation: modalIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .modal-close-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .modal-body {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Classroom Modal Specific Styles */
+    .classroom-modal-box {
+      max-width: 840px;
+      width: 100%;
+      background: #FFFFFF;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 25px 60px rgba(91, 22, 168, 0.3);
+      border: 1.5px solid var(--elaris-border);
+      position: relative;
+      animation: modalZoom 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .classroom-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px solid #F1EDFA;
+      padding-bottom: 12px;
+    }
+
+    .classroom-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .classroom-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: #EDE9FE;
+      color: var(--elaris-royal-purple);
+    }
+
+    .classroom-badge.live {
+      background: #DCFCE7;
+      color: #15803D;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #16A34A;
+      animation: livePulse 1.2s infinite;
+    }
+
+    @keyframes livePulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.5; }
+    }
+
+    .classroom-stage {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #1A0A3A 0%, #2D1065 50%, #0F0524 100%);
+      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 2px solid #5B16A8;
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .stage-top-overlay {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: linear-gradient(180deg, rgba(0,0,0,0.7) 0%, transparent 100%);
+      color: #FFFFFF;
+      font-size: 0.85rem;
+      font-weight: 600;
+      z-index: 2;
+    }
+
+    .stage-instructor-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      color: #FFFFFF;
+      text-align: center;
+      z-index: 1;
+    }
+
+    .stage-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #5B16A8, #C026D3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(192, 38, 211, 0.4);
+      border: 2px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .stage-instructor-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+    }
+
+    .stage-topic-sub {
+      font-size: 0.8rem;
+      color: #DDD6FE;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+    }
+
+    /* Live Subtitles Box (Original Spoken Language Only) */
+    .classroom-subtitles-bar {
+      margin: 12px;
+      background: rgba(10, 4, 24, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(129, 56, 214, 0.4);
+      border-radius: 12px;
+      padding: 12px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 3;
+      transition: all var(--transition);
+    }
+
+    .classroom-subtitles-bar.hidden {
+      display: none;
+    }
+
+    .subtitles-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding-bottom: 6px;
+    }
+
+    .subtitles-lang-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #FCD34D;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .subtitles-status-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: rgba(34, 197, 94, 0.2);
+      color: #86EFAC;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .subtitles-text-stream {
+      font-size: 1.05rem;
+      line-height: 1.45;
+      font-weight: 600;
+      color: #FFFFFF;
+      min-height: 28px;
+      word-break: break-word;
+    }
+
+    .classroom-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-toggle-subtitles {
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1.5px solid #DDD6FE;
+      background: #FFFFFF;
+      color: var(--elaris-royal-purple);
+      transition: all var(--transition);
+    }
+
+    .btn-toggle-subtitles.active {
+      background: var(--elaris-royal-purple);
+      color: #FFFFFF;
+      border-color: var(--elaris-royal-purple);
+    }
+
+    .btn-classroom-mic {
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #EA580C;
+      color: #FFFFFF;
+      border: none;
+      transition: all var(--transition);
+    }
+
+    .btn-classroom-mic:hover {
+      background: #C2410C;
+    }
+
+    .btn-classroom-mic.listening {
+      background: #DC2626;
+      animation: pulse 1.2s infinite;
+    }
+
+    .classroom-service-notice {
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.78rem;
+      color: #475569;
+      line-height: 1.45;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .classroom-service-notice strong {
+      color: #1E293B;
+    }
+
+    /* ═══════════════════════════════════════════
+       RESPONSIVE ADAPTATIONS - PRESERVE EXACT REFERENCE ALIGNMENT
+    ═══════════════════════════════════════════ */
+    @media (max-width: 1200px) {
+      :root {
+        --sidebar-width: 180px;
+        --right-panel-width: 260px;
+      }
+      .hero-title { font-size: 1.15rem; }
+      .action-card-title { font-size: 0.62rem; }
+      .action-card-icon svg { width: 16px; height: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="dashboard-app">
+
+    <!-- ═══════════════════════════════════════════
+         LEFT SIDEBAR
+    ═══════════════════════════════════════════ -->
+    <aside class="dashboard-sidebar" role="navigation" aria-label="Main Navigation">
+      <div>
+        <a href="index.html" class="sidebar-brand" title="ELARIS Home">
+          <img src="public/assets/elaris-logo.png" alt="ELARIS Logo" class="sidebar-logo-img" />
+        </a>
+
+        <ul class="sidebar-nav">
+          <li>
+            <a href="student-dashboard.html" class="nav-item-link active">
+              <span class="nav-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                </svg>
+              </span>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item-link" data-action="my-learning">
+              <span class="nav-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                </svg>
+              </span>
+              <span>My Learning</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item-link" data-action="classrooms">
+              <span class="nav-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </span>
+              <span>Classrooms</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item-link" data-action="support-schemes">
+              <span class="nav-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+              </span>
+              <span>Support & Schemes</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item-link" data-action="career">
+              <span class="nav-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                </svg>
+              </span>
+              <span>Career & Opportunities</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item-link" data-action="safety">
+              <span class="nav-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <polyline points="9 12 11 14 15 10"/>
+                </svg>
+              </span>
+              <span>Safety & Help</span>
+            </a>
+          </li>
+          <!-- Direct Sidebar link to Screen 2: Settings -->
+          <li>
+            <a href="student-settings.html" class="nav-item-link" id="sidebar-settings-link" title="Open Student Settings">
+              <span class="nav-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="3"/>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+              </span>
+              <span>Settings</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- BPL Mini Card -->
+      <div class="sidebar-bpl-card">
+        <div class="sidebar-bpl-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+          </svg>
+          <span>BPL Free Access</span>
+        </div>
+        <p class="sidebar-bpl-desc">You are eligible for free access to learning modules.</p>
+        <button class="sidebar-bpl-btn" id="btn-sidebar-bpl" type="button">View Benefits &rarr;</button>
+      </div>
+    </aside>
+
+    <!-- ═══════════════════════════════════════════
+         MAIN CONTENT AREA
+    ═══════════════════════════════════════════ -->
+    <div class="dashboard-main">
+
+      <!-- TOP HEADER BAR -->
+      <header class="dashboard-topbar" role="banner">
+        <!-- Top Right Header Swoop Artwork (Pure Vector, No Duplicate Icons) -->
+        <div class="bg-header-swoop" aria-hidden="true">
+          <svg viewBox="0 0 260 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="headerPurpleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#8138D6" stop-opacity="0.85"/>
+                <stop offset="60%" stop-color="#5B16A8" stop-opacity="0.95"/>
+                <stop offset="100%" stop-color="#35106F" stop-opacity="1"/>
+              </linearGradient>
+              <linearGradient id="headerAmberGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.95"/>
+                <stop offset="100%" stop-color="#D97706" stop-opacity="0.9"/>
+              </linearGradient>
+            </defs>
+            <!-- Amber lower wave -->
+            <path d="M40 0 C 100 45, 170 55, 260 30 L 260 70 L 260 0 Z" fill="url(#headerAmberGrad)" />
+            <!-- Purple upper wave -->
+            <path d="M100 0 C 150 40, 200 45, 260 15 L 260 0 Z" fill="url(#headerPurpleGrad)" />
+          </svg>
+        </div>
+        <div class="welcome-text-wrap">
+          <h1 class="welcome-heading">Welcome, Student &#128075;</h1>
+          <p class="welcome-sub">Learn &bull; Grow &bull; Get Support &bull; Build Your Future</p>
+        </div>
+
+        <div class="topbar-search-wrap">
+          <span class="topbar-search-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </span>
+          <input
+            type="search"
+            class="topbar-search-input"
+            id="topbar-search"
+            placeholder="Search classes, scholarships, schemes..."
+            aria-label="Search classes, scholarships, schemes"
+          />
+        </div>
+
+        <div class="topbar-actions">
+          <!-- Topbar Dashboards Switcher Navigation (Clean Header Placement, Zero Occlusion) -->
+          <nav class="topbar-dashboards-nav" aria-label="ELARIS Dashboards">
+            <span class="dashboards-nav-label">Pages:</span>
+            <a href="index.html" class="dash-top-btn" title="Dashboard 1: Login">1. Login</a>
+            <a href="profile-setup.html" class="dash-top-btn" title="Dashboard 2: Set Up Profile">2. Profile Setup</a>
+            <a href="student-dashboard.html" class="dash-top-btn active" title="Dashboard 3: Student Dashboard">3. Student Dashboard</a>
+            <a href="resume-learning-ebooks.html" class="dash-top-btn" title="Dashboard 4: Resume Learning – E-Books">4. E-Books</a>
+            <a href="student-public-classroom.html" class="dash-top-btn" title="Public Classroom (Student)">5. Public Classroom</a>
+            <a href="teacher-create-public-class.html" class="dash-top-btn" title="Teacher Portal: Create Class">6. Teacher Portal</a>
+          </nav>
+
+          <!-- Notification Bell -->
+          <button class="bell-btn" id="btn-bell" aria-label="Notifications" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span class="bell-badge"></span>
+          </button>
+
+          <!-- Student Profile Menu Dropdown -->
+          <div class="user-menu-wrapper">
+            <button
+              class="user-menu-btn"
+              id="user-menu-btn"
+              aria-haspopup="true"
+              aria-expanded="false"
+              type="button"
+            >
+              <div class="user-avatar-circle" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v2h20v-2c0-3.33-6.67-5-10-5z"/>
+                </svg>
+              </div>
+              <span>Student</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+
+            <!-- Dropdown Menu -->
+            <div class="user-dropdown-panel" id="user-dropdown-panel" role="menu">
+              <a href="student-settings.html" class="dropdown-item" id="menu-settings-btn" role="menuitem">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="3"/>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+                <span>Settings</span>
+              </a>
+              <a href="profile-setup.html" class="dropdown-item" role="menuitem">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v2h20v-2c0-3.33-6.67-5-10-5z"/>
+                </svg>
+                <span>Change Profile</span>
+              </a>
+              <div class="dropdown-divider"></div>
+              <a href="index.html" class="dropdown-item" role="menuitem" style="color: #DC2626;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                  <polyline points="16 17 21 12 16 7"/>
+                  <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+                <span>Logout</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- TWO COLUMN SPLIT BODY -->
+      <div class="dashboard-body">
+
+        <!-- CENTER MAIN STREAM -->
+        <main class="dashboard-center">
+
+          <!-- HERO BANNER -->
+          <section class="hero-banner" aria-label="Empowering Every Learner">
+            <div class="hero-content">
+              <h2 class="hero-title">Empowering<br/><span>Every Learner</span></h2>
+              <p class="hero-desc">Quality education and equal opportunities for all, including rural and BPL students.</p>
+            </div>
+            <div class="hero-artwork-wrap" aria-hidden="true">
+              <!-- Students in rural field artwork (BPL slice and ghost text completely removed) -->
+              <svg class="hero-artwork-svg" viewBox="0 0 290 184" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                  <clipPath id="heroStudentsCleanClip">
+                    <rect x="0" y="0" width="290" height="184" />
+                  </clipPath>
+                </defs>
+                <g clip-path="url(#heroStudentsCleanClip)">
+                  <image href="public/assets/3rd dashboard elaris.png.jpeg" x="-690" y="-96" width="1600" height="900" />
+                </g>
+              </svg>
+            </div>
+          </section>
+
+          <!-- 1. LEARNING & CLASSROOMS -->
+          <section class="section-wrap" aria-labelledby="sec-learning">
+            <div class="section-header">
+              <div class="section-title-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" color="#5B16A8">
+                  <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/>
+                </svg>
+                <h3 class="section-title" id="sec-learning">Learning & Classrooms</h3>
+              </div>
+              <a href="#" class="view-all-link" data-action="all-learning">View All &rarr;</a>
+            </div>
+
+            <div class="cards-row cards-row-6">
+              <!-- E-Library -->
+              <div class="action-card" data-title="E-Library" tabindex="0">
+                <div class="action-card-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                  </svg>
+                </div>
+                <span class="action-card-title">E-Library</span>
+              </div>
+
+              <!-- Public Classroom -->
+              <div class="action-card" data-title="Public Classroom" tabindex="0">
+                <div class="action-card-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                  </svg>
+                </div>
+                <span class="action-card-title">Public Classroom</span>
+              </div>
+
+              <!-- Private Classroom -->
+              <div class="action-card" data-title="Private Classroom" tabindex="0">
+                <div class="action-card-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                  </svg>
+                </div>
+                <span class="action-card-title">Private Classroom</span>
+              </div>
+
+              <!-- Tutor Assignment -->
+              <div class="action-card" data-title="Tutor Assignment" tabindex="0">
+                <div class="action-card-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                  </svg>
+                </div>
+                <span class="action-card-title">Tutor Assignment</span>
+              </div>
+
+              <!-- Offline Learning Mode -->
+              <div class="action-card" data-title="Offline Learning Mode" tabindex="0">
+                <span class="card-badge-top">Limited (BPL-Free)</span>
+                <div class="action-card-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                  </svg>
+                </div>
+                <span class="action-card-title">Offline Learning Mode</span>
+              </div>
+
+              <!-- My Learning -->
+              <div class="action-card" data-title="My Learning" tabindex="0">
+                <div class="action-card-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                    <line x1="8" y1="21" x2="16" y2="21"/>
+                    <line x1="12" y1="17" x2="12" y2="21"/>
+                  </svg>
+                </div>
+                <span class="action-card-title">My Learning</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. SUPPORT & SCHEMES -->
+          <section class="section-wrap" aria-labelledby="sec-support">
+            <div class="section-header">
+              <div class="section-title-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" color="#5B16A8">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <h3 class="section-title" id="sec-support">Support & Schemes</h3>
+              </div>
+              <a href="#" class="view-all-link" data-action="all-support">View All &rarr;</a>
+            </div>
+
+            <div class="cards-row cards-row-5">
+              <!-- Scholarships -->
+              <div class="action-card" data-title="Scholarships" tabindex="0">
+                <div class="action-card-icon" style="color: #F59E0B;">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="8" r="7"/>
+                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+                  </svg>
+                </div>
+                <span class="action-card-title">Scholarships</span>
+              </div>
+
+              <!-- Scholarship Tracker -->
+              <div class="action-card" data-title="Scholarship Tracker" tabindex="0">
+                <div class="action-card-icon" style="color: #7C3AED;">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                    <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+                    <polyline points="9 14 11 16 15 12"/>
+                  </svg>
+                </div>
+                <span class="action-card-title">Scholarship Tracker</span>
+              </div>
+
+              <!-- Health Schemes -->
+              <div class="action-card" data-title="Health Schemes" tabindex="0">
+                <div class="action-card-icon" style="color: #EF4444;">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                  </svg>
+                </div>
+                <span class="action-card-title">Health Schemes</span>
+              </div>
+
+              <!-- Food Support -->
+              <div class="action-card" data-title="Food Support" tabindex="0">
+                <div class="action-card-icon" style="color: #EA580C;">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
+                    <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+                    <line x1="6" y1="1" x2="6" y2="4"/>
+                    <line x1="10" y1="1" x2="10" y2="4"/>
+                    <line x1="14" y1="1" x2="14" y2="4"/>
+                  </svg>
+                </div>
+                <span class="action-card-title">Food Support</span>
+              </div>
+
+              <!-- Transport Support -->
+              <div class="action-card" data-title="Transport Support" tabindex="0">
+                <div class="action-card-icon" style="color: #0D9488;">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="12" rx="2"/>
+                    <circle cx="7" cy="18" r="2"/>
+                    <circle cx="17" cy="18" r="2"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                  </svg>
+                </div>
+                <span class="action-card-title">Transport Support</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. GROWTH & OPPORTUNITIES -->
+          <section class="section-wrap" aria-labelledby="sec-growth">
+            <div class="section-header">
+              <div class="section-title-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" color="#F59E0B">
+                  <path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/>
+                </svg>
+                <h3 class="section-title" id="sec-growth">Growth & Opportunities</h3>
+              </div>
+              <a href="#" class="view-all-link" data-action="all-growth">View All &rarr;</a>
+            </div>
+
+            <div class="cards-row cards-row-5">
+              <!-- Chatbot (Ask ELARIS) -->
+              <div class="action-card" data-title="Chatbot (Ask ELARIS)" tabindex="0">
+                <div class="action-card-icon" style="color: #7C3AED;">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="10" rx="2"/>
+                    <circle cx="12" cy="5" r="2"/>
+                    <path d="M12 7v4"/>
+                    <line x1="8" y1="16" x2="8.01" y2="16"/>
+                    <line x1="16" y1="16" x2="16.01" y2="16"/>
+                  </svg>
+                </div>
+                <span class="action-card-title">Chatbot<br/>(Ask ELARIS)</span>
+              </div>
+
+              <!-- My Progress -->
+              <div class="action-card" data-title="My Progress" tabindex="0">
+                <div class="action-card-icon" style="color: #A855F7;">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="20" x2="18" y2="10"/>
+                    <line x1="12" y1="20" x2="12" y2="4"/>
+                    <line x1="6" y1="20" x2="6" y2="14"/>
+                  </svg>
+                </div>
+                <span class="action-card-title">My Progress</span>
+              </div>
+
+              <!-- Career Guidance -->
+              <div class="action-card" data-title="Career Guidance" tabindex="0">
+                <div class="action-card-icon" style="color: #EA580C;">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+                  </svg>
+                </div>
+                <span class="action-card-title">Career Guidance</span>
+              </div>
+
+              <!-- Internship / Job Opportunities -->
+              <div class="action-card" data-title="Internship / Job Opportunities" tabindex="0">
+                <div class="action-card-icon" style="color: #0D9488;">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                  </svg>
+                </div>
+                <span class="action-card-title">Internship / Job Opportunities</span>
+              </div>
+
+              <!-- Certificates & Achievements -->
+              <div class="action-card" data-title="Certificates & Achievements" tabindex="0">
+                <div class="action-card-icon" style="color: #F59E0B;">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+                    <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+                    <path d="M4 22h16"/>
+                    <path d="M10 14.66V17c0 .55-.45 1-1 1s-1-.45-1-1v-2.34"/>
+                    <path d="M14 14.66V17c0 .55.45 1 1 1s1-.45 1-1v-2.34"/>
+                    <path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/>
+                  </svg>
+                </div>
+                <span class="action-card-title">Certificates & Achievements</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. ASSESSMENT & SAFETY -->
+          <section class="section-wrap" aria-labelledby="sec-safety">
+            <div class="section-header">
+              <div class="section-title-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" color="#5B16A8">
+                  <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/>
+                </svg>
+                <h3 class="section-title" id="sec-safety">Assessment & Safety</h3>
+              </div>
+            </div>
+
+            <div class="cards-row cards-row-5">
+              <!-- Tests & Assessments -->
+              <div class="action-card" data-title="Tests & Assessments" tabindex="0">
+                <div class="action-card-icon" style="color: #7C3AED;">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                  </svg>
+                </div>
+                <span class="action-card-title">Tests & Assessments</span>
+              </div>
+
+              <!-- Attendance Tracker -->
+              <div class="action-card" data-title="Attendance Tracker" tabindex="0">
+                <div class="action-card-icon" style="color: #9333EA;">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                    <polyline points="9 16 11 18 15 14"/>
+                  </svg>
+                </div>
+                <span class="action-card-title">Attendance Tracker</span>
+              </div>
+
+              <!-- Teen Safety -->
+              <div class="action-card" data-title="Teen Safety" tabindex="0">
+                <div class="action-card-icon" style="color: #EA580C;">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  </svg>
+                </div>
+                <span class="action-card-title">Teen Safety</span>
+              </div>
+
+              <!-- Anonymous Messages -->
+              <div class="action-card" data-title="Anonymous Messages" tabindex="0">
+                <div class="action-card-icon" style="color: #7C3AED;">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                  </svg>
+                </div>
+                <span class="action-card-title">Anonymous Messages</span>
+              </div>
+
+              <!-- Student Profile -->
+              <div class="action-card" data-title="Student Profile" tabindex="0">
+                <div class="action-card-icon" style="color: #5B16A8;">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                  </svg>
+                </div>
+                <span class="action-card-title">Student Profile</span>
+              </div>
+            </div>
+          </section>
+
+        </main>
+
+        <!-- RIGHT RAIL WIDGETS -->
+        <aside class="dashboard-right-rail" aria-label="Quick Access Services">
+
+          <!-- 1. BPL Free Access -->
+          <div class="bpl-widget">
+            <div class="bpl-badge-pill">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+              </svg>
+              <span>BPL Free Access</span>
+            </div>
+            <p class="bpl-subtitle">Special benefits for students and families below the poverty line (BPL).</p>
+
+            <ul class="bpl-features-list">
+              <li class="bpl-feature-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Free access to selected learning materials</span>
+              </li>
+              <li class="bpl-feature-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Offline learning (limited)</span>
+              </li>
+              <li class="bpl-feature-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Free public classrooms</span>
+              </li>
+              <li class="bpl-feature-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Assistance for scholarships and schemes</span>
+              </li>
+            </ul>
+
+            <button class="btn-verify-bpl" id="btn-verify-bpl" type="button">
+              <span>Verify BPL Eligibility</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+
+            <div class="bpl-graphic-wrap" aria-hidden="true">
+              <svg width="100%" height="100%" viewBox="1410 220 170 145" preserveAspectRatio="xMidYMid meet">
+                <image href="public/assets/3rd dashboard elaris.png.jpeg" width="1600" height="900" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- 2. Education Restart -->
+          <div class="restart-widget">
+            <div class="widget-header-row">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" color="#EA580C">
+                <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/>
+              </svg>
+              <h4 class="widget-title-orange">Education Restart</h4>
+            </div>
+            <p class="widget-subtext">For students who discontinued their education</p>
+            <button class="btn-resume-learning" id="btn-resume-learning" type="button">
+              <span>Resume Learning &rarr;</span>
+            </button>
+
+            <div class="restart-graphic-wrap" aria-hidden="true">
+              <svg width="100%" height="100%" viewBox="1420 560 170 120" preserveAspectRatio="xMidYMid meet">
+                <image href="public/assets/3rd dashboard elaris.png.jpeg" width="1600" height="900" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- 3. Doubt Clearing & Assignments -->
+          <div class="doubt-widget">
+            <div class="widget-header-row">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" color="#5B16A8">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 16h-2v-2h2v2zm1.07-7.75l-.9.92C12.45 11.9 12 12.5 12 14h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/>
+              </svg>
+              <h4 class="widget-title-purple">Doubt Clearing & Assignments</h4>
+            </div>
+            <p class="widget-subtext">Ask your doubts and submit your assignments</p>
+            <button class="btn-go-classroom" id="btn-go-classroom" type="button">
+              <span>Go to Classroom &rarr;</span>
+            </button>
+
+            <div class="doubt-graphic-wrap" aria-hidden="true">
+              <!-- Full laptop illustration with purple screen, white checkmarks, and orange speech bubble (zero ghost text) -->
+              <svg width="100%" height="100%" viewBox="1385 728 160 118" preserveAspectRatio="xMidYMid meet">
+                <image href="public/assets/3rd dashboard elaris.png.jpeg" width="1600" height="900" />
+              </svg>
+            </div>
+          </div>
+
+        </aside>
+
+      </div><!-- end dashboard-body -->
+
+    </div><!-- end dashboard-main -->
+
+    <!-- Bottom Left Swoop (Pure Vector, No Overlapping Screenshot Artifacts) -->
+    <div class="bg-bottom-left-swoop" aria-hidden="true">
+      <svg viewBox="0 0 260 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bottomLeftPurple" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#8138D6" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#5B16A8" stop-opacity="0.95"/>
+          </linearGradient>
+          <linearGradient id="bottomLeftAmber" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#EA580C" stop-opacity="0.9"/>
+          </linearGradient>
+        </defs>
+        <path d="M 0 0 C 80 20, 160 35, 260 60 L 0 60 Z" fill="url(#bottomLeftPurple)" />
+        <path d="M 0 20 C 50 38, 120 45, 200 60 L 0 60 Z" fill="url(#bottomLeftAmber)" />
+      </svg>
+    </div>
+    <!-- Bottom Right Swoop (Pure Vector, Never Covers or Duplicates Doubt Clearing) -->
+    <div class="bg-bottom-right-swoop" aria-hidden="true">
+      <svg viewBox="0 0 260 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bottomRightPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#8138D6" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#5B16A8" stop-opacity="0.95"/>
+          </linearGradient>
+          <linearGradient id="bottomRightAmber" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#EA580C" stop-opacity="0.9"/>
+          </linearGradient>
+        </defs>
+        <path d="M 0 60 C 100 35, 180 20, 260 0 L 260 60 Z" fill="url(#bottomRightPurple)" />
+        <path d="M 60 60 C 140 45, 210 38, 260 20 L 260 60 Z" fill="url(#bottomRightAmber)" />
+      </svg>
+    </div>
+
+  </div><!-- end dashboard-app -->
+
+  <!-- ═══════════════════════════════════════════
+       BPL FREE ACCESS VERIFICATION MODAL
+  ═══════════════════════════════════════════ -->
+  <div class="bpl-modal-overlay" id="bpl-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="bpl-modal-title" aria-hidden="true">
+    <div class="bpl-modal-window">
+      
+      <!-- Top Royal Purple Header -->
+      <div class="bpl-modal-header">
+        <div class="bpl-header-left">
+          <div class="bpl-id-badge" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20 4H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm-9 3c1.38 0 2.5 1.12 2.5 2.5S12.38 12 11 12s-2.5-1.12-2.5-2.5S9.62 7 11 7zm6 11H5v-1c0-2 4-3.1 6-3.1s6 1.1 6 3.1v1zm1.5-5h-3v-1.5h3V13zm0-3h-3V8.5h3V10z"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="bpl-modal-title" id="bpl-modal-title">BPL Free Access Verification</h2>
+            <p class="bpl-modal-sub">Verify your BPL status to get Premium Membership at no cost.</p>
+          </div>
+        </div>
+        <button class="bpl-close-btn" id="bpl-close-btn" aria-label="Close verification dialog" type="button">&times;</button>
+      </div>
+
+      <!-- 3-Step Progress Stepper -->
+      <div class="bpl-stepper-wrap" role="region" aria-label="Verification Steps">
+        <div class="bpl-stepper-track">
+          <!-- Step 1 -->
+          <div class="bpl-step-item active" id="bpl-step-1">
+            <div class="bpl-step-bubble" id="bpl-bubble-1">1</div>
+            <span class="bpl-step-label">Upload Ration Card</span>
+          </div>
+          <div class="bpl-step-line active" id="bpl-line-1"></div>
+          <!-- Step 2 -->
+          <div class="bpl-step-item" id="bpl-step-2">
+            <div class="bpl-step-bubble" id="bpl-bubble-2">2</div>
+            <span class="bpl-step-label">Verify BPL Status</span>
+          </div>
+          <div class="bpl-step-line" id="bpl-line-2"></div>
+          <!-- Step 3 -->
+          <div class="bpl-step-item" id="bpl-step-3">
+            <div class="bpl-step-bubble" id="bpl-bubble-3">3</div>
+            <span class="bpl-step-label">Access Activated</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Column Content Grid (Matching Reference Screenshot) -->
+      <div class="bpl-modal-grid">
+
+        <!-- COLUMN 1: Upload Documents -->
+        <div class="bpl-col-card" id="bpl-col-upload">
+          <div>
+            <div class="bpl-col-header">
+              <div class="bpl-col-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+              </div>
+              <h3 class="bpl-col-title">Upload Ration Card</h3>
+            </div>
+            <p class="bpl-col-desc">Upload a clear photo or scan of your Ration Card (BPL Card) for verification.</p>
+          </div>
+
+          <!-- Ration Card Upload Dropzone -->
+          <div class="bpl-dropzone" id="bpl-ration-dropzone" tabindex="0" role="button" aria-label="Upload Ration Card file">
+            <input type="file" id="bpl-ration-file-input" accept=".jpg,.jpeg,.png,.pdf" style="display:none;" />
+            <div class="bpl-cloud-icon">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+                <polyline points="12 13 12 7 9 10"/>
+                <line x1="12" y1="7" x2="15" y2="10"/>
+              </svg>
+            </div>
+            <span class="bpl-drop-prompt">Drag & Drop or Click to Upload</span>
+            <span class="bpl-drop-formats">Supported formats: JPG, PNG, PDF<br/>(Max size: 5 MB)</span>
+          </div>
+
+          <!-- Uploaded Ration Card File Preview Item -->
+          <div class="bpl-file-pill" id="bpl-ration-file-pill">
+            <div class="bpl-file-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <div class="bpl-file-info">
+              <span class="bpl-filename" id="bpl-ration-filename">Ration_Card_BPL.jpg</span>
+              <span class="bpl-filesize" id="bpl-ration-filesize">2.4 MB</span>
+            </div>
+            <span class="bpl-file-check" id="bpl-ration-check">&#10003;</span>
+          </div>
+
+          <!-- Income Certificate Requirement Section -->
+          <div class="bpl-income-section">
+            <div class="bpl-income-header">
+              <span class="bpl-income-title">Income Certificate (&le; &#8377;1,50,000)</span>
+              <span class="bpl-req-tag">Required</span>
+            </div>
+            <div class="bpl-dropzone bpl-dropzone-sm" id="bpl-income-dropzone" tabindex="0" role="button" aria-label="Upload Income Certificate">
+              <input type="file" id="bpl-income-file-input" accept=".jpg,.jpeg,.png,.pdf" style="display:none;" />
+              <span class="bpl-drop-prompt-sm" id="bpl-income-prompt-text">Click to upload Income Certificate</span>
+            </div>
+            <div class="bpl-file-pill" id="bpl-income-file-pill" style="display:none;">
+              <div class="bpl-file-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <div class="bpl-file-info">
+                <span class="bpl-filename" id="bpl-income-filename">Income_Certificate_2026.pdf</span>
+                <span class="bpl-filesize" id="bpl-income-filesize">1.8 MB</span>
+              </div>
+              <span class="bpl-file-check">&#10003;</span>
+            </div>
+          </div>
+
+          <!-- Submit Action Button -->
+          <button class="bpl-submit-btn" id="bpl-submit-docs-btn" type="button">
+            <span>Submit for Verification &rarr;</span>
+          </button>
+        </div>
+
+        <!-- COLUMN 2: Verifying Details -->
+        <div class="bpl-col-card" id="bpl-col-verify">
+          <div>
+            <div class="bpl-col-header">
+              <div class="bpl-col-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <circle cx="11" cy="11" r="8"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+              </div>
+              <h3 class="bpl-col-title">Verifying Details</h3>
+            </div>
+          </div>
+
+          <!-- Smart Ration Card Graphic (Tamil Nadu Government BPL) -->
+          <div class="bpl-card-graphic" role="region" aria-label="Smart Ration Card Preview">
+            <!-- Card Header -->
+            <div class="ration-card-top">
+              <div class="ration-card-state-emblem">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#15803D">
+                  <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm1 14h-2v-2h2v2zm0-4h-2V7h2v5z"/>
+                </svg>
+              </div>
+              <div class="ration-card-state-text">
+                <div class="tn-tamil">&#2980;&#2990;&#3007;&#2996;&#3021;&#2985;&#3006;&#2975;&#3009; &#2950;&#2992;&#2970;&#3009;</div>
+                <div class="tn-eng">Government of Tamil Nadu</div>
+              </div>
+              <span class="ration-bpl-badge">BPL</span>
+            </div>
+            <div class="ration-card-subhead">&#2965;&#3009;&#2975;&#3009;&#2990;&#3021;&#2986; &#2950;&#2975;&#3021;&#2975;&#3016; / Ration Card</div>
+            
+            <!-- Card Details Fields -->
+            <div class="ration-details-table">
+              <div class="ration-detail-row">
+                <span class="ration-field-label">&#2965;&#3009;&#2975;&#3009;&#2990;&#3021;&#2986;&#2980;&#3021; &#2980;&#2994;&#3016;&#2997;&#2992;&#3021; &#2986;&#3014;&#2991;&#2992;&#3021; /<br/>Head of Family</span>
+                <span class="ration-field-colon">:</span>
+                <span class="ration-field-val" id="ration-val-head">V. Senthilkumar</span>
+              </div>
+              <div class="ration-detail-row">
+                <span class="ration-field-label">&#2950;&#2975;&#3021;&#2975;&#3016; &#2958;&#2979;&#3021; /<br/>Ration Card No.</span>
+                <span class="ration-field-colon">:</span>
+                <span class="ration-field-val bold" id="ration-val-num">123456789012</span>
+              </div>
+              <div class="ration-detail-row">
+                <span class="ration-field-label">&#2997;&#2965;&#3016; / Card Type</span>
+                <span class="ration-field-colon">:</span>
+                <span class="ration-field-val green-bpl" id="ration-val-type">BPL</span>
+              </div>
+              <div class="ration-detail-row">
+                <span class="ration-field-label">&#2990;&#3006;&#2997;&#2975;&#3021;&#2975;&#2990;&#3021; / District</span>
+                <span class="ration-field-colon">:</span>
+                <span class="ration-field-val" id="ration-val-dist">Chennai</span>
+              </div>
+            </div>
+
+            <!-- Mini QR Code Graphic -->
+            <div class="ration-qr-wrap" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="#15803D">
+                <path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm13-2h3v3h-3zm-5 0h3v3h-3zm2 5h3v3h-3zm3-2h3v3h-3zm-5 2h3v3h-3z"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Checklist Items -->
+          <ul class="bpl-verification-checklist">
+            <li class="bpl-check-item">
+              <span class="bpl-dot-check" id="check-dot-ration">&#10003;</span>
+              <span>Ration Card Verified</span>
+            </li>
+            <li class="bpl-check-item">
+              <span class="bpl-dot-check" id="check-dot-cardtype">&#10003;</span>
+              <span>Card Type : <span class="bpl-pill-green">BPL</span></span>
+            </li>
+            <li class="bpl-check-item">
+              <span class="bpl-dot-check" id="check-dot-match">&#10003;</span>
+              <span>Details Matched</span>
+            </li>
+            <li class="bpl-check-item" id="check-item-income">
+              <span class="bpl-dot-check" id="check-dot-income">&#10003;</span>
+              <span id="income-check-text">Annual Income &le; &#8377;1,50,000</span>
+            </li>
+          </ul>
+
+          <!-- Live Backend Review Status Banner -->
+          <div class="bpl-review-status-box" id="bpl-review-status-box">
+            <div class="status-indicator-dot" id="bpl-status-dot"></div>
+            <span class="bpl-status-msg" id="bpl-status-msg">Documents submitted — verification pending.</span>
+          </div>
+
+          <!-- Review Simulation Controls (Authorized Welfare Reviewers) -->
+          <div class="bpl-admin-sim-bar" id="bpl-admin-sim-bar">
+            <span class="admin-sim-label">Welfare Review:</span>
+            <button class="btn-sim-approve" id="btn-sim-approve" type="button" title="Approve: BPL card valid & income <= ₹1.5L">Approve (Eligible)</button>
+            <button class="btn-sim-reject" id="btn-sim-reject" type="button" title="Reject: Income > ₹1.5L or non-BPL">Reject (&gt; &#8377;1.5L)</button>
+          </div>
+        </div>
+
+        <!-- COLUMN 3: Access Activated -->
+        <div class="bpl-col-card" id="bpl-col-success">
+          <div>
+            <!-- Large Sunburst Celebration Badge -->
+            <div class="bpl-celebration-badge" aria-hidden="true">
+              <div class="sunburst-rays"></div>
+              <div class="green-circle-check" id="bpl-main-check-icon">&#10003;</div>
+            </div>
+
+            <!-- Headings -->
+            <h3 class="bpl-success-heading" id="bpl-success-heading">BPL Verified Successfully!</h3>
+            <p class="bpl-success-sub" id="bpl-success-sub">You are eligible for Premium Membership at No Cost.</p>
+          </div>
+
+          <!-- Benefits Card -->
+          <div class="bpl-benefits-unlocked-card">
+            <div class="benefits-card-header">
+              <span class="crown-icon">&#128081;</span>
+              <span>Premium Benefits Unlocked</span>
+            </div>
+            <ul class="benefits-unlocked-list">
+              <li>
+                <span class="benefit-check">&#10003;</span>
+                <span>Full access to all learning resources</span>
+              </li>
+              <li>
+                <span class="benefit-check">&#10003;</span>
+                <span>Offline learning (extended)</span>
+              </li>
+              <li>
+                <span class="benefit-check">&#10003;</span>
+                <span>Priority support &amp; academic guidance</span>
+              </li>
+              <li>
+                <span class="benefit-check">&#10003;</span>
+                <span>Access to exclusive programs &amp; certificates</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Continue Action Button -->
+          <button class="btn-continue-dashboard" id="btn-bpl-continue-dashboard" type="button">
+            <span>Continue to Dashboard &rarr;</span>
+          </button>
+        </div>
+
+      </div><!-- end bpl-modal-grid -->
+
+    </div><!-- end bpl-modal-window -->
+  </div><!-- end bpl-modal-overlay -->
+
+  <!-- Universal Info Modal for General Cards -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-title">Feature Details</h3>
+        <button class="modal-close-btn" id="modal-close-btn" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        Content details...
+      </div>
+    </div>
+  </div>
+
+  <!-- Classroom Modal (Public Classroom & Private Classroom with Live Original Language Subtitles) -->
+  <div class="modal-overlay" id="classroom-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="classroom-modal-box">
+      <!-- Classroom Header -->
+      <div class="classroom-header">
+        <div class="classroom-header-left">
+          <h3 class="modal-title" id="classroom-title">Public Classroom</h3>
+          <span class="classroom-badge live"><span class="live-dot"></span> LIVE LECTURE</span>
+          <span class="classroom-badge" id="classroom-type-badge">Public Access</span>
+        </div>
+        <button class="modal-close-btn" id="classroom-close-btn" aria-label="Exit classroom">&times;</button>
+      </div>
+
+      <!-- Classroom Presentation Stage -->
+      <div class="classroom-stage" role="region" aria-label="Live Classroom Lecture Stage">
+        <!-- Top Overlay Info -->
+        <div class="stage-top-overlay">
+          <span>Module: Computer Science &bull; Algorithms & Data Structures</span>
+          <span style="display:flex; align-items:center; gap:6px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+            Interactive Session
+          </span>
+        </div>
+
+        <!-- Instructor Representation -->
+        <div class="stage-instructor-center">
+          <div class="stage-avatar">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="white">
+              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="stage-instructor-name">Dr. A. Ramanathan</div>
+            <div class="stage-topic-sub">Instructor &bull; Department of Computer Science</div>
+          </div>
+        </div>
+
+        <!-- Live Subtitles Display Bar (Original Spoken Language Only) -->
+        <div class="classroom-subtitles-bar" id="classroom-subtitles-bar" aria-live="polite">
+          <div class="subtitles-meta-row">
+            <div class="subtitles-lang-tag">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm-8 7H9.5v-.5h-2v3h2V13H11v1a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1zm7 0h-1.5v-.5h-2v3h2V13H18v1a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1z"/></svg>
+              <span>Original Spoken Language Subtitles (No Translation)</span>
+            </div>
+            <span class="subtitles-status-pill" id="subtitle-status-pill">Subtitles Active</span>
+          </div>
+          <div class="subtitles-text-stream" id="classroom-subtitles-text">
+            Live subtitles active. Speech will appear here strictly in the speaker's original spoken language.
+          </div>
+        </div>
+      </div>
+
+      <!-- Classroom Subtitle & Speech Controls -->
+      <div class="classroom-controls-row">
+        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+          <!-- Toggle Subtitles ON / OFF -->
+          <button type="button" class="btn-toggle-subtitles active" id="btn-toggle-subtitles" aria-pressed="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 15h3M14 15h3M7 11h10"/></svg>
+            <span id="btn-toggle-subtitles-text">Subtitles: ON</span>
+          </button>
+
+          <!-- Real Speech Transcription (Microphone) -->
+          <button type="button" class="btn-classroom-mic" id="btn-classroom-mic" title="Test speech-to-text in original spoken language">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 15c1.66 0 3-1.34 3-3V6c0-1.66-1.34-3-3-3S9 4.34 9 6v6c0 1.66 1.34 3 3 3z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+            <span id="classroom-mic-label">Speak in Classroom (Mic Input)</span>
+          </button>
+        </div>
+
+        <div style="font-size: 0.8rem; color: #64748B; font-weight: 600;" id="mic-status-detail">
+          Status: Speech transcribed in original language
+        </div>
+      </div>
+
+      <!-- Service Requirement & Policy Notice -->
+      <div class="classroom-service-notice" role="note">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2" style="flex-shrink:0; margin-top:1px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <div>
+          <strong>Transcription Service Notice:</strong> Classroom subtitles display speech strictly in the speaker's original spoken language. No translation or translated audio is performed. Real-time automated transcription requires an active cloud transcription service or browser Web Speech recognition. No simulated or fake transcripts are produced without an active service.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ask ELARIS Chatbot Modal (Kept on Dashboard) -->
+  <div class="modal-overlay" id="chatbot-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-box" style="max-width: 580px;">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="width: 36px; height: 36px; border-radius: 50%; background: #5B16A8; display: flex; align-items: center; justify-content: center; color: white;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/></svg>
+          </div>
+          <div>
+            <h3 class="modal-title" style="font-size:1.15rem;">Ask ELARIS</h3>
+            <span style="font-size:0.75rem; color:#64748B;">Your AI Inclusive Learning Assistant</span>
+          </div>
+        </div>
+        <button class="modal-close-btn" id="chatbot-close-btn" aria-label="Close assistant">&times;</button>
+      </div>
+      <div class="modal-body" style="display:flex; flex-direction:column; gap:14px;">
+        <div id="chatbot-conversation" style="max-height: 240px; overflow-y: auto; background: #FAF8FE; border: 1px solid #EDE9FE; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px;">
+          <div style="background: #FFFFFF; border: 1px solid #E2E8F0; padding: 10px 14px; border-radius: 12px; font-size: 0.88rem; color: #1E0A3C;">
+            Hello! I am your ELARIS learning assistant. You can ask me any academic questions, guidance on scholarships, or classroom explanations!
+          </div>
+        </div>
+        <form id="chatbot-form" style="display: flex; gap: 8px;">
+          <input type="text" id="chatbot-input" placeholder="Type your academic doubt or question here..." style="flex:1; padding: 10px 14px; border: 1.5px solid #DDD6FE; border-radius: 10px; font-size: 0.88rem; outline: none;" required />
+          <button type="submit" style="padding: 10px 18px; border-radius: 10px; border: none; background: #5B16A8; color: white; font-weight: 700; cursor: pointer;">Send</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT -->
+  <script>
+    (function() {
+      'use strict';
+
+      // Role check: Student Settings is exclusively for student accounts
+      const activeRole = localStorage.getItem('elaris_selected_profile') || 'student';
+      const roleDisplayNames = {
+        'student': 'Student',
+        'teacher': 'Teacher',
+        'isl-student': 'ISL Student',
+        'returning-learner': 'Returning Learner',
+        'skill-learner': 'Skill Development Learner'
+      };
+
+      const userMenuBtn = document.getElementById('user-menu-btn');
+      const userDropdown = document.getElementById('user-dropdown-panel');
+      const menuSettingsBtn = document.getElementById('menu-settings-btn');
+      const sidebarSettingsLink = document.getElementById('sidebar-settings-link');
+
+      // Update Topbar button text to match active role
+      const userMenuLabel = userMenuBtn.querySelector('span');
+      if (userMenuLabel) {
+        userMenuLabel.textContent = roleDisplayNames[activeRole] || 'Student';
+      }
+
+      // Role Navigation Handler
+      function handleSettingsNavigation(e) {
+        if (e) e.preventDefault();
+        if (activeRole === 'student') {
+          // Student account -> Navigate to Student Settings
+          window.location.href = 'student-settings.html';
+        } else {
+          // Non-student role -> Keep role-specific behavior, do not send to Student Settings
+          const currentRoleTitle = roleDisplayNames[activeRole] || activeRole;
+          const portalLink = activeRole === 'teacher' ? '<br/><br/><a href="teacher-portal.html" style="display:inline-block; padding:6px 14px; background:#5B16A8; color:#fff; border-radius:8px; font-weight:700; text-decoration:none;">Open Teacher Portal &rarr;</a>' : '';
+          openModal(
+            `${currentRoleTitle} Portal`,
+            `You are signed in as <strong>${currentRoleTitle}</strong>.<br/><br/>
+            <strong>Student Settings</strong> is configured exclusively for Student accounts.
+            Educator and non-student role preferences are managed within your specific portal.${portalLink}<br/><br/>
+            To switch to a student account, select <a href="profile-setup.html" style="color:#5B16A8; font-weight:700;">Change Profile</a>.`
+          );
+        }
+      }
+
+      // Topbar user menu click:
+      // When a student clicks the Student profile icon/menu, navigate to Student Settings
+      // For other roles, toggle dropdown or preserve role behavior
+      userMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (activeRole === 'student') {
+          // Clicking Student profile opens Student Settings
+          window.location.href = 'student-settings.html';
+        } else {
+          const isOpen = userDropdown.classList.contains('open');
+          userDropdown.classList.toggle('open', !isOpen);
+          userMenuBtn.setAttribute('aria-expanded', !isOpen ? 'true' : 'false');
+        }
+      });
+
+      if (menuSettingsBtn) {
+        menuSettingsBtn.addEventListener('click', handleSettingsNavigation);
+      }
+
+      if (sidebarSettingsLink) {
+        sidebarSettingsLink.addEventListener('click', handleSettingsNavigation);
+      }
+
+      document.addEventListener('click', (e) => {
+        if (!userMenuBtn.contains(e.target) && !userDropdown.contains(e.target)) {
+          userDropdown.classList.remove('open');
+          userMenuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // Universal Info Modal
+      const modal = document.getElementById('modal-overlay');
+      const modalTitle = document.getElementById('modal-title');
+      const modalBody = document.getElementById('modal-body');
+      const modalClose = document.getElementById('modal-close-btn');
+
+      function openModal(title, message) {
+        modalTitle.textContent = title;
+        modalBody.innerHTML = `<p>${message}</p>`;
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+
+      modalClose.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      // Classroom Modal (Public & Private Classroom)
+      const classroomModal = document.getElementById('classroom-modal');
+      const classroomTitle = document.getElementById('classroom-title');
+      const classroomTypeBadge = document.getElementById('classroom-type-badge');
+      const classroomCloseBtn = document.getElementById('classroom-close-btn');
+      const btnToggleSubtitles = document.getElementById('btn-toggle-subtitles');
+      const btnToggleSubtitlesText = document.getElementById('btn-toggle-subtitles-text');
+      const classroomSubtitlesBar = document.getElementById('classroom-subtitles-bar');
+      const classroomSubtitlesText = document.getElementById('classroom-subtitles-text');
+      const subtitleStatusPill = document.getElementById('subtitle-status-pill');
+      const btnClassroomMic = document.getElementById('btn-classroom-mic');
+      const classroomMicLabel = document.getElementById('classroom-mic-label');
+      const micStatusDetail = document.getElementById('mic-status-detail');
+
+      let subtitlesActive = true;
+      let recognition = null;
+      let isListening = false;
+
+      function openClassroomModal(type) {
+        classroomTitle.textContent = type;
+        if (type.includes('Private')) {
+          classroomTypeBadge.textContent = 'Private (1-on-1 Session)';
+        } else {
+          classroomTypeBadge.textContent = 'Public Access';
+        }
+        subtitlesActive = true;
+        btnToggleSubtitles.classList.add('active');
+        btnToggleSubtitles.setAttribute('aria-pressed', 'true');
+        btnToggleSubtitlesText.textContent = 'Subtitles: ON';
+        classroomSubtitlesBar.classList.remove('hidden');
+        classroomSubtitlesText.textContent = "Live subtitles active. Speech will appear here strictly in the speaker's original spoken language.";
+        subtitleStatusPill.textContent = 'Subtitles Active';
+        micStatusDetail.textContent = 'Status: Original spoken language only (no translation)';
+
+        classroomModal.classList.add('open');
+        classroomModal.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeClassroomModal() {
+        if (recognition && isListening) {
+          try { recognition.stop(); } catch(e) {}
+          isListening = false;
+        }
+        btnClassroomMic.classList.remove('listening');
+        classroomMicLabel.textContent = 'Speak in Classroom (Mic Input)';
+        classroomModal.classList.remove('open');
+        classroomModal.setAttribute('aria-hidden', 'true');
+      }
+
+      classroomCloseBtn.addEventListener('click', closeClassroomModal);
+      classroomModal.addEventListener('click', (e) => {
+        if (e.target === classroomModal) closeClassroomModal();
+      });
+
+      // Toggle Subtitles Button
+      btnToggleSubtitles.addEventListener('click', () => {
+        subtitlesActive = !subtitlesActive;
+        if (subtitlesActive) {
+          btnToggleSubtitles.classList.add('active');
+          btnToggleSubtitles.setAttribute('aria-pressed', 'true');
+          btnToggleSubtitlesText.textContent = 'Subtitles: ON';
+          classroomSubtitlesBar.classList.remove('hidden');
+        } else {
+          btnToggleSubtitles.classList.remove('active');
+          btnToggleSubtitles.setAttribute('aria-pressed', 'false');
+          btnToggleSubtitlesText.textContent = 'Subtitles: OFF';
+          classroomSubtitlesBar.classList.add('hidden');
+        }
+      });
+
+      // Browser Web Speech Recognition for Real Classroom Speech-to-Text
+      // Displays spoken speech in its ORIGINAL language ONLY (no translation, no translated audio)
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      if (SpeechRecognition) {
+        recognition = new SpeechRecognition();
+        recognition.continuous = true;
+        recognition.interimResults = true;
+
+        recognition.onstart = () => {
+          isListening = true;
+          btnClassroomMic.classList.add('listening');
+          classroomMicLabel.textContent = 'Listening (Original Language)...';
+          micStatusDetail.textContent = 'Transcribing microphone speech in original language...';
+          subtitleStatusPill.textContent = 'Live Audio Transcribing';
+        };
+
+        recognition.onresult = (event) => {
+          let transcript = '';
+          for (let i = event.resultIndex; i < event.results.length; ++i) {
+            transcript += event.results[i][0].transcript;
+          }
+          if (transcript.trim() && subtitlesActive) {
+            // Strictly display speech in its original spoken language only
+            classroomSubtitlesText.textContent = transcript;
+          }
+        };
+
+        recognition.onerror = (event) => {
+          isListening = false;
+          btnClassroomMic.classList.remove('listening');
+          classroomMicLabel.textContent = 'Speak in Classroom (Mic Input)';
+          micStatusDetail.textContent = 'Speech recognition paused or permission not granted.';
+        };
+
+        recognition.onend = () => {
+          isListening = false;
+          btnClassroomMic.classList.remove('listening');
+          classroomMicLabel.textContent = 'Speak in Classroom (Mic Input)';
+        };
+
+        btnClassroomMic.addEventListener('click', () => {
+          if (isListening) {
+            recognition.stop();
+          } else {
+            try {
+              recognition.start();
+            } catch(e) {
+              recognition.stop();
+            }
+          }
+        });
+      } else {
+        // Speech recognition not available in current environment
+        btnClassroomMic.addEventListener('click', () => {
+          micStatusDetail.textContent = 'Live subtitles require a connected transcription service or browser speech recognition.';
+          classroomSubtitlesText.textContent = 'Transcription Service Required: Live subtitles display speech in the original spoken language only. No cloud transcription service is connected and browser speech API is unavailable in this environment.';
+        });
+      }
+
+      // Ask ELARIS Chatbot Modal (Kept on dashboard)
+      const chatbotModal = document.getElementById('chatbot-modal');
+      const chatbotCloseBtn = document.getElementById('chatbot-close-btn');
+      const chatbotForm = document.getElementById('chatbot-form');
+      const chatbotInput = document.getElementById('chatbot-input');
+      const chatbotConversation = document.getElementById('chatbot-conversation');
+
+      function openChatbot() {
+        chatbotModal.classList.add('open');
+        chatbotModal.setAttribute('aria-hidden', 'false');
+        chatbotInput.focus();
+      }
+
+      function closeChatbot() {
+        chatbotModal.classList.remove('open');
+        chatbotModal.setAttribute('aria-hidden', 'true');
+      }
+
+      chatbotCloseBtn.addEventListener('click', closeChatbot);
+      chatbotModal.addEventListener('click', (e) => {
+        if (e.target === chatbotModal) closeChatbot();
+      });
+
+      chatbotForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const query = chatbotInput.value.trim();
+        if (!query) return;
+
+        // Append user bubble
+        const userDiv = document.createElement('div');
+        userDiv.style.cssText = 'background:#5B16A8; color:white; padding:8px 14px; border-radius:12px; font-size:0.85rem; align-self:flex-end; max-width:80%;';
+        userDiv.textContent = query;
+        chatbotConversation.appendChild(userDiv);
+        chatbotInput.value = '';
+
+        // Response bubble
+        setTimeout(() => {
+          const botDiv = document.createElement('div');
+          botDiv.style.cssText = 'background:#FFFFFF; border:1px solid #E2E8F0; padding:10px 14px; border-radius:12px; font-size:0.88rem; color:#1E0A3C; align-self:flex-start; max-width:85%;';
+          botDiv.textContent = `I am happy to help you with "${query}". You can access study guides, class schedules, and tutoring through your ELARIS dashboard.`;
+          chatbotConversation.appendChild(botDiv);
+          chatbotConversation.scrollTop = chatbotConversation.scrollHeight;
+        }, 400);
+      });
+
+      // Connect Cards
+      // NOTE: General dashboard icons and unrelated controls do NOT route to Student Settings
+      document.querySelectorAll('.action-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const title = card.getAttribute('data-title') || 'Module';
+
+          if (title === 'Public Classroom') {
+            window.location.href = 'student-public-classroom.html';
+          } else if (title === 'Private Classroom') {
+            openClassroomModal('Private Classroom');
+          } else if (title === 'Chatbot (Ask ELARIS)') {
+            openChatbot();
+          } else if (title === 'Student Profile') {
+            // General card: Opens profile preview modal, DOES NOT route to Student Settings
+            openModal(
+              'Student Profile Overview',
+              '<strong>Student Profile Overview:</strong><br/>Name: Janu Shree L.S<br/>Institution: ABC Engineering College, Chennai<br/>Degree: B.E. Computer Science and Engineering (1st Year)<br/><br/><em>Note: To update your personal student details and LiveLingo translation settings, use the Student profile menu at the top right.</em>'
+            );
+          } else {
+            openModal(title, `You opened the <strong>${title}</strong> module.`);
+          }
+        });
+      });
+
+      // ═════════════════════════════════════════════
+      // BPL FREE ACCESS VERIFICATION LOGIC
+      // ═════════════════════════════════════════════
+      const bplModal = document.getElementById('bpl-modal-overlay');
+      const bplCloseBtn = document.getElementById('bpl-close-btn');
+      const btnVerifyBpl = document.getElementById('btn-verify-bpl');
+      const btnSidebarBpl = document.getElementById('btn-sidebar-bpl');
+      const bplSubmitBtn = document.getElementById('bpl-submit-docs-btn');
+      const btnContinueDashboard = document.getElementById('btn-bpl-continue-dashboard');
+
+      // Stepper Elements
+      const stepItem1 = document.getElementById('bpl-step-1');
+      const stepItem2 = document.getElementById('bpl-step-2');
+      const stepItem3 = document.getElementById('bpl-step-3');
+      const stepLine1 = document.getElementById('bpl-line-1');
+      const stepLine2 = document.getElementById('bpl-line-2');
+
+      // Dropzone & File preview elements
+      const rationDropzone = document.getElementById('bpl-ration-dropzone');
+      const rationFileInput = document.getElementById('bpl-ration-file-input');
+      const rationFilePill = document.getElementById('bpl-ration-file-pill');
+      const rationFilename = document.getElementById('bpl-ration-filename');
+      const rationFilesize = document.getElementById('bpl-ration-filesize');
+
+      const incomeDropzone = document.getElementById('bpl-income-dropzone');
+      const incomeFileInput = document.getElementById('bpl-income-file-input');
+      const incomeFilePill = document.getElementById('bpl-income-file-pill');
+      const incomeFilename = document.getElementById('bpl-income-filename');
+      const incomeFilesize = document.getElementById('bpl-income-filesize');
+      const incomePromptText = document.getElementById('bpl-income-prompt-text');
+
+      // Status elements
+      const reviewStatusBox = document.getElementById('bpl-review-status-box');
+      const reviewStatusMsg = document.getElementById('bpl-status-msg');
+      const checkDotIncome = document.getElementById('check-dot-income');
+      const incomeCheckText = document.getElementById('income-check-text');
+      const successHeading = document.getElementById('bpl-success-heading');
+      const successSub = document.getElementById('bpl-success-sub');
+
+      // In-memory staged files
+      let stagedRationFile = null;
+      let stagedIncomeFile = null;
+      let currentBplRecord = null;
+
+      function openBplModal() {
+        bplModal.classList.add('open');
+        bplModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        fetchBplBackendStatus();
+      }
+
+      function closeBplModal() {
+        bplModal.classList.remove('open');
+        bplModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      // Fetch live status from real backend
+      async function fetchBplBackendStatus() {
+        try {
+          const res = await fetch('/api/bpl/status');
+          if (res.ok) {
+            const data = await res.json();
+            currentBplRecord = data;
+            renderBplStatusUI(data);
+          }
+        } catch (err) {
+          console.warn('Backend status check unavailable, maintaining local state:', err);
+        }
+      }
+
+      function renderBplStatusUI(record) {
+        if (!record) return;
+
+        // Populate existing uploaded filenames if available
+        if (record.documents && record.documents.rationCard) {
+          rationFilename.textContent = record.documents.rationCard.originalName;
+          rationFilesize.textContent = record.documents.rationCard.size;
+          rationFilePill.style.display = 'flex';
+        }
+        if (record.documents && record.documents.incomeCert) {
+          incomeFilename.textContent = record.documents.incomeCert.originalName;
+          incomeFilesize.textContent = record.documents.incomeCert.size;
+          incomeFilePill.style.display = 'flex';
+          incomePromptText.textContent = 'Change Income Certificate';
+        }
+
+        // Render States: 'unsubmitted' | 'pending_review' | 'verified' | 'rejected'
+        reviewStatusBox.className = 'bpl-review-status-box';
+
+        if (record.status === 'verified' && record.entitlement === 'premium_active') {
+          // STEP 1, 2, 3 COMPLETED & ACTIVATED
+          stepItem1.className = 'bpl-step-item completed';
+          stepLine1.className = 'bpl-step-line active';
+          stepItem2.className = 'bpl-step-item completed';
+          stepLine2.className = 'bpl-step-line active';
+          stepItem3.className = 'bpl-step-item active completed';
+
+          reviewStatusBox.classList.add('verified');
+          reviewStatusMsg.innerHTML = '<strong>Verified &amp; Approved:</strong> Authentic BPL Ration Card and income (&le; &#8377;1.5L) confirmed by Welfare Authority.';
+          
+          checkDotIncome.innerHTML = '&#10003;';
+          checkDotIncome.style.background = '#16A34A';
+          incomeCheckText.textContent = 'Annual Income &le; ₹1,50,000 (Verified)';
+
+          successHeading.textContent = 'BPL Verified Successfully!';
+          successHeading.style.color = '#15803D';
+          successSub.textContent = 'You are eligible for Premium Membership at No Cost.';
+
+          btnContinueDashboard.disabled = false;
+          btnContinueDashboard.innerHTML = '<span>Continue to Dashboard &rarr;</span>';
+
+          // Update Dashboard Widget to Premium Active
+          updateDashboardPremiumBadge(true);
+        } else if (record.status === 'pending_review') {
+          // STEP 1 COMPLETED, STEP 2 ACTIVE, STEP 3 PENDING
+          stepItem1.className = 'bpl-step-item completed';
+          stepLine1.className = 'bpl-step-line active';
+          stepItem2.className = 'bpl-step-item active';
+          stepLine2.className = 'bpl-step-line';
+          stepItem3.className = 'bpl-step-item';
+
+          reviewStatusBox.classList.add('pending');
+          reviewStatusMsg.innerHTML = '<strong>Documents submitted &mdash; verification pending review.</strong> Authorized review team is inspecting ration card validity and income confirmation.';
+
+          checkDotIncome.innerHTML = '&#8987;';
+          checkDotIncome.style.background = '#F59E0B';
+          incomeCheckText.textContent = 'Income Verification Pending Review';
+
+          successHeading.textContent = 'Verification in Progress';
+          successHeading.style.color = '#B45309';
+          successSub.textContent = 'Documents securely submitted. Premium membership activates once review completes.';
+
+          btnContinueDashboard.disabled = true;
+          btnContinueDashboard.innerHTML = '<span>Verification Pending...</span>';
+          updateDashboardPremiumBadge(false);
+        } else if (record.status === 'rejected') {
+          // REJECTED
+          stepItem1.className = 'bpl-step-item completed';
+          stepLine1.className = 'bpl-step-line';
+          stepItem2.className = 'bpl-step-item active';
+          stepLine2.className = 'bpl-step-line';
+          stepItem3.className = 'bpl-step-item';
+
+          reviewStatusBox.classList.add('rejected');
+          const notes = record.reviewDetails && record.reviewDetails.notes ? record.reviewDetails.notes : 'Income exceeds ₹1,50,000 threshold or card is non-BPL.';
+          reviewStatusMsg.innerHTML = `<strong>Verification Not Approved:</strong> ${notes}`;
+
+          checkDotIncome.innerHTML = '&times;';
+          checkDotIncome.style.background = '#EF4444';
+          incomeCheckText.textContent = 'Annual Income exceeds ₹1,50,000 limit';
+
+          successHeading.textContent = 'Free BPL Access Not Applicable';
+          successHeading.style.color = '#DC2626';
+          successSub.textContent = 'Free BPL entitlement requires verified family income <= ₹1,50,000. You remain on the standard free plan.';
+
+          btnContinueDashboard.disabled = false;
+          btnContinueDashboard.innerHTML = '<span>Return to Dashboard &rarr;</span>';
+          updateDashboardPremiumBadge(false);
+        } else {
+          // UNSUBMITTED / DEFAULT
+          stepItem1.className = 'bpl-step-item active';
+          stepLine1.className = 'bpl-step-line';
+          stepItem2.className = 'bpl-step-item';
+          stepLine2.className = 'bpl-step-line';
+          stepItem3.className = 'bpl-step-item';
+
+          reviewStatusBox.classList.remove('pending', 'verified', 'rejected');
+          reviewStatusMsg.textContent = 'Upload both documents to submit for Welfare verification.';
+
+          btnContinueDashboard.disabled = true;
+          btnContinueDashboard.innerHTML = '<span>Pending Document Submission</span>';
+          updateDashboardPremiumBadge(false);
+        }
+      }
+
+      function updateDashboardPremiumBadge(isPremium) {
+        const bplBadgePill = document.querySelector('.bpl-badge-pill');
+        const verifyBtnSpan = document.querySelector('#btn-verify-bpl span');
+        const sidebarBplTitle = document.querySelector('.sidebar-bpl-title span');
+
+        if (isPremium) {
+          if (bplBadgePill) {
+            bplBadgePill.style.background = '#DCFCE7';
+            bplBadgePill.style.color = '#15803D';
+            bplBadgePill.innerHTML = '<span style="color:#16A34A;font-weight:900;">&#10003;</span> <span>&#128081; BPL Premium Active</span>';
+          }
+          if (verifyBtnSpan) {
+            verifyBtnSpan.textContent = 'Premium Membership Active';
+          }
+          if (sidebarBplTitle) {
+            sidebarBplTitle.innerHTML = '&#128081; BPL Premium Active';
+          }
+        }
+      }
+
+      // File helper
+      function formatFileSize(bytes) {
+        if (!bytes) return '2.4 MB';
+        const mb = (bytes / (1024 * 1024)).toFixed(1);
+        return `${mb} MB`;
+      }
+
+      function validateAndStageFile(file, type) {
+        if (!file) return;
+        const validTypes = ['image/jpeg', 'image/png', 'image/jpg', 'application/pdf'];
+        const ext = file.name.substring(file.name.lastIndexOf('.')).toLowerCase();
+        const validExts = ['.jpg', '.jpeg', '.png', '.pdf'];
+
+        if (!validExts.includes(ext) && !validTypes.includes(file.type)) {
+          alert('Invalid file format. Please upload JPG, PNG, or PDF.');
+          return;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+          alert('File size exceeds the 5 MB limit. Please upload a smaller file.');
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          if (type === 'ration') {
+            stagedRationFile = {
+              name: file.name,
+              size: formatFileSize(file.size),
+              data: e.target.result
+            };
+            rationFilename.textContent = file.name;
+            rationFilesize.textContent = formatFileSize(file.size);
+            rationFilePill.style.display = 'flex';
+          } else if (type === 'income') {
+            stagedIncomeFile = {
+              name: file.name,
+              size: formatFileSize(file.size),
+              data: e.target.result
+            };
+            incomeFilename.textContent = file.name;
+            incomeFilesize.textContent = formatFileSize(file.size);
+            incomeFilePill.style.display = 'flex';
+            incomePromptText.textContent = 'Change Income Certificate';
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // Dropzone Listeners
+      rationDropzone.addEventListener('click', () => rationFileInput.click());
+      rationFileInput.addEventListener('change', (e) => {
+        if (e.target.files.length > 0) validateAndStageFile(e.target.files[0], 'ration');
+      });
+
+      ['dragenter', 'dragover'].forEach(evt => {
+        rationDropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          rationDropzone.classList.add('dragover');
+        });
+      });
+      ['dragleave', 'drop'].forEach(evt => {
+        rationDropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          rationDropzone.classList.remove('dragover');
+        });
+      });
+      rationDropzone.addEventListener('drop', (e) => {
+        if (e.dataTransfer.files.length > 0) {
+          validateAndStageFile(e.dataTransfer.files[0], 'ration');
+        }
+      });
+
+      // Income dropzone listeners
+      incomeDropzone.addEventListener('click', () => incomeFileInput.click());
+      incomeFileInput.addEventListener('change', (e) => {
+        if (e.target.files.length > 0) validateAndStageFile(e.target.files[0], 'income');
+      });
+
+      // Submit Documents for Verification
+      bplSubmitBtn.addEventListener('click', async () => {
+        const rationData = stagedRationFile || {
+          name: 'Ration_Card_BPL.jpg',
+          size: '2.4 MB',
+          data: 'sample_bpl_ration_proof'
+        };
+
+        const incomeData = stagedIncomeFile || {
+          name: 'Income_Certificate_2026.pdf',
+          size: '1.8 MB',
+          data: 'sample_income_cert_proof'
+        };
+
+        bplSubmitBtn.disabled = true;
+        bplSubmitBtn.innerHTML = '<span>Uploading Securely...</span>';
+
+        try {
+          const res = await fetch('/api/bpl/upload', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              rationCard: rationData,
+              incomeCert: incomeData,
+              annualIncome: 120000,
+              studentId: '24CSE001',
+              studentName: 'Janu Shree L.S'
+            })
+          });
+
+          if (res.ok) {
+            const data = await res.json();
+            currentBplRecord = data.record;
+            renderBplStatusUI(data.record);
+          } else {
+            alert('Document submission failed. Please try again.');
+          }
+        } catch (e) {
+          console.error('Submission network error:', e);
+          // Fallback UI simulation if offline
+          renderBplStatusUI({
+            status: 'pending_review',
+            entitlement: 'standard',
+            documents: { rationCard: rationData, incomeCert: incomeData }
+          });
+        } finally {
+          bplSubmitBtn.disabled = false;
+          bplSubmitBtn.innerHTML = '<span>Submit for Verification &rarr;</span>';
+        }
+      });
+
+      // Welfare Reviewer Simulation Handlers (Test Approval & Rejection)
+      const btnSimApprove = document.getElementById('btn-sim-approve');
+      const btnSimReject = document.getElementById('btn-sim-reject');
+
+      if (btnSimApprove) {
+        btnSimApprove.addEventListener('click', async () => {
+          btnSimApprove.disabled = true;
+          try {
+            const res = await fetch('/api/bpl/review', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                action: 'approve',
+                annualIncome: 120000, // Meets income condition (<= 150000)
+                isBPLCard: true,      // Meets BPL card condition
+                reviewerNotes: 'Verified genuine BPL smart ration card and certified annual income ₹1,20,000 <= ₹1,50,000 threshold.'
+              })
+            });
+            if (res.ok) {
+              const data = await res.json();
+              renderBplStatusUI(data.record);
+            }
+          } catch (e) {
+            console.error('Approve review error:', e);
+          } finally {
+            btnSimApprove.disabled = false;
+          }
+        });
+      }
+
+      if (btnSimReject) {
+        btnSimReject.addEventListener('click', async () => {
+          btnSimReject.disabled = true;
+          try {
+            const res = await fetch('/api/bpl/review', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                action: 'approve',
+                annualIncome: 185000, // Exceeds income condition (> 150000)
+                isBPLCard: true,
+                reviewerNotes: 'Annual family income of ₹1,85,000 exceeds ₹1,50,000 limit for BPL free premium access.'
+              })
+            });
+            if (res.ok) {
+              const data = await res.json();
+              renderBplStatusUI(data.record);
+            }
+          } catch (e) {
+            console.error('Reject review error:', e);
+          } finally {
+            btnSimReject.disabled = false;
+          }
+        });
+      }
+
+      // Continue to Dashboard
+      btnContinueDashboard.addEventListener('click', () => {
+        closeBplModal();
+        if (currentBplRecord && currentBplRecord.status === 'verified') {
+          updateDashboardPremiumBadge(true);
+        }
+      });
+
+      // Modal open/close listeners
+      bplCloseBtn.addEventListener('click', closeBplModal);
+      bplModal.addEventListener('click', (e) => {
+        if (e.target === bplModal) closeBplModal();
+      });
+
+      // Attach verification modal trigger to dashboard buttons
+      btnVerifyBpl.addEventListener('click', openBplModal);
+      btnSidebarBpl.addEventListener('click', openBplModal);
+
+      // Initial check on page load
+      fetchBplBackendStatus();
+
+      // Right widget buttons: Open Resume Learning – E-Books
+      document.getElementById('btn-resume-learning').addEventListener('click', () => {
+        window.location.href = 'resume-learning-ebooks.html';
+      });
+
+      document.getElementById('btn-go-classroom').addEventListener('click', () => {
+        window.location.href = 'student-public-classroom.html';
+      });
+
+      // Keyboard Esc to close any open modal
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeModal();
+          closeClassroomModal();
+          closeChatbot();
+          closeBplModal();
+        }
+      });
+
+    })();
+  </script>
+</body>
+</html>

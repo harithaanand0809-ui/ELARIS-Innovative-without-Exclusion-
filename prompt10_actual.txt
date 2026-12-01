@@ -1,0 +1,101 @@
+<USER_REQUEST>
+# ELARIS – DEVELOP TEACHER CERTIFICATE MANAGEMENT & CONNECT IT TO STUDENT PORTAL E-CERTIFICATES
+
+## Main Objective
+
+Develop the existing **Achievements, Certificates & Merit Engine** in the Teacher Portal and integrate it with the existing Student Portal's **E-Certificates** module.
+
+The attached screenshot is the design reference for the Teacher Portal certificate management interface.
+
+The complete workflow must function with the existing ELARIS backend, MongoDB database, teacher accounts, student accounts, classroom records, assessment records, and Student Portal.
+
+This must be a fully functional certificate management system, not just a UI design.
+
+## 1. Teacher Portal – Certificate Management Interface
+
+Preserve the existing modal design and improve its functionality.
+
+### A. Select Classroom
+
+Provide a dropdown populated dynamically with classrooms belonging to the authenticated teacher.
+
+When a classroom is selected:
+- Load its actual enrolled students.
+- Load the classroom's attendance records.
+- Load assessment results.
+- Load course or learning completion records, where available.
+- Load existing certificate records.
+- Identify students who satisfy the configured eligibility criteria.
+
+Do not show students from classrooms that the teacher is not authorized to manage.
+
+### B. Certificate Eligibility Criteria
+
+Preserve the existing fields:
+
+- Minimum Attendance (%)
+- Minimum Assessment Score (%)
+- Minimum Completion Rate (%)
+- Enable Top 1–5 Merits
+- Auto Issue When Qualified
+- Save Certificate Rules
+
+Requirements:
+
+1. Validate all percentage values between 0 and 100.
+2. Save rules against the selected classroom and certificate type in MongoDB.
+3. Allow teachers to update previously saved rules.
+4. Load saved rules whenever the teacher reopens the modal.
+5. Apply the rules only to the selected classroom.
+6. Do not create certificates simply because rules were saved.
+
+### C. Eligibility Calculation
+
+Calculate student eligibility using actual records.
+
+For each student, evaluate:
+- Atte
+<truncated 7497 bytes>
+ PDF storage and download access.
+- Record issuance, approval, correction, and revocation actions.
+
+## 10. Preserve Existing Features
+
+- Inspect the existing Teacher Portal certificate module and Student Portal E-Certificates module first.
+- Reuse existing routes, APIs, components, models, and notification infrastructure.
+- Do not create duplicate certificate modules.
+- Do not redesign unrelated Teacher Portal or Student Portal features.
+- Preserve existing student and teacher records.
+- Do not use dummy students, certificates, marks, or attendance.
+- Maintain the existing ELARIS purple-and-white design.
+- Keep the modal vertically scrollable if its content exceeds the available height.
+
+## 11. End-to-End Testing
+
+Test the complete workflow using actual test accounts and controlled test records:
+
+1. Teacher selects an authorized classroom.
+2. Actual enrolled students load.
+3. Eligibility rules are saved.
+4. Eligibility is calculated from real records.
+5. Eligible students are displayed correctly.
+6. Teacher submits a recommendation or issuance request.
+7. Required approval is completed.
+8. Certificate PDF is generated.
+9. Certificate record is saved in MongoDB.
+10. Certificate appears in the correct student's Student Portal E-Certificates module.
+11. Student can view and download the PDF.
+12. QR verification works.
+13. Duplicate issuance is prevented.
+14. Unauthorized students cannot access another student's certificate.
+
+Do not mark the task complete after building only the Teacher Portal modal.
+
+**The integration is complete only when a certificate issued through the Teacher Portal is successfully visible and downloadable in the correct student's Student Portal account.**
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-28T09:40:35+05:30.
+
+The user's current state is as follows:
+Active Document: user is viewing tab agent-tab-2 (http://localhost:3000/teacher/dashboard, "ELARIS – Inclusive Educational Platform | Innovation Without Exclusion") (LANGUAGE_UNSPECIFIED)
+</ADDITIONAL_METADATA>

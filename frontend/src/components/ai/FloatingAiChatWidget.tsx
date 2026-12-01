@@ -3,10 +3,17 @@ import aiService, { ChatMessage } from '../../services/aiService';
 import styles from './FloatingAiChatWidget.module.css';
 
 const DEFAULT_SUGGESTIONS = [
+  'What is the current academic year and 2027 board exam pattern?',
   'Solve 2x^2 - 4x - 6 = 0 step by step',
-  'Write a Python palindrome check function',
   'Explain Newton\'s third law with examples',
-  'Difference between a metaphor and a simile'
+  'Write a Python palindrome check function'
+];
+
+const RETURNING_LEARNER_SUGGESTIONS = [
+  'How do I transfer past college credits via ABC in 2026?',
+  'What are the latest 2026 UGC guidelines for returning learners?',
+  'Explain the 4-year degree multiple entry and exit system',
+  'How do NIOS On-Demand Examinations work?'
 ];
 
 export const FloatingAiChatWidget: React.FC = () => {
@@ -270,13 +277,31 @@ export const FloatingAiChatWidget: React.FC = () => {
         if (part.startsWith('**') && part.endsWith('**')) {
           return <strong key={pIdx}>{part.slice(2, -2)}</strong>;
         }
-        // Inline code `code`
-        const codeParts = part.split(/(`[^`]+`)/g);
-        return codeParts.map((cPart, cIdx) => {
-          if (cPart.startsWith('`') && cPart.endsWith('`')) {
-            return <code key={`${pIdx}-${cIdx}`}>{cPart.slice(1, -1)}</code>;
+        // Markdown links [text](url)
+        const linkParts = part.split(/(\[[^\]]+\]\([^)]+\))/g);
+        return linkParts.map((lPart, lIdx) => {
+          const match = lPart.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+          if (match) {
+            return (
+              <a
+                key={`lnk-${pIdx}-${lIdx}`}
+                href={match[2]}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: '#7C18D4', textDecoration: 'underline', fontWeight: 600 }}
+              >
+                {match[1]}
+              </a>
+            );
           }
-          return cPart;
+          // Inline code `code`
+          const codeParts = lPart.split(/(`[^`]+`)/g);
+          return codeParts.map((cPart, cIdx) => {
+            if (cPart.startsWith('`') && cPart.endsWith('`')) {
+              return <code key={`${pIdx}-${lIdx}-${cIdx}`}>{cPart.slice(1, -1)}</code>;
+            }
+            return cPart;
+          });
         });
       });
 
@@ -355,7 +380,11 @@ export const FloatingAiChatWidget: React.FC = () => {
                 <h4>ELARIS AI</h4>
                 <div className={styles.headerSubtitle}>
                   <div className={styles.onlineDot} />
-                  <span>Study Assistant</span>
+                  <span>
+                    {typeof window !== 'undefined' && window.location.pathname.includes('returning-learner')
+                      ? 'Returning Learner AI'
+                      : 'Study Assistant'} • 2026 Verified
+                  </span>
                 </div>
               </div>
             </div>
@@ -399,12 +428,21 @@ export const FloatingAiChatWidget: React.FC = () => {
           <div className={styles.chatBody}>
             {messages.length === 0 && (
               <div className={styles.welcomeCard}>
-                <div className={styles.welcomeTitle}>🎓 Your 24/7 Academic Study Partner</div>
+                <div className={styles.welcomeTitle}>
+                  {typeof window !== 'undefined' && window.location.pathname.includes('returning-learner')
+                    ? '🎓 Returning Learner Academic Support'
+                    : '🎓 Your 24/7 Academic Study Partner'}
+                </div>
                 <div className={styles.welcomeText}>
-                  Ask any question from your syllabus, engineering concepts, math derivations, or upload diagram photos.
+                  {typeof window !== 'undefined' && window.location.pathname.includes('returning-learner')
+                    ? 'Ask questions about resuming education, credit transfers (ABC), 2026 UGC guidelines, or concept refreshers.'
+                    : 'Ask any question from your syllabus, engineering concepts, math derivations, or upload diagram photos.'}
                 </div>
                 <div className={styles.suggestionGrid}>
-                  {DEFAULT_SUGGESTIONS.map((sug, i) => (
+                  {(typeof window !== 'undefined' && window.location.pathname.includes('returning-learner')
+                    ? RETURNING_LEARNER_SUGGESTIONS
+                    : DEFAULT_SUGGESTIONS
+                  ).map((sug, i) => (
                     <button
                       key={i}
                       className={styles.suggestionChip}

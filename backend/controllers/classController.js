@@ -374,7 +374,20 @@ exports.getEnrollments = async (req, res) => {
       } catch (e) {}
     }
 
-    const filter = studentId ? { studentId } : {};
+    let filter = {};
+    if (studentId) {
+      const User = require('../models/User');
+      const user = await User.findOne({
+        $or: [{ userId: studentId }, { studentId }, { portalLearnerId: studentId }],
+      });
+      const ids = new Set([studentId]);
+      if (user) {
+        if (user.userId) ids.add(user.userId);
+        if (user.studentId) ids.add(user.studentId);
+        if (user.portalLearnerId) ids.add(user.portalLearnerId);
+      }
+      filter = { studentId: { $in: Array.from(ids) } };
+    }
     const rawEnrollments = await Enrollment.find(filter).sort({ enrolledAt: -1 });
 
     // Deduplicate enrollments by classId + studentId

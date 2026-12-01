@@ -1,6 +1,9 @@
 const crypto = require('crypto');
 const User = require('../models/User');
 const StudentProfile = require('../models/StudentProfile');
+const ReturningLearner = require('../models/ReturningLearner');
+const SkillLearnerProfile = require('../models/SkillLearnerProfile');
+const IslLearnerProfile = require('../models/IslLearnerProfile');
 const Notification = require('../models/Notification');
 const AuditLog = require('../models/AuditLog');
 const {
@@ -24,10 +27,14 @@ const sanitizeUser = (user) => {
     studentId: user.studentId,
     employeeId: user.employeeId,
     adminId: user.adminId,
+    portalLearnerId: user.portalLearnerId,
     department: user.department,
     designation: user.designation,
     yearOfStudy: user.yearOfStudy,
     institution: user.institution,
+    state: user.state,
+    district: user.district,
+    preferredLanguage: user.preferredLanguage,
     avatar: user.avatar,
     permissions: user.permissions || [],
     registeredAt: user.registeredAt,
@@ -646,11 +653,640 @@ exports.getMe = async (req, res) => {
     if (!req.user) {
       return res.status(401).json({ error: 'Unauthenticated.' });
     }
+    
+    // Fetch associated portal profile if any
+    let portalProfile = null;
+    if (req.user.role === 'returning_learner') {
+      portalProfile = await ReturningLearner.findOne({ userId: req.user.userId });
+    } else if (req.user.role === 'skill_learner') {
+      portalProfile = await SkillLearnerProfile.findOne({ userId: req.user.userId });
+    } else if (req.user.role === 'isl_student') {
+      portalProfile = await IslLearnerProfile.findOne({ userId: req.user.userId });
+    }
+
     res.json({
       success: true,
       user: sanitizeUser(req.user),
+      portalProfile,
     });
   } catch (err) {
     res.status(500).json({ error: 'Failed to retrieve current user.' });
   }
 };
+
+// ─────────────────────────────────────────────────────────────
+// 11. RETURNING LEARNER REGISTRATION
+// ─────────────────────────────────────────────────────────────
+exports.returningLearnerRegister = async (req, res) => {
+  try {
+    const {
+      fullName,
+      dateOfBirth,
+      gender,
+      email,
+      phone,
+      password,
+      confirmPassword,
+      previousEducationLevel,
+      lastCompletedClass,
+      lastStudiedYear,
+      previousInstitution,
+      state,
+      district,
+      preferredLearningLanguage,
+      termsAccepted,
+    } = req.body;
+
+    if (
+      !fullName ||
+      !dateOfBirth ||
+      !email ||
+      !phone ||
+      !password ||
+      !confirmPassword ||
+      !previousEducationLevel ||
+      !lastCompletedClass ||
+      !lastStudiedYear ||
+      !state ||
+      !district ||
+      !preferredLearningLanguage
+    ) {
+      return res.status(400).json({ error: 'Please fill in all required registration fields.' });
+    }
+
+    if (!termsAccepted) {
+      return res.status(400).json({ error: 'You must accept the terms and conditions to proceed.' });
+    }
+
+    if (password !== confirmPassword) {
+      return res.status(400).json({ error: 'Passwords do not match.' });
+    }
+
+    if (password.length < 6) {
+      return res.status(400).json({ error: 'Password must be at least 6 characters long.' });
+    }
+
+    const cleanEmail = email.toLowerCase().trim();
+    const cleanPhone = phone.trim();
+
+    // Check duplicate email or phone
+    const existingUser = await User.findOne({
+      $or: [{ email: cleanEmail }, { phone: cleanPhone }],
+    });
+    if (existingUser) {
+      return res.status(409).json({
+        error: 'An account with this email address or phone number is already registered in ELARIS.',
+      });
+    }
+
+    const hashedPassword = await hashPassword(password);
+    const userId = `ret-${Date.now()}`;
+    const portalLearnerId = `RL-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+
+    const newUser = await User.create({
+      userId,
+      studentId: portalLearnerId,
+      portalLearnerId,
+      name: fullName.trim(),
+      email: cleanEmail,
+      phone: cleanPhone,
+      password: hashedPassword,
+      role: 'returning_learner',
+      status: 'active',
+      verificationStatus: 'verified',
+      dateOfBirth: dateOfBirth.trim(),
+      gender: gender ? gender.trim() : 'Unspecified',
+      state: state.trim(),
+      district: district.trim(),
+      preferredLanguage: preferredLearningLanguage.trim(),
+      institution: previousInstitution ? previousInstitution.trim() : 'Independent Study',
+      department: previousEducationLevel.trim(),
+      yearOfStudy: `Resume: ${lastCompletedClass.trim()} (${lastStudiedYear.trim()})`,
+      avatar: '/assets/student -icons.png.jpeg',
+      registeredAt: new Date(),
+      lastLogin: new Date(),
+    });
+
+    // Create detailed ReturningLearner record
+    const profile = await ReturningLearner.create({
+      userId,
+      studentId: portalLearnerId,
+      fullName: fullName.trim(),
+      email: cleanEmail,
+      phone: cleanPhone,
+      dateOfBirth: dateOfBirth.trim(),
+      gender: gender ? gender.trim() : 'Unspecified',
+      previousEducationLevel: previousEducationLevel.trim(),
+      lastCompletedClass: lastCompletedClass.trim(),
+      lastStudiedYear: lastStudiedYear.trim(),
+      previousInstitution: previousInstitution ? previousInstitution.trim() : '',
+      state: state.trim(),
+      district: district.trim(),
+      preferredLearningLanguage: preferredLearningLanguage.trim(),
+      previousEducation: `${previousEducationLevel.trim()} - Class: ${lastCompletedClass.trim()} (Year: ${lastStudiedYear.trim()})`,
+      status: 'ACTIVE',
+      recommendedPathways: ['Secondary Bridge Course', 'Foundational Mathematics', 'Vocational Skill Acceleration'],
+      bridgeCoursesEnrolled: ['Foundational Digital Literacy (Bridge)'],
+      academicCreditsTransferred: 12,
+    });
+
+    const { accessToken, refreshToken } = generateTokens(newUser);
+    newUser.refreshToken = refreshToken;
+    await newUser.save();
+
+    await AuditLog.create({
+      logId: `log-${Date.now()}`,
+      action: 'RETURNING_LEARNER_REGISTERED',
+      resourceType: 'User',
+      resourceId: userId,
+      actorId: userId,
+      actorName: newUser.name,
+      actorRole: 'returning_learner',
+      reason: `New Returning Learner registered successfully with ID: ${portalLearnerId}.`,
+      timestamp: new Date(),
+    });
+
+    res.status(201).json({
+      success: true,
+      message: 'Returning Learner account created successfully! Welcome back to education.',
+      token: accessToken,
+      refreshToken,
+      user: sanitizeUser(newUser),
+      portalProfile: profile,
+    });
+  } catch (err) {
+    console.error('Returning learner registration error:', err);
+    res.status(500).json({ error: 'Failed to complete registration: ' + err.message });
+  }
+};
+
+// ─────────────────────────────────────────────────────────────
+// 12. RETURNING LEARNER LOGIN
+// ─────────────────────────────────────────────────────────────
+exports.returningLearnerLogin = async (req, res) => {
+  try {
+    const { emailOrPhone, password } = req.body;
+
+    if (!emailOrPhone || !password) {
+      return res.status(400).json({ error: 'Please enter your registered Email or Mobile number and password.' });
+    }
+
+    const cleanInput = emailOrPhone.trim().toLowerCase();
+
+    const user = await User.findOne({
+      $or: [
+        { email: cleanInput },
+        { phone: emailOrPhone.trim() },
+        { studentId: emailOrPhone.trim() },
+        { portalLearnerId: emailOrPhone.trim() },
+        { userId: emailOrPhone.trim() },
+      ],
+      role: 'returning_learner',
+    });
+
+    if (!user) {
+      return res.status(401).json({
+        error: 'Invalid credentials or account is not registered under Returning Learner Portal.',
+      });
+    }
+
+    const isMatch = await verifyUserPassword(user, password);
+    if (!isMatch) {
+      return res.status(401).json({ error: 'Incorrect password. Please verify and try again.' });
+    }
+
+    if (user.status === 'suspended') {
+      return res.status(403).json({
+        error: `Your account is suspended. Reason: ${user.suspensionReason || 'Contact support'}.`,
+      });
+    }
+
+    const { accessToken, refreshToken } = generateTokens(user);
+    user.refreshToken = refreshToken;
+    user.lastLogin = new Date();
+    await user.save();
+
+    const portalProfile = await ReturningLearner.findOne({ userId: user.userId });
+
+    res.json({
+      success: true,
+      message: 'Welcome back to ELARIS Returning Learner Portal!',
+      token: accessToken,
+      refreshToken,
+      user: sanitizeUser(user),
+      portalProfile,
+    });
+  } catch (err) {
+    console.error('Returning learner login error:', err);
+    res.status(500).json({ error: 'Login process failed: ' + err.message });
+  }
+};
+
+// ─────────────────────────────────────────────────────────────
+// 13. SKILL DEVELOPMENT REGISTRATION
+// ─────────────────────────────────────────────────────────────
+exports.skillLearnerRegister = async (req, res) => {
+  try {
+    const {
+      fullName,
+      dateOfBirth,
+      email,
+      phone,
+      password,
+      confirmPassword,
+      educationalQualification,
+      currentSkillLevel,
+      interestedSkillAreas,
+      preferredTrainingMode,
+      preferredLearningLanguage,
+      state,
+      district,
+      termsAccepted,
+    } = req.body;
+
+    if (
+      !fullName ||
+      !dateOfBirth ||
+      !email ||
+      !phone ||
+      !password ||
+      !confirmPassword ||
+      !educationalQualification ||
+      !currentSkillLevel ||
+      !preferredTrainingMode ||
+      !preferredLearningLanguage ||
+      !state ||
+      !district
+    ) {
+      return res.status(400).json({ error: 'Please fill in all required registration fields.' });
+    }
+
+    if (!termsAccepted) {
+      return res.status(400).json({ error: 'You must accept the terms and conditions to proceed.' });
+    }
+
+    if (password !== confirmPassword) {
+      return res.status(400).json({ error: 'Passwords do not match.' });
+    }
+
+    if (password.length < 6) {
+      return res.status(400).json({ error: 'Password must be at least 6 characters long.' });
+    }
+
+    const cleanEmail = email.toLowerCase().trim();
+    const cleanPhone = phone.trim();
+
+    const existingUser = await User.findOne({
+      $or: [{ email: cleanEmail }, { phone: cleanPhone }],
+    });
+    if (existingUser) {
+      return res.status(409).json({
+        error: 'An account with this email address or phone number is already registered in ELARIS.',
+      });
+    }
+
+    const hashedPassword = await hashPassword(password);
+    const userId = `skl-${Date.now()}`;
+    const portalLearnerId = `SD-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+
+    const skillAreas = Array.isArray(interestedSkillAreas)
+      ? interestedSkillAreas
+      : (interestedSkillAreas ? [interestedSkillAreas] : ['Digital Skills']);
+
+    const newUser = await User.create({
+      userId,
+      studentId: portalLearnerId,
+      portalLearnerId,
+      name: fullName.trim(),
+      email: cleanEmail,
+      phone: cleanPhone,
+      password: hashedPassword,
+      role: 'skill_learner',
+      status: 'active',
+      verificationStatus: 'verified',
+      dateOfBirth: dateOfBirth.trim(),
+      state: state.trim(),
+      district: district.trim(),
+      preferredLanguage: preferredLearningLanguage.trim(),
+      department: 'Skill Development Hub',
+      designation: currentSkillLevel.trim(),
+      qualifications: educationalQualification.trim(),
+      avatar: '/assets/student -icons.png.jpeg',
+      registeredAt: new Date(),
+      lastLogin: new Date(),
+    });
+
+    const profile = await SkillLearnerProfile.create({
+      userId,
+      portalLearnerId,
+      fullName: fullName.trim(),
+      email: cleanEmail,
+      phone: cleanPhone,
+      dateOfBirth: dateOfBirth.trim(),
+      educationalQualification: educationalQualification.trim(),
+      currentSkillLevel: currentSkillLevel.trim(),
+      interestedSkillAreas: skillAreas,
+      preferredTrainingMode: preferredTrainingMode.trim(),
+      preferredLearningLanguage: preferredLearningLanguage.trim(),
+      state: state.trim(),
+      district: district.trim(),
+      completedBootcamps: [],
+      practicalCertifications: [],
+      status: 'ACTIVE',
+    });
+
+    const { accessToken, refreshToken } = generateTokens(newUser);
+    newUser.refreshToken = refreshToken;
+    await newUser.save();
+
+    await AuditLog.create({
+      logId: `log-${Date.now()}`,
+      action: 'SKILL_LEARNER_REGISTERED',
+      resourceType: 'User',
+      resourceId: userId,
+      actorId: userId,
+      actorName: newUser.name,
+      actorRole: 'skill_learner',
+      reason: `New Skill Development learner registered with ID: ${portalLearnerId}.`,
+      timestamp: new Date(),
+    });
+
+    res.status(201).json({
+      success: true,
+      message: 'Skill Development account successfully created! Build your practical future.',
+      token: accessToken,
+      refreshToken,
+      user: sanitizeUser(newUser),
+      portalProfile: profile,
+    });
+  } catch (err) {
+    console.error('Skill development registration error:', err);
+    res.status(500).json({ error: 'Failed to complete registration: ' + err.message });
+  }
+};
+
+// ─────────────────────────────────────────────────────────────
+// 14. SKILL DEVELOPMENT LOGIN
+// ─────────────────────────────────────────────────────────────
+exports.skillLearnerLogin = async (req, res) => {
+  try {
+    const { emailOrPhone, password } = req.body;
+
+    if (!emailOrPhone || !password) {
+      return res.status(400).json({ error: 'Please enter your registered Email or Mobile number and password.' });
+    }
+
+    const cleanInput = emailOrPhone.trim().toLowerCase();
+
+    const user = await User.findOne({
+      $or: [
+        { email: cleanInput },
+        { phone: emailOrPhone.trim() },
+        { studentId: emailOrPhone.trim() },
+        { portalLearnerId: emailOrPhone.trim() },
+        { userId: emailOrPhone.trim() },
+      ],
+      role: 'skill_learner',
+    });
+
+    if (!user) {
+      return res.status(401).json({
+        error: 'Invalid credentials or account is not registered under Skill Development Portal.',
+      });
+    }
+
+    const isMatch = await verifyUserPassword(user, password);
+    if (!isMatch) {
+      return res.status(401).json({ error: 'Incorrect password. Please verify and try again.' });
+    }
+
+    if (user.status === 'suspended') {
+      return res.status(403).json({
+        error: `Your account is suspended. Reason: ${user.suspensionReason || 'Contact support'}.`,
+      });
+    }
+
+    const { accessToken, refreshToken } = generateTokens(user);
+    user.refreshToken = refreshToken;
+    user.lastLogin = new Date();
+    await user.save();
+
+    const portalProfile = await SkillLearnerProfile.findOne({ userId: user.userId });
+
+    res.json({
+      success: true,
+      message: 'Welcome back to ELARIS Skill Development Portal!',
+      token: accessToken,
+      refreshToken,
+      user: sanitizeUser(user),
+      portalProfile,
+    });
+  } catch (err) {
+    console.error('Skill learner login error:', err);
+    res.status(500).json({ error: 'Login process failed: ' + err.message });
+  }
+};
+
+// ─────────────────────────────────────────────────────────────
+// 15. ISL PORTAL REGISTRATION
+// ─────────────────────────────────────────────────────────────
+exports.islLearnerRegister = async (req, res) => {
+  try {
+    const {
+      fullName,
+      dateOfBirth,
+      email,
+      phone,
+      password,
+      confirmPassword,
+      preferredCommunicationLanguage,
+      islLearningExperience,
+      learningLevel,
+      preferredLearningMode,
+      state,
+      district,
+      accessibilityPreferences,
+      termsAccepted,
+    } = req.body;
+
+    if (
+      !fullName ||
+      !dateOfBirth ||
+      !email ||
+      !phone ||
+      !password ||
+      !confirmPassword ||
+      !preferredCommunicationLanguage ||
+      !islLearningExperience ||
+      !learningLevel ||
+      !preferredLearningMode ||
+      !state ||
+      !district
+    ) {
+      return res.status(400).json({ error: 'Please fill in all required registration fields.' });
+    }
+
+    if (!termsAccepted) {
+      return res.status(400).json({ error: 'You must accept the terms and conditions to proceed.' });
+    }
+
+    if (password !== confirmPassword) {
+      return res.status(400).json({ error: 'Passwords do not match.' });
+    }
+
+    if (password.length < 6) {
+      return res.status(400).json({ error: 'Password must be at least 6 characters long.' });
+    }
+
+    const cleanEmail = email.toLowerCase().trim();
+    const cleanPhone = phone.trim();
+
+    const existingUser = await User.findOne({
+      $or: [{ email: cleanEmail }, { phone: cleanPhone }],
+    });
+    if (existingUser) {
+      return res.status(409).json({
+        error: 'An account with this email address or phone number is already registered in ELARIS.',
+      });
+    }
+
+    const hashedPassword = await hashPassword(password);
+    const userId = `isl-${Date.now()}`;
+    const portalLearnerId = `ISL-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+
+    const newUser = await User.create({
+      userId,
+      studentId: portalLearnerId,
+      portalLearnerId,
+      name: fullName.trim(),
+      email: cleanEmail,
+      phone: cleanPhone,
+      password: hashedPassword,
+      role: 'isl_student',
+      status: 'active',
+      verificationStatus: 'verified',
+      dateOfBirth: dateOfBirth.trim(),
+      state: state.trim(),
+      district: district.trim(),
+      preferredLanguage: preferredCommunicationLanguage.trim(),
+      department: 'Indian Sign Language Academy',
+      designation: learningLevel.trim(),
+      avatar: '/assets/student -icons.png.jpeg',
+      registeredAt: new Date(),
+      lastLogin: new Date(),
+    });
+
+    const profile = await IslLearnerProfile.create({
+      userId,
+      portalLearnerId,
+      fullName: fullName.trim(),
+      email: cleanEmail,
+      phone: cleanPhone,
+      dateOfBirth: dateOfBirth.trim(),
+      preferredCommunicationLanguage: preferredCommunicationLanguage.trim(),
+      islLearningExperience: islLearningExperience.trim(),
+      learningLevel: learningLevel.trim(),
+      preferredLearningMode: preferredLearningMode.trim(),
+      state: state.trim(),
+      district: district.trim(),
+      accessibilityPreferences: accessibilityPreferences || {
+        highContrastVisuals: false,
+        subtitlesCaptionsAlways: true,
+        avatarMirrorAssistance: true,
+        hapticFeedbackEnabled: false,
+      },
+      status: 'ACTIVE',
+    });
+
+    const { accessToken, refreshToken } = generateTokens(newUser);
+    newUser.refreshToken = refreshToken;
+    await newUser.save();
+
+    await AuditLog.create({
+      logId: `log-${Date.now()}`,
+      action: 'ISL_LEARNER_REGISTERED',
+      resourceType: 'User',
+      resourceId: userId,
+      actorId: userId,
+      actorName: newUser.name,
+      actorRole: 'isl_student',
+      reason: `New ISL Learner registered with ID: ${portalLearnerId}.`,
+      timestamp: new Date(),
+    });
+
+    res.status(201).json({
+      success: true,
+      message: 'ISL Portal account successfully created! Welcome to accessible visual learning.',
+      token: accessToken,
+      refreshToken,
+      user: sanitizeUser(newUser),
+      portalProfile: profile,
+    });
+  } catch (err) {
+    console.error('ISL learner registration error:', err);
+    res.status(500).json({ error: 'Failed to complete registration: ' + err.message });
+  }
+};
+
+// ─────────────────────────────────────────────────────────────
+// 16. ISL PORTAL LOGIN
+// ─────────────────────────────────────────────────────────────
+exports.islLearnerLogin = async (req, res) => {
+  try {
+    const { emailOrPhone, password } = req.body;
+
+    if (!emailOrPhone || !password) {
+      return res.status(400).json({ error: 'Please enter your registered Email or Mobile number and password.' });
+    }
+
+    const cleanInput = emailOrPhone.trim().toLowerCase();
+
+    const user = await User.findOne({
+      $or: [
+        { email: cleanInput },
+        { phone: emailOrPhone.trim() },
+        { studentId: emailOrPhone.trim() },
+        { portalLearnerId: emailOrPhone.trim() },
+        { userId: emailOrPhone.trim() },
+      ],
+      role: 'isl_student',
+    });
+
+    if (!user) {
+      return res.status(401).json({
+        error: 'Invalid credentials or account is not registered under ISL Portal.',
+      });
+    }
+
+    const isMatch = await verifyUserPassword(user, password);
+    if (!isMatch) {
+      return res.status(401).json({ error: 'Incorrect password. Please verify and try again.' });
+    }
+
+    if (user.status === 'suspended') {
+      return res.status(403).json({
+        error: `Your account is suspended. Reason: ${user.suspensionReason || 'Contact support'}.`,
+      });
+    }
+
+    const { accessToken, refreshToken } = generateTokens(user);
+    user.refreshToken = refreshToken;
+    user.lastLogin = new Date();
+    await user.save();
+
+    const portalProfile = await IslLearnerProfile.findOne({ userId: user.userId });
+
+    res.json({
+      success: true,
+      message: 'Welcome back to ELARIS ISL Portal!',
+      token: accessToken,
+      refreshToken,
+      user: sanitizeUser(user),
+      portalProfile,
+    });
+  } catch (err) {
+    console.error('ISL learner login error:', err);
+    res.status(500).json({ error: 'Login process failed: ' + err.message });
+  }
+};
+

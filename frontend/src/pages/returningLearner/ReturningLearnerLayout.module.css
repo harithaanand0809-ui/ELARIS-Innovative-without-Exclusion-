@@ -1,0 +1,363 @@
+.appContainer {
+  height: 100vh;
+  max-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: #F8F6FC;
+  font-family: var(--font-primary, system-ui, -apple-system, sans-serif);
+}
+
+.mainLayout {
+  flex: 1;
+  display: flex;
+  height: calc(100vh - 30px);
+  max-height: calc(100vh - 30px);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Subtle background accent glow */
+.bgSwoosh {
+  position: absolute;
+  bottom: -60px;
+  left: -60px;
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.28) 0%, rgba(234, 88, 12, 0.2) 45%, rgba(243, 238, 255, 0) 70%);
+  pointer-events: none;
+  z-index: 1;
+  border-radius: 50%;
+}
+
+/* LEFT SIDEBAR */
+.sidebar {
+  width: var(--sidebar-width, 240px);
+  background: #FFFFFF;
+  border-right: 1.5px solid var(--elaris-border, #E9D5FF);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px 10px 14px;
+  flex-shrink: 0;
+  height: 100%;
+  overflow-y: auto;
+  z-index: 20;
+}
+
+.sidebarTop {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.brandLink {
+  display: flex;
+  align-items: center;
+  padding: 2px 6px;
+  text-decoration: none;
+}
+
+.brandLogo {
+  height: 42px;
+  width: auto;
+  object-fit: contain;
+}
+
+.portalPill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill, 9999px);
+  background: linear-gradient(135deg, #7C18D4 0%, #EA580C 100%);
+  color: #FFFFFF;
+  font-size: 0.84rem;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(91, 22, 168, 0.25);
+}
+
+.iconSmall {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.navList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  border-radius: var(--radius-pill, 9999px);
+  color: #475569;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border: 1px solid transparent;
+  user-select: none;
+}
+
+.navItem:hover {
+  background: #F3EEFF;
+  color: #5B16A8;
+  transform: translateX(2px);
+}
+
+.navItemActive {
+  background: linear-gradient(135deg, #7C18D4 0%, #5B16A8 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 3px 10px rgba(91, 22, 168, 0.28);
+}
+
+.navIcon {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1rem;
+}
+
+.contentArea {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  z-index: 50;
+}
+
+/* TOPBAR */
+.topbar {
+  height: 56px;
+  background: #FFFFFF;
+  border-bottom: 1.5px solid var(--elaris-border, #E9D5FF);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  flex-shrink: 0;
+  z-index: 30;
+}
+
+.topbarLeft {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.welcomeUserHeading {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #1E1B4B;
+}
+
+.welcomeUserHeading span {
+  color: #EA580C;
+}
+
+.searchForm {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchInput {
+  width: 260px;
+  height: 34px;
+  padding: 0 12px 0 32px;
+  border-radius: var(--radius-pill, 9999px);
+  border: 1.5px solid #CBD5E1;
+  font-size: 0.8rem;
+  outline: none;
+  background: #F8FAFC;
+  transition: all 0.2s;
+}
+
+.searchInput:focus {
+  border-color: #7C18D4;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(124, 24, 212, 0.1);
+}
+
+.searchIcon {
+  position: absolute;
+  left: 10px;
+  width: 14px;
+  height: 14px;
+  color: #94A3B8;
+  pointer-events: none;
+}
+
+.topbarRight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.iconBtn {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #475569;
+  font-size: 1rem;
+  transition: all 0.2s;
+}
+
+.iconBtn:hover {
+  background: #F3EEFF;
+  border-color: #D8B4FE;
+  color: #5B16A8;
+}
+
+.notifBadge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 16px;
+  height: 16px;
+  background: #DC2626;
+  color: #FFFFFF;
+  font-size: 0.62rem;
+  font-weight: 800;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #FFFFFF;
+}
+
+.profileMenuWrap {
+  position: relative;
+}
+
+.profileBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: var(--radius-pill, 9999px);
+  transition: background 0.2s;
+}
+
+.profileBtn:hover {
+  background: #F8FAFC;
+}
+
+.userAvatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid #7C18D4;
+}
+
+.profileInfo {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.profileName {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #1E293B;
+  line-height: 1.2;
+}
+
+.profileRole {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #EA580C;
+}
+
+.profileDropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 220px;
+  background: #FFFFFF;
+  border-radius: 12px;
+  border: 1.5px solid var(--elaris-border, #E9D5FF);
+  box-shadow: 0 10px 25px rgba(91, 22, 168, 0.15);
+  padding: 6px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dropdownItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #334155;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+}
+
+.dropdownItem:hover {
+  background: #F5EEFF;
+  color: #5B16A8;
+}
+
+.dropdownItemDanger {
+  color: #DC2626;
+}
+
+.dropdownItemDanger:hover {
+  background: #FEF2F2;
+  color: #B91C1C;
+}
+
+/* MAIN VIEWPORT */
+.viewportScroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+}
+
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 190px;
+  }
+}
+
+@media (max-width: 640px) {
+  .sidebar {
+    display: none;
+  }
+}

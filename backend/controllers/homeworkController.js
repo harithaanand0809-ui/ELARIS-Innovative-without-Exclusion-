@@ -69,30 +69,61 @@ const resolveTeacher = async (req) => {
 
 // Helper to resolve authenticated student
 const resolveStudent = async (req) => {
-  let studentId = req.headers['x-user-id'] || 'usr-student-001';
+  let studentId = req.headers['x-user-id'] || req.headers['x-student-id'] || 'usr-student-001';
   let studentName = 'Janu Shree L.S';
   let studentEmail = 'janushree.cs@elaris.edu';
+  let userDoc = null;
 
   if (req.user) {
     studentId = req.user.userId || String(req.user._id) || studentId;
     studentName = req.user.name || studentName;
     studentEmail = req.user.email || studentEmail;
+    userDoc = req.user;
   } else if (req.headers.authorization && req.headers.authorization.startsWith('Bearer ')) {
     try {
       const { verifyAccessToken } = require('../utils/auth');
       const decoded = verifyAccessToken(req.headers.authorization.split(' ')[1]);
-      if (decoded && decoded.userId) {
-        studentId = decoded.userId;
-        const u = await User.findOne({ userId: decoded.userId }).lean();
-        if (u) {
-          if (u.name) studentName = u.name;
-          if (u.email) studentEmail = u.email;
+      if (decoded && (decoded.userId || decoded.id)) {
+        studentId = decoded.userId || decoded.id;
+        userDoc = await User.findOne({ $or: [{ userId: studentId }, { _id: studentId }] }).lean();
+        if (userDoc) {
+          if (userDoc.name) studentName = userDoc.name;
+          if (userDoc.email) studentEmail = userDoc.email;
         }
       }
     } catch (e) {}
   }
 
-  return { studentId, studentName, studentEmail };
+  let idList = [studentId];
+  if (userDoc) {
+    idList = [
+      studentId,
+      userDoc.userId,
+      userDoc.studentId,
+      userDoc.portalLearnerId,
+      req.headers['x-student-id'],
+      req.headers['x-user-id'],
+    ].filter(Boolean);
+  } else {
+    try {
+      const foundUser = await User.findOne({ $or: [{ userId: studentId }, { studentId }] }).lean();
+      if (foundUser) {
+        if (foundUser.name) studentName = foundUser.name;
+        if (foundUser.email) studentEmail = foundUser.email;
+        idList = [
+          studentId,
+          foundUser.userId,
+          foundUser.studentId,
+          foundUser.portalLearnerId,
+        ].filter(Boolean);
+      }
+    } catch (e) {}
+  }
+
+  idList = Array.from(new Set(idList));
+  const effectiveStudentId = (userDoc && (userDoc.studentId || userDoc.userId)) || studentId;
+
+  return { studentId: effectiveStudentId, studentName, studentEmail, idList, rawStudentId: studentId };
 };
 
 // Helper to fetch teacher's classrooms with enrolled students
@@ -781,7 +812,7 @@ exports.getStudentHomework = async (req, res) => {
 
     // Get classrooms student is enrolled in
     const [enrollments, publicClasses, privateClasses] = await Promise.all([
-      Enrollment.find({ studentId: student.studentId, status: 'ACTIVE' }).lean(),
+      Enrollment.find({ studentId: { $in: student.idList }, status: 'ACTIVE' }).lean(),
       Class.find({ isDeleted: { $ne: true } }).lean(),
       PrivateClassroom.find({ isDeleted: { $ne: true } }).lean(),
     ]);
@@ -790,10 +821,22 @@ exports.getStudentHomework = async (req, res) => {
     // Check private classrooms where student is in members list
     privateClasses.forEach((p) => {
       const pId = p.classId || p.id || String(p._id);
-      if ((p.members || []).includes(student.studentId)) {
+      if ((p.members || []).some((m) => student.idList.includes(m))) {
         enrolledClassIds.add(pId);
       }
     });
+
+    // Also include classrooms from tutor requests accepted for this returning learner
+    try {
+      const TutorRequest = require('../models/TutorRequest');
+      const tutorReqs = await TutorRequest.find({ studentId: { $in: student.idList }, status: 'ACCEPTED' }).lean();
+      for (const tr of tutorReqs) {
+        if (tr.classroomId) enrolledClassIds.add(tr.classroomId);
+        for (const sc of (tr.scheduledClasses || [])) {
+          if (sc.classId) enrolledClassIds.add(sc.classId);
+        }
+      }
+    } catch (e) {}
 
     // Default fallback classroom if user has no enrollments yet
     if (enrolledClassIds.size === 0) {
@@ -804,12 +847,12 @@ exports.getStudentHomework = async (req, res) => {
       status: { $in: ['PUBLISHED', 'CLOSED'] },
       $or: [
         { classroomId: { $in: Array.from(enrolledClassIds) } },
-        { 'assignedStudents.studentId': student.studentId },
+        { 'assignedStudents.studentId': { $in: student.idList } },
       ],
     }).sort({ createdAt: -1 }).lean();
 
     const result = homeworkList.map((hwk) => {
-      const sub = (hwk.submissions || []).find((s) => s.studentId === student.studentId);
+      const sub = (hwk.submissions || []).find((s) => student.idList.includes(s.studentId));
       let mySubmission = null;
 
       if (sub) {
@@ -930,7 +973,7 @@ exports.studentSubmitHomework = async (req, res) => {
     }
 
     const isLate = new Date() > new Date(homework.dueDate);
-    const existingIndex = (homework.submissions || []).findIndex((s) => s.studentId === student.studentId);
+    const existingIndex = (homework.submissions || []).findIndex((s) => student.idList.includes(s.studentId));
 
     if (existingIndex >= 0) {
       const existing = homework.submissions[existingIndex];

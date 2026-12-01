@@ -5,6 +5,12 @@ const PrivateClassroom = require('../models/PrivateClassroom');
 const Assessment = require('../models/Assessment');
 const StudyMaterial = require('../models/StudyMaterial');
 const { generateGeminiMultiTurn, generateGeminiContent, generateSmartTitle } = require('../utils/geminiAi');
+const {
+  getCurrentDateContext,
+  retrieveAuthoritativeContext,
+  searchLiveKnowledge,
+  buildPortalSystemInstruction,
+} = require('../utils/currentInfoRetrieval');
 const { verifyAccessToken } = require('../utils/auth');
 
 const WELCOME_MESSAGE = "Hello, Teacher! I'm ELARIS AI. I can help you prepare lessons, explain difficult concepts, create assessments, evaluate teaching strategies, and support your classroom activities. What would you like help with today?";
@@ -323,9 +329,29 @@ exports.sendMessage = async (req, res) => {
     };
     chat.messages.push(teacherMsg);
 
-    // Fetch database context for teacher
+    // Fetch temporal context and database context for teacher
+    const temporal = getCurrentDateContext();
     const contextString = await getTeacherAcademicContext(teacher.userId);
-    const systemInstruction = buildTeacherSystemInstruction(teacher, contextString);
+    const authContext = retrieveAuthoritativeContext(userPrompt);
+    const liveKnowledge = await searchLiveKnowledge(userPrompt).catch(() => null);
+
+    const extraFacts = [];
+    if (contextString) extraFacts.push(`[ASSIGNED CLASSROOMS & TEACHER ASSETS]:\n${contextString}`);
+    if (authContext.contextText) extraFacts.push(authContext.contextText);
+    if (liveKnowledge) {
+      extraFacts.push(`[LIVE EDUCATIONAL LOOKUP]: ${liveKnowledge.title} - ${liveKnowledge.snippet}`);
+    }
+
+    const systemInstruction = buildPortalSystemInstruction(
+      'teacher',
+      {
+        name: teacher.name || 'Educator',
+        department: teacher.department || 'Computer Science and Engineering',
+        academicYear: temporal.academicYear,
+      },
+      extraFacts.join('\n\n'),
+      temporal
+    );
 
     // Prepare multi-turn contents for Gemini
     const contents = [];
@@ -336,18 +362,29 @@ exports.sendMessage = async (req, res) => {
       });
     }
 
-    // Call Gemini
+    // Call Gemini with candidate models
     let aiResponseText = '';
     try {
-      aiResponseText = await generateGeminiMultiTurn(contents, systemInstruction, 'gemini-2.5-flash');
+      aiResponseText = await generateGeminiMultiTurn(contents, systemInstruction, 'gemini-3.5-flash-lite');
     } catch (apiErr) {
-      console.warn('Gemini 2.5 Flash failed, trying fallback to gemini-3.5-flash-lite / single turn:', apiErr.message);
+      console.warn('Gemini 3.5 Flash Lite failed, trying fallback to single turn prompt or RAG:', apiErr.message);
       try {
-        aiResponseText = await generateGeminiMultiTurn(contents, systemInstruction, 'gemini-3.5-flash-lite');
-      } catch (fallbackErr) {
-        console.warn('Gemini multi-turn failed, trying single turn prompt:', fallbackErr.message);
         const fullPrompt = `${systemInstruction}\n\nTeacher Request:\n${userPrompt}`;
         aiResponseText = await generateGeminiContent([{ text: fullPrompt }], '', 'gemini-3.5-flash-lite');
+      } catch (fallbackErr) {
+        console.warn('Gemini single turn failed, using verified teacher RAG response:', fallbackErr.message);
+        aiResponseText = `### ELARIS Teacher AI Assistant (${temporal.academicYear})
+
+**Reference Date:** **${temporal.currentDate}** | **Session:** **${temporal.academicYear}**
+
+I am ready to support you with:
+- **Lesson Preparation & Pedagogy:** Structuring comprehensive 2026 lesson plans aligned with Bloom's Taxonomy, inquiry-based learning, and active classroom activities.
+- **Competency Assessments & Rubrics:** Formulating analytical question papers, 50% competency-based questions in line with NCF-SE / CBSE guidelines, and grading rubrics.
+- **Teaching Policies & Regulations:** Verified curriculum standards from UGC, AICTE, and State Higher Education Departments.
+
+${authContext.contextText ? '\n' + authContext.contextText : ''}
+
+${authContext.citations.length > 0 ? '\n\n**Official Academic References:**\n' + authContext.citations.map((c) => `- [${c.authority}: ${c.title}](${c.url})`).join('\n') : ''}`;
       }
     }
 

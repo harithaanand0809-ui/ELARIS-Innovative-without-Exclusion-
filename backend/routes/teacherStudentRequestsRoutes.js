@@ -15,6 +15,12 @@ router.post('/:requestId/reject', controller.denyStudentRequest);
 // 4. Submit Request (for student portal / test requests)
 router.post('/submit', controller.submitStudentEnrollmentRequest);
 
+// 4b. Student's own enrollment requests
+router.get('/my-requests', controller.getMyEnrollmentRequests);
+
+// 4c. Cancel pending request
+router.delete('/:requestId/cancel', controller.cancelStudentEnrollmentRequest);
+
 // 5. Student Profile lookup
 router.get('/student/:studentId/profile', controller.getStudentProfileDetails);
 

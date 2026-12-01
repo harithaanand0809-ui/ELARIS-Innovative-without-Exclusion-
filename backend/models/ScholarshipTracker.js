@@ -15,6 +15,15 @@ const ScholarshipTrackerSchema = new mongoose.Schema(
       type: String,
       enum: [
         'Interested',
+        'Checking Eligibility',
+        'Preparing Documents',
+        'Ready to Apply',
+        'Applied',
+        'Awaiting Verification',
+        'Additional Documents Required',
+        'Approved',
+        'Rejected',
+        'Closed',
         'Saved',
         'Planning to Apply',
         'Application Started',
@@ -36,10 +45,20 @@ const ScholarshipTrackerSchema = new mongoose.Schema(
     },
     status: { type: String, default: 'Interested' }, // Legacy compatibility
     notes: { type: String, default: '' },
+    personalNotes: { type: String, default: '' },
     applicationReference: { type: String, default: '' },
     appliedAt: { type: Date },
+    applicationDate: { type: String, default: '' },
     submissionDate: { type: String, default: '' },
     requiredDocuments: [{ name: String, attached: Boolean }],
+    history: [
+      {
+        status: { type: String, required: true },
+        notes: { type: String, default: '' },
+        applicationDate: { type: String, default: '' },
+        changedAt: { type: Date, default: Date.now }
+      }
+    ],
   },
   { timestamps: true }
 );
