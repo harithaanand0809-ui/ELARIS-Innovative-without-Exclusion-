@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { resolveApiUrl, resolveBackendUrl } from '../../services/api';
 import { SwitcherBar } from '../../components/layout/SwitcherBar';
 import {
   DatasetJobState,
@@ -1576,7 +1577,7 @@ export const IslDashboardPage: React.FC = () => {
         return {
           label: meta.label,
           signId: meta.signId,
-          videoUrl: dbSign?.video_url || `/api/isl-assist/videos/${meta.label.replace(' ', '_')}.mp4`,
+          videoUrl: resolveBackendUrl(dbSign?.video_url) || resolveApiUrl(`/api/isl-assist/videos/${meta.label.replace(' ', '_')}.mp4`),
         };
       });
 
@@ -1590,7 +1591,7 @@ export const IslDashboardPage: React.FC = () => {
       matchedTargets.push({
         label: currentMeta.label,
         signId: currentMeta.signId,
-        videoUrl: `/api/isl-assist/dictionary/stream/${encodeURIComponent(currentMeta.dictionaryMatch.driveFileId)}`,
+        videoUrl: resolveApiUrl(`/api/isl-assist/dictionary/stream/${encodeURIComponent(currentMeta.dictionaryMatch.driveFileId)}`),
       });
     }
 
@@ -4206,7 +4207,7 @@ export const IslDashboardPage: React.FC = () => {
               <video
                 key={activeVideoSign.video_url}
                 ref={referenceVideoPlayerRef}
-                src={activeVideoSign.video_url}
+                src={resolveBackendUrl(activeVideoSign.video_url)}
                 controls
                 autoPlay
                 playsInline

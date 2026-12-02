@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { studentService } from '../../services/studentService';
+import { resolveApiUrl } from '../../services/api';
 import { CertificateViewModal } from '../../components/certificates/CertificateViewModal';
 import styles from './ReturningLearnerCertificatesPage.module.css';
 
@@ -102,7 +103,7 @@ export const ReturningLearnerCertificatesPage: React.FC = () => {
       showToast('Certificate reference missing for download.', 'error');
       return;
     }
-    const downloadUrl = `/api/student/certificates/${id}/download`;
+    const downloadUrl = resolveApiUrl(`/api/student/certificates/${id}/download`);
     window.open(downloadUrl, '_blank');
     showToast(`Downloading official PDF for ${cert.achievementTitle || cert.certificateNumber}...`, 'success');
   };

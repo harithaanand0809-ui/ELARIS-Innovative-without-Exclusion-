@@ -3,6 +3,7 @@ import {
   teacherRegistrationService,
   TeacherRegistrationRecord,
 } from '../../services/teacherRegistrationService';
+import { resolveBackendUrl } from '../../services/api';
 import styles from './AdminCommon.module.css';
 
 export const TeacherManagementPage: React.FC = () => {
@@ -849,7 +850,7 @@ export const TeacherManagementPage: React.FC = () => {
                           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                             {isUploaded ? (
                               <a
-                                href={doc.fileUrl?.startsWith('http') ? doc.fileUrl : `http://localhost:8787${doc.fileUrl}`}
+                                href={resolveBackendUrl(doc.fileUrl)}
                                 target="_blank"
                                 rel="noreferrer"
                                 style={{

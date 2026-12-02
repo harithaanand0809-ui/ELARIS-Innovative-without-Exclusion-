@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { classService } from '../../services/classService';
+import { resolveApiUrl } from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
 import { CertificateViewModal } from './CertificateViewModal';
 import styles from './TeacherCertificateModal.module.css';
@@ -358,7 +359,7 @@ export const TeacherCertificateModal: React.FC<TeacherCertificateModalProps> = (
                       className={styles.btnSuccessDownload}
                       onClick={() => {
                         const id = successCert.certificateId || successCert.certificateNumber;
-                        window.open(`/api/student/certificates/${id}/download`, '_blank');
+                        window.open(resolveApiUrl(`/api/student/certificates/${id}/download`), '_blank');
                       }}
                     >
                       📥 Download PDF
@@ -698,7 +699,7 @@ export const TeacherCertificateModal: React.FC<TeacherCertificateModalProps> = (
                                   👁️ View
                                 </button>
                                 <a
-                                  href={`/api/student/certificates/${certNum}/download`}
+                                  href={resolveApiUrl(`/api/student/certificates/${certNum}/download`)}
                                   target="_blank"
                                   rel="noreferrer"
                                   className={`${styles.actionBtnSmall} ${styles.btnDownload}`}

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { bplService } from '../../services/bplService';
+import { resolveBackendUrl } from '../../services/api';
 import { studentService, DashboardSummary } from '../../services/studentService';
 import { ebookService } from '../../services/ebookService';
 import { BplStatusRecord } from '../../types';
@@ -1350,7 +1351,7 @@ export const DashboardPage: React.FC = () => {
                                 <span>📄 {mySub.fileName || 'Submitted_File.pdf'}</span>
                                 {mySub.fileUrl && (
                                   <a
-                                    href={mySub.fileUrl}
+                                    href={resolveBackendUrl(mySub.fileUrl)}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     style={{ color: '#7C18D4', fontWeight: 700, textDecoration: 'none' }}

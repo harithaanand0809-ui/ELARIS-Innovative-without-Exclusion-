@@ -8,6 +8,7 @@ import {
   TeacherProfile,
   TeachingInfo,
 } from '../../services/teacherRegistrationService';
+import { resolveBackendUrl } from '../../services/api';
 import styles from './TeacherRegistrationPage.module.css';
 
 export interface TeacherRegistrationPageProps {
@@ -2957,13 +2958,13 @@ export const TeacherRegistrationPage: React.FC<TeacherRegistrationPageProps> = (
           <div style={{ padding: '20px', flex: 1, overflow: 'auto', textAlign: 'center', minHeight: '300px' }}>
             {previewDoc.url.toLowerCase().endsWith('.pdf') ? (
               <iframe
-                src={previewDoc.url}
+                src={resolveBackendUrl(previewDoc.url)}
                 title={previewDoc.title}
                 style={{ width: '100%', height: '500px', border: 'none', borderRadius: '8px' }}
               />
             ) : (
               <img
-                src={previewDoc.url}
+                src={resolveBackendUrl(previewDoc.url)}
                 alt={previewDoc.title}
                 style={{ maxWidth: '100%', maxHeight: '500px', objectFit: 'contain', borderRadius: '8px' }}
               />
@@ -2971,7 +2972,7 @@ export const TeacherRegistrationPage: React.FC<TeacherRegistrationPageProps> = (
           </div>
           <div style={{ padding: '12px 20px', borderTop: '1px solid #E2E8F0', display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
             <a
-              href={previewDoc.url}
+              href={resolveBackendUrl(previewDoc.url)}
               target="_blank"
               rel="noopener noreferrer"
               style={{

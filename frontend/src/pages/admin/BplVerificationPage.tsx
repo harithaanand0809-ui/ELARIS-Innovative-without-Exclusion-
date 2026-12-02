@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import ReactDOM from 'react-dom';
 import { adminService } from '../../services/adminService';
+import { resolveBackendUrl } from '../../services/api';
 import styles from './AdminCommon.module.css';
 
 export const BplVerificationPage: React.FC = () => {
@@ -416,9 +417,11 @@ export const BplVerificationPage: React.FC = () => {
                         style={{ padding: '3px 8px', fontSize: '0.72rem' }}
                         onClick={() =>
                           window.open(
-                            selectedApp.files?.rationCardFront?.fileUrl ||
-                              selectedApp.files?.rationCard?.fileUrl ||
-                              '/uploads/bpl/ration_card_janushree.pdf',
+                            resolveBackendUrl(
+                              selectedApp.files?.rationCardFront?.fileUrl ||
+                                selectedApp.files?.rationCard?.fileUrl ||
+                                '/uploads/bpl/ration_card_janushree.pdf'
+                            ),
                             '_blank'
                           )
                         }
@@ -447,7 +450,7 @@ export const BplVerificationPage: React.FC = () => {
                           className={styles.secondaryBtn}
                           style={{ padding: '3px 8px', fontSize: '0.72rem' }}
                           onClick={() =>
-                            window.open(selectedApp.files.rationCardBack.fileUrl, '_blank')
+                            window.open(resolveBackendUrl(selectedApp.files.rationCardBack.fileUrl), '_blank')
                           }
                         >
                           ↗ View PDF
@@ -475,8 +478,10 @@ export const BplVerificationPage: React.FC = () => {
                         style={{ padding: '3px 8px', fontSize: '0.72rem' }}
                         onClick={() =>
                           window.open(
-                            selectedApp.files?.incomeCert?.fileUrl ||
-                              '/uploads/bpl/income_cert_janushree.pdf',
+                            resolveBackendUrl(
+                              selectedApp.files?.incomeCert?.fileUrl ||
+                                '/uploads/bpl/income_cert_janushree.pdf'
+                            ),
                             '_blank'
                           )
                         }
@@ -505,7 +510,7 @@ export const BplVerificationPage: React.FC = () => {
                           className={styles.secondaryBtn}
                           style={{ padding: '3px 8px', fontSize: '0.72rem' }}
                           onClick={() =>
-                            window.open(selectedApp.files.supportingDocs[0]?.fileUrl, '_blank')
+                            window.open(resolveBackendUrl(selectedApp.files.supportingDocs[0]?.fileUrl), '_blank')
                           }
                         >
                           ↗ View PDF

@@ -1,4 +1,4 @@
-import api from './api';
+import api, { resolveApiUrl } from './api';
 
 export interface ChatMessage {
   messageId: string;
@@ -183,7 +183,7 @@ export const aiService = {
     }
 
     try {
-      const response = await fetch('/api/ai/chat/stream', {
+      const response = await fetch(resolveApiUrl('/api/ai/chat/stream'), {
         method: 'POST',
         headers,
         body,

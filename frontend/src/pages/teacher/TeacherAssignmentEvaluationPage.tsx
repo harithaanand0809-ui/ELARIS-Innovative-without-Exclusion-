@@ -3,6 +3,7 @@ import teacherAssignmentEvaluationService, {
   AssignmentSubmissionItem,
   EvaluationSummary,
 } from '../../services/teacherAssignmentEvaluationService';
+import { resolveBackendUrl } from '../../services/api';
 import styles from './TeacherAssignmentEvaluationPage.module.css';
 
 export const TeacherAssignmentEvaluationPage: React.FC = () => {
@@ -536,7 +537,7 @@ export const TeacherAssignmentEvaluationPage: React.FC = () => {
                       <span>{selectedSubmission.fileName || 'Assignment Submission File'}</span>
                     </div>
                     <a
-                      href={selectedSubmission.fileUrl}
+                      href={resolveBackendUrl(selectedSubmission.fileUrl)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className={styles.btnDownloadAttachment}

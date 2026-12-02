@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import * as pdfjsLib from 'pdfjs-dist';
+import { resolveBackendUrl } from '../../services/api';
 import styles from './PdfPageViewer.module.css';
 
 // Configure the worker from public directory
@@ -57,7 +58,7 @@ export const PdfPageViewer: React.FC<PdfPageViewerProps> = ({
       setLoadError(null);
 
       const loadingTask = pdfjsLib.getDocument({
-        url: pdfUrl,
+        url: resolveBackendUrl(pdfUrl),
         cMapUrl: 'https://unpkg.com/pdfjs-dist@3.10.111/cmaps/',
         cMapPacked: true,
       });

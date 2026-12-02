@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { studentService } from '../../services/studentService';
+import { resolveApiUrl } from '../../services/api';
 import { CertificateViewModal } from '../../components/certificates/CertificateViewModal';
 import styles from './StudentCertificatesPage.module.css';
 
@@ -51,7 +52,7 @@ export const StudentCertificatesPage: React.FC = () => {
 
   const handleDownloadPdf = (cert: any) => {
     const id = cert.certificateNumber || cert.certificateId || cert.id;
-    window.open(`/api/student/certificates/${id}/download`, '_blank');
+    window.open(resolveApiUrl(`/api/student/certificates/${id}/download`), '_blank');
   };
 
   const tabs = [

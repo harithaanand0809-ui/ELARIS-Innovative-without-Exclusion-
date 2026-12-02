@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { ebookService } from '../../services/ebookService';
+import { resolveBackendUrl } from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
 import { EbookItem, LibrarySummaryStats, BookmarkRecord, ReadingNoteRecord } from '../../types';
 import { PdfPageViewer } from '../../components/ebook/PdfPageViewer';
@@ -406,10 +407,7 @@ export const EBooksPage: React.FC = () => {
   // Helper to resolve PDF URL
   const resolvePdfUrl = (book: EbookItem) => {
     const key = book.pdfStorageKey || (book.availabilityType === 'HOSTED_PDF' ? `/uploads/ebooks/pdfs/book-${book.bookId}.pdf` : '');
-    if (!key) return '';
-    if (key.startsWith('http')) return key;
-    const cleanKey = key.startsWith('/') ? key : `/${key}`;
-    return cleanKey;
+    return resolveBackendUrl(key);
   };
 
   const isCurrentPageBookmarked = currentBookmarks.some((b) => b.pageNumber === currentPage);

@@ -7,6 +7,7 @@ import homeworkService, {
   EnrolledClassroom,
   HomeworkSummary,
 } from '../../services/homeworkService';
+import { resolveBackendUrl } from '../../services/api';
 
 export const TeacherHomeworkPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -1507,7 +1508,7 @@ export const TeacherHomeworkPage: React.FC = () => {
                         {reviewModalSubmission.fileUrl && (
                           <>
                             <a
-                              href={reviewModalSubmission.fileUrl}
+                              href={resolveBackendUrl(reviewModalSubmission.fileUrl)}
                               target="_blank"
                               rel="noopener noreferrer"
                               className={`${styles.tableActionBtn} ${styles.btnView}`}
@@ -1515,7 +1516,7 @@ export const TeacherHomeworkPage: React.FC = () => {
                               👁️ Preview File
                             </a>
                             <a
-                              href={reviewModalSubmission.fileUrl}
+                              href={resolveBackendUrl(reviewModalSubmission.fileUrl)}
                               download
                               className={`${styles.tableActionBtn} ${styles.btnPrimary}`}
                             >

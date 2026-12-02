@@ -1,3 +1,5 @@
+import { resolveApiUrl } from './api';
+
 export interface TeacherOption {
   userId: string;
   name: string;
@@ -67,7 +69,7 @@ export const doubtClearingService = {
   // Fetch available teachers for dropdown
   getTeachers: async (): Promise<TeacherOption[]> => {
     try {
-      const res = await fetch('/api/returning-learner/doubts/teachers', {
+      const res = await fetch(resolveApiUrl('/api/returning-learner/doubts/teachers'), {
         headers: getAuthHeaders(),
       });
       const data = await res.json();
@@ -111,7 +113,7 @@ export const doubtClearingService = {
     message: string;
   }): Promise<{ success: boolean; conversation?: DoubtConversation; error?: string }> => {
     try {
-      const res = await fetch('/api/returning-learner/doubts/create', {
+      const res = await fetch(resolveApiUrl('/api/returning-learner/doubts/create'), {
         method: 'POST',
         headers: getAuthHeaders(),
         body: JSON.stringify(payload),
@@ -126,7 +128,7 @@ export const doubtClearingService = {
   // Get current learner's doubt conversations
   getStudentDoubts: async (): Promise<DoubtConversation[]> => {
     try {
-      const res = await fetch('/api/returning-learner/doubts/student', {
+      const res = await fetch(resolveApiUrl('/api/returning-learner/doubts/student'), {
         headers: getAuthHeaders(),
       });
       const data = await res.json();
@@ -143,7 +145,7 @@ export const doubtClearingService = {
   // Get current teacher's received doubts
   getTeacherDoubts: async (): Promise<{ conversations: DoubtConversation[]; unreadCount: number }> => {
     try {
-      const res = await fetch('/api/teacher/doubts/teacher', {
+      const res = await fetch(resolveApiUrl('/api/teacher/doubts/teacher'), {
         headers: getAuthHeaders(),
       });
       const data = await res.json();
@@ -163,7 +165,7 @@ export const doubtClearingService = {
   // Get single doubt conversation by ID
   getDoubtById: async (id: string): Promise<DoubtConversation | null> => {
     try {
-      const res = await fetch(`/api/doubts/${id}`, {
+      const res = await fetch(resolveApiUrl(`/api/doubts/${id}`), {
         headers: getAuthHeaders(),
       });
       const data = await res.json();
@@ -180,7 +182,7 @@ export const doubtClearingService = {
   // Send a reply in the conversation
   sendReply: async (id: string, text: string): Promise<{ success: boolean; conversation?: DoubtConversation; error?: string }> => {
     try {
-      const res = await fetch(`/api/doubts/${id}/reply`, {
+      const res = await fetch(resolveApiUrl(`/api/doubts/${id}/reply`), {
         method: 'POST',
         headers: getAuthHeaders(),
         body: JSON.stringify({ text }),
@@ -195,7 +197,7 @@ export const doubtClearingService = {
   // Mark doubt conversation as resolved
   resolveDoubt: async (id: string): Promise<{ success: boolean; conversation?: DoubtConversation; error?: string }> => {
     try {
-      const res = await fetch(`/api/doubts/${id}/resolve`, {
+      const res = await fetch(resolveApiUrl(`/api/doubts/${id}/resolve`), {
         method: 'POST',
         headers: getAuthHeaders(),
       });

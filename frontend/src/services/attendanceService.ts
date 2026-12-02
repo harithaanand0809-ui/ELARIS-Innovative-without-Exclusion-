@@ -1,4 +1,4 @@
-import api from './api';
+import api, { resolveApiUrl } from './api';
 
 export interface AttendanceSummary {
   totalEligibleClasses: number;
@@ -142,7 +142,7 @@ export const attendanceService = {
     if (token) headers['Authorization'] = `Bearer ${token}`;
     if (studentId) headers['x-student-id'] = studentId;
 
-    const response = await fetch(`/api/student/attendance/report/download?${query}`, {
+    const response = await fetch(resolveApiUrl(`/api/student/attendance/report/download?${query}`), {
       method: 'GET',
       headers,
     });

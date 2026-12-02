@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { studentService } from '../../services/studentService';
+import { resolveApiUrl } from '../../services/api';
 import { CertificateViewModal } from './CertificateViewModal';
 import styles from './CertificateWalletModal.module.css';
 
@@ -64,7 +65,7 @@ export const CertificateWalletModal: React.FC<CertificateWalletModalProps> = ({ 
 
   const handleDownloadPdf = (cert: any) => {
     const id = cert.certificateId || cert.id || cert.certificateNumber;
-    const downloadUrl = `/api/student/certificates/${id}/download`;
+    const downloadUrl = resolveApiUrl(`/api/student/certificates/${id}/download`);
     window.open(downloadUrl, '_blank');
   };
 

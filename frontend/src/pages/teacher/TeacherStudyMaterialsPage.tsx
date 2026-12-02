@@ -3,6 +3,7 @@ import teacherStudyMaterialsService, {
   StudyMaterialItem,
   ClassroomOption,
 } from '../../services/teacherStudyMaterialsService';
+import { resolveBackendUrl } from '../../services/api';
 import styles from './TeacherStudyMaterialsPage.module.css';
 
 const MATERIAL_TYPES = [
@@ -582,7 +583,7 @@ export const TeacherStudyMaterialsPage: React.FC = () => {
                     <td>
                       <div className={styles.actionBtnsWrap}>
                         <a
-                          href={item.fileUrl}
+                          href={resolveBackendUrl(item.fileUrl)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className={`${styles.btnAction} ${styles.btnDownload}`}

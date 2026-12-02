@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { skillDevelopmentService } from '../../services/skillDevelopmentService';
+import { resolveBackendUrl } from '../../services/api';
 import styles from './SkillPortal.module.css';
 
 export const SkillResourcesPage: React.FC = () => {
@@ -360,7 +361,7 @@ export const SkillResourcesPage: React.FC = () => {
                 <strong style={{ color: '#35106F' }}>{m.title}</strong>
                 <div style={{ fontSize: '0.76rem', color: '#64748B' }}>{m.subject} &bull; {m.materialType}</div>
                 {m.fileUrl && (
-                  <a href={m.fileUrl} target="_blank" rel="noopener noreferrer" className={styles.secondaryBtn} style={{ marginTop: '8px' }}>
+                  <a href={resolveBackendUrl(m.fileUrl)} target="_blank" rel="noopener noreferrer" className={styles.secondaryBtn} style={{ marginTop: '8px' }}>
                     Open Document ↗
                   </a>
                 )}

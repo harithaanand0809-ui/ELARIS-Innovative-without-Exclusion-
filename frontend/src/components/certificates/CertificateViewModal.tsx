@@ -1,4 +1,5 @@
 import React from 'react';
+import { resolveApiUrl } from '../../services/api';
 import styles from './CertificateViewModal.module.css';
 
 interface CertificateViewModalProps {
@@ -25,7 +26,7 @@ export const CertificateViewModal: React.FC<CertificateViewModalProps> = ({ cert
 
   const handleDownloadPdf = () => {
     const id = certificate.certificateId || certificate.id || certificate.certificateNumber;
-    window.open(`/api/student/certificates/${id}/download`, '_blank');
+    window.open(resolveApiUrl(`/api/student/certificates/${id}/download`), '_blank');
   };
 
   const handleCopyLink = () => {

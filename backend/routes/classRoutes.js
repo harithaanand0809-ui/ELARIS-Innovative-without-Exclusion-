@@ -3,6 +3,7 @@ const router = express.Router();
 const classController = require('../controllers/classController');
 
 // Public Classes for Students & General Exploration
+router.get('/', classController.getPublicClasses);
 router.get('/public', classController.getPublicClasses);
 router.post('/public', classController.createPublicClass);
 

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { adminService } from '../../services/adminService';
+import { resolveBackendUrl } from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
 import styles from './AdminProfilePage.module.css';
 
@@ -321,7 +322,7 @@ export const AdminProfilePage: React.FC = () => {
             <div className={styles.identityCol}>
               <div className={styles.avatarWrapper}>
                 {profile?.avatar && (profile.avatar.startsWith('http') || profile.avatar.startsWith('/uploads')) ? (
-                  <img src={profile.avatar} alt={profile.name} className={styles.avatarCircle} />
+                  <img src={resolveBackendUrl(profile.avatar)} alt={profile.name} className={styles.avatarCircle} />
                 ) : (
                   <div className={styles.avatarCircle}>{getInitials(profile?.name)}</div>
                 )}

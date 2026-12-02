@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { resolveBackendUrl } from '../../services/api';
 import { TeacherSkillPreferencesCard } from '../../components/teacher/TeacherSkillPreferencesCard';
 import styles from './TeacherProfilePage.module.css';
 
@@ -75,7 +76,7 @@ export const TeacherProfilePage: React.FC = () => {
         <div className={styles.heroLeft}>
           <div className={styles.avatarWrap}>
             {user?.avatar && user.avatar.startsWith('/') ? (
-              <img src={user.avatar} alt={name} className={styles.avatarImg} />
+              <img src={resolveBackendUrl(user.avatar)} alt={name} className={styles.avatarImg} />
             ) : (
               <span>{name.charAt(0)}</span>
             )}

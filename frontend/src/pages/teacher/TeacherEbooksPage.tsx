@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { ebookService } from '../../services/ebookService';
+import { resolveBackendUrl } from '../../services/api';
 import { EbookItem } from '../../types';
 import { PdfPageViewer } from '../../components/ebook/PdfPageViewer';
 import styles from './TeacherEbooksPage.module.css';
@@ -172,9 +173,7 @@ export const TeacherEbooksPage: React.FC = () => {
   // Resolve PDF Key
   const resolvePdfUrl = (book: EbookItem) => {
     const key = book.pdfStorageKey || (book.availabilityType === 'HOSTED_PDF' ? `/uploads/ebooks/pdfs/book-${book.bookId}.pdf` : '');
-    if (!key) return '';
-    if (key.startsWith('http')) return key;
-    return key.startsWith('/') ? key : `/${key}`;
+    return resolveBackendUrl(key);
   };
 
   // Filtered displayed books
