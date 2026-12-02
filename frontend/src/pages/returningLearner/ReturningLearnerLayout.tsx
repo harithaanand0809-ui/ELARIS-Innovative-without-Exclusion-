@@ -127,45 +127,6 @@ export const ReturningLearnerLayout: React.FC = () => {
                 </NavLink>
               </li>
               <li>
-                <button
-                  type="button"
-                  className={styles.navItem}
-                  onClick={() => {
-                    const el = document.getElementById('resume-learning-card');
-                    if (el) el.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                >
-                  <span className={styles.navIcon}>🔄</span>
-                  <span>Resume My Education</span>
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  className={styles.navItem}
-                  onClick={() => {
-                    const el = document.getElementById('opportunities-card');
-                    if (el) el.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                >
-                  <span className={styles.navIcon}>💼</span>
-                  <span>Learning Opportunities</span>
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  className={styles.navItem}
-                  onClick={() => {
-                    const el = document.getElementById('tutor-card');
-                    if (el) el.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                >
-                  <span className={styles.navIcon}>🎓</span>
-                  <span>Tutor Assignment</span>
-                </button>
-              </li>
-              <li>
                 <NavLink
                   to="/returning-learner/tests"
                   className={({ isActive }) => `${styles.navItem} ${isActive ? styles.navItemActive : ''}`}
@@ -227,32 +188,6 @@ export const ReturningLearnerLayout: React.FC = () => {
                   <span className={styles.navIcon}>❓</span>
                   <span>Doubt Clearing</span>
                 </NavLink>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  className={styles.navItem}
-                  onClick={() => {
-                    const el = document.getElementById('progress-card');
-                    if (el) el.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                >
-                  <span className={styles.navIcon}>📊</span>
-                  <span>Education Progress</span>
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  className={styles.navItem}
-                  onClick={() => {
-                    const el = document.getElementById('doubt-card');
-                    if (el) el.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                >
-                  <span className={styles.navIcon}>💬</span>
-                  <span>Help & Support</span>
-                </button>
               </li>
               <li>
                 <button

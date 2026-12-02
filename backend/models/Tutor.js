@@ -26,9 +26,20 @@ const TutorSchema = new mongoose.Schema({
   totalReviews: { type: Number, default: 0 },
   isVerified: { type: Boolean, default: true },
   status: { type: String, enum: ['active', 'suspended', 'inactive'], default: 'active' },
-  freeOrPaid: { type: String, enum: ['free', 'subsidized'], default: 'free' },
+  freeOrPaid: { type: String, enum: ['free', 'subsidized', 'paid'], default: 'free' },
   mode: { type: String, enum: ['online', 'offline', 'both'], default: 'both' },
   avatar: { type: String, default: '/assets/student -icons.png.jpeg' },
+
+  // Technical Skill Teaching Preferences (Skill Development Portal Paid Instruction)
+  offersPublicSkillTutor: { type: Boolean, default: false },
+  offersPrivateSkillTutor: { type: Boolean, default: false },
+  technicalSkillCategories: [{ type: String }],
+  technicalCoursesOffered: [{ type: String }], // stores SkillCourse IDs or course titles
+  publicTeachingFee: { type: Number, default: 0, min: 0 },
+  privateTeachingFee: { type: Number, default: 0, min: 0 },
+  privateSessionDuration: { type: String, default: '60 mins' },
+  publicAvailability: { type: String, default: 'Weekdays 06:00 PM – 08:00 PM' },
+  privateAvailability: { type: String, default: 'Weekends & Evenings by Appointment' },
 
   // Public Tutoring
   offersPublicMentorship: { type: Boolean, default: true },

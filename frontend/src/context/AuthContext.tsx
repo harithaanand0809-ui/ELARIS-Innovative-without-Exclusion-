@@ -275,16 +275,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
-  // 5c. ISL Learner Register
+  // 5c. ISL Learner Register (saves account and lets user sign in on ISL Login page)
   const islLearnerRegister = async (data: any) => {
     setLoading(true);
     try {
-      const res = await api.post<{ success: boolean; message: string; token: string; refreshToken: string; user: any; portalProfile?: any }>(
+      const res = await api.post<{ success: boolean; message: string; user: User; portalProfile?: any }>(
         '/auth/isl/register',
         data
       );
-      const mappedUser = handleAuthSuccess(res.data);
-      return { success: true, message: res.data.message, user: mappedUser, portalProfile: res.data.portalProfile };
+      return {
+        success: true,
+        message: res.data.message,
+        user: res.data.user,
+        portalProfile: res.data.portalProfile,
+      };
     } finally {
       setLoading(false);
     }

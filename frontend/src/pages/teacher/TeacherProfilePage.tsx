@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { TeacherSkillPreferencesCard } from '../../components/teacher/TeacherSkillPreferencesCard';
 import styles from './TeacherProfilePage.module.css';
 
 export const TeacherProfilePage: React.FC = () => {
@@ -235,6 +236,9 @@ export const TeacherProfilePage: React.FC = () => {
         </div>
         <p className={styles.bioText}>{bio}</p>
       </div>
+
+      {/* Skill Development Paid Technical Instruction Preferences */}
+      <TeacherSkillPreferencesCard />
 
       {/* Edit Profile Modal */}
       {isEditModalOpen && (

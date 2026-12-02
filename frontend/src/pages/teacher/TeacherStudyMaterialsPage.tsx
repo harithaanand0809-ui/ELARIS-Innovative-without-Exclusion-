@@ -332,8 +332,8 @@ export const TeacherStudyMaterialsPage: React.FC = () => {
                 onChange={(e) => handleClassroomChange(e.target.value)}
                 required
               >
-                {classrooms.map((cls) => (
-                  <option key={cls.id} value={cls.id}>
+                {classrooms.map((cls, idx) => (
+                  <option key={`${cls.id || (cls as { _id?: string })._id || cls.title}-${idx}`} value={cls.id}>
                     [{cls.type}] {cls.title} ({cls.subject})
                   </option>
                 ))}
@@ -486,8 +486,8 @@ export const TeacherStudyMaterialsPage: React.FC = () => {
               onChange={(e) => setClassroomFilter(e.target.value)}
             >
               <option value="ALL">All Classrooms</option>
-              {classrooms.map((c) => (
-                <option key={c.id} value={c.id}>
+              {classrooms.map((c, idx) => (
+                <option key={`${c.id || (c as { _id?: string })._id || c.title}-${idx}`} value={c.id}>
                   {c.title}
                 </option>
               ))}

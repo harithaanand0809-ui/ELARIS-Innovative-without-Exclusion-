@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { SwitcherBar } from '../../components/layout/SwitcherBar';
 import styles from '../public/PortalAuthCommon.module.css';
@@ -7,14 +7,17 @@ import styles from '../public/PortalAuthCommon.module.css';
 export const IslLoginPage: React.FC = () => {
   const { islLearnerLogin, forgotPassword } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const navState = (location.state as { registrationSuccess?: string; registeredEmail?: string } | null) || null;
 
-  const [identifier, setIdentifier] = useState('isl.scholar@elaris.edu');
-  const [password, setPassword] = useState('password123');
+  const [identifier, setIdentifier] = useState(navState?.registeredEmail || 'isl.scholar@elaris.edu');
+  const [password, setPassword] = useState(navState?.registeredEmail ? '' : 'password123');
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
 
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  const [successMsg] = useState(navState?.registrationSuccess || '');
 
   // Forgot password modal
   const [forgotModalOpen, setForgotModalOpen] = useState(false);
@@ -78,7 +81,7 @@ export const IslLoginPage: React.FC = () => {
           className={styles.heroSection}
           style={{
             background:
-              'linear-gradient(135deg, rgba(6, 78, 59, 0.94) 0%, rgba(13, 148, 136, 0.84) 50%, rgba(18, 3, 36, 0.96) 100%), url("/assets/campus-animation.gif") center/cover no-repeat',
+              'linear-gradient(135deg, rgba(53, 16, 111, 0.94) 0%, rgba(91, 22, 168, 0.86) 50%, rgba(18, 3, 36, 0.96) 100%), url("/assets/campus-animation.gif") center/cover no-repeat',
           }}
         >
           <div className={styles.heroTop}>
@@ -86,7 +89,7 @@ export const IslLoginPage: React.FC = () => {
               <img src="/assets/elaris-logo.png" alt="ELARIS Logo" className={styles.heroLogo} />
               <div className={styles.heroTagline}>Innovation Without Exclusion</div>
             </div>
-            <div className={styles.portalBadge} style={{ background: 'rgba(20, 184, 166, 0.25)', borderColor: '#2DD4BF' }}>
+            <div className={styles.portalBadge} style={{ background: 'rgba(124, 58, 237, 0.28)', borderColor: '#D8B4FE' }}>
               <span>🤟</span>
               <span>ISL Portal &bull; Indian Sign Language</span>
             </div>
@@ -127,18 +130,19 @@ export const IslLoginPage: React.FC = () => {
                 &larr; Back to Portal Selection
               </Link>
               <div className={styles.portalIndicator}>
-                <span className={styles.portalIconBadge} style={{ background: '#CCFBF1', color: '#0D9488' }}>🤟</span>
+                <span className={styles.portalIconBadge} style={{ background: '#F3EEFF', color: '#5B16A8' }}>🤟</span>
                 <span>ISL Portal</span>
               </div>
             </div>
 
             <div className={styles.authHeader}>
-              <h2 className={styles.authTitle} style={{ color: '#0F766E' }}>ISL Portal Sign In</h2>
+              <h2 className={styles.authTitle} style={{ color: '#35106F' }}>ISL Portal Sign In</h2>
               <p className={styles.authSubtitle}>
                 Welcome to your visual sign language learning environment.
               </p>
             </div>
 
+            {successMsg && <div className={styles.successAlert}>{successMsg}</div>}
             {errorMsg && <div className={styles.errorAlert}>{errorMsg}</div>}
 
             <form onSubmit={handleSubmit} className={styles.authForm}>
@@ -172,7 +176,7 @@ export const IslLoginPage: React.FC = () => {
                   <button
                     type="button"
                     className={styles.forgotLink}
-                    style={{ color: '#0D9488' }}
+                    style={{ color: '#5B16A8' }}
                     onClick={() => setForgotModalOpen(true)}
                   >
                     Forgot Password?
@@ -216,14 +220,14 @@ export const IslLoginPage: React.FC = () => {
                 type="submit"
                 className={styles.submitBtn}
                 disabled={loading}
-                style={{ background: 'linear-gradient(135deg, #0D9488 0%, #059669 100%)' }}
+                style={{ background: 'linear-gradient(135deg, #5B16A8 0%, #7C3AED 100%)' }}
               >
                 {loading ? 'Authenticating...' : 'Sign In to ISL Visual Portal →'}
               </button>
 
               <div className={styles.toggleAuthRow}>
                 <span>New to ISL Portal?</span>
-                <Link to="/isl/register" className={styles.toggleAuthBtn} style={{ color: '#0D9488' }}>
+                <Link to="/isl/register" className={styles.toggleAuthBtn} style={{ color: '#5B16A8' }}>
                   Register as an ISL Learner
                 </Link>
               </div>
@@ -283,7 +287,7 @@ export const IslLoginPage: React.FC = () => {
                     padding: '8px 18px',
                     borderRadius: '20px',
                     border: 'none',
-                    background: 'linear-gradient(135deg, #0D9488 0%, #059669 100%)',
+                    background: 'linear-gradient(135deg, #5B16A8 0%, #7C3AED 100%)',
                     color: '#FFF',
                     cursor: 'pointer',
                     fontWeight: 700,

@@ -53,6 +53,8 @@ const governmentEducationRoutes = require('./routes/governmentEducationRoutes');
 const financialAssistanceRoutes = require('./routes/financialAssistanceRoutes');
 const returningLearnerScholarshipRoutes = require('./routes/returningLearnerScholarshipRoutes');
 const doubtClearingRoutes = require('./routes/doubtClearingRoutes');
+const islAssistRoutes = require('./routes/islAssistRoutes');
+const skillDevelopmentRoutes = require('./routes/skillDevelopmentRoutes');
 const classController = require('./controllers/classController');
 
 const app = express();
@@ -64,8 +66,8 @@ const BASE_DIR = path.resolve(__dirname, '..');
 
 // Middlewares
 app.use(cors());
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json({ limit: '5mb' }));
+app.use(express.urlencoded({ extended: true, limit: '5mb' }));
 
 // Connect to MongoDB and seed default records
 connectDB().then(() => {
@@ -213,6 +215,14 @@ app.use('/api/teacher/doubts', doubtClearingRoutes);
 app.use('/api/v1/teacher/doubts', doubtClearingRoutes);
 app.use('/api/doubts', doubtClearingRoutes);
 
+// ISL Assist Dictionary (Read-only separate isl_assist MongoDB connection)
+app.use('/api/isl-assist', islAssistRoutes);
+app.use('/api/v1/isl-assist', islAssistRoutes);
+
+// Skill Development Learner & Teacher Paid Skill Instruction Routes
+app.use('/api/skill-development', skillDevelopmentRoutes);
+app.use('/api/v1/skill-development', skillDevelopmentRoutes);
+
 // Direct /api/public-classroom compatibility aliases
 app.get('/api/public-classroom', classController.getPublicClassroom);
 app.post('/api/public-classroom/meet-url', classController.updateMeetUrl);
@@ -224,6 +234,14 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 app.use('/uploads', express.static(path.join(BASE_DIR, 'uploads')));
 app.use(express.static(FRONTEND_DIST));
 app.use(express.static(BASE_DIR));
+
+// Return structured JSON 404 for unknown API endpoints instead of SPA HTML
+app.use('/api', (req, res) => {
+  res.status(404).json({
+    success: false,
+    error: `API endpoint not found: ${req.method} ${req.originalUrl}`,
+  });
+});
 
 // React SPA Catch-all Route
 app.use((req, res) => {

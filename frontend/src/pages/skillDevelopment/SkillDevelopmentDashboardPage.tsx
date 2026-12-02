@@ -1,255 +1,357 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext';
-import styles from '../public/DedicatedDashboardCommon.module.css';
+import { skillDevelopmentService } from '../../services/skillDevelopmentService';
+import styles from './SkillPortal.module.css';
+
+interface SummaryProgress {
+  overallProgress: number;
+  completedCourses: number;
+  earnedCertifications: number;
+  coursesInProgress: number;
+  enrolledCourses: number;
+  assessmentsCompleted: number;
+  jobApplications: number;
+}
+
+const TIME_FILTERS = [
+  { key: 'month', label: 'This Month' },
+  { key: '3months', label: 'Last 3 Months' },
+  { key: 'year', label: 'This Year' },
+  { key: 'all', label: 'All Time' },
+];
+
+const SKILL_GOALS = [
+  {
+    id: 'Learn Skills',
+    icon: '🛠️',
+    desc: 'Explore curated skill tracks and continue enrolled lessons.',
+    route: '/skill-development/skill-courses',
+    secondaryRoute: '/skill-development/my-learning',
+    secondaryLabel: 'Go to My Learning',
+  },
+  {
+    id: 'Get Certified',
+    icon: '🏅',
+    desc: 'Practise topic assessments and earn verified skill certificates.',
+    route: '/skill-development/practice',
+    secondaryRoute: '/skill-development/certifications',
+    secondaryLabel: 'View Certifications',
+  },
+  {
+    id: 'Find a Job',
+    icon: '💼',
+    desc: 'Discover jobs, internships & apprenticeships and track applications.',
+    route: '/skill-development/jobs',
+    secondaryRoute: '/skill-development/career-guidance',
+    secondaryLabel: 'Open Career Guidance',
+  },
+  {
+    id: 'Upgrade Skills',
+    icon: '🚀',
+    desc: 'Advance into intermediate/advanced technical tracks & assessments.',
+    route: '/skill-development/upgrade-skills',
+    secondaryRoute: '/skill-development/practice',
+    secondaryLabel: 'Open Skill Assessments',
+  },
+];
 
 export const SkillDevelopmentDashboardPage: React.FC = () => {
-  const { user, logout } = useAuth();
   const navigate = useNavigate();
 
-  const handleLogout = () => {
-    logout();
-    navigate('/skill-development/login');
+  const [period, setPeriod] = useState('all');
+  const [selectedGoal, setSelectedGoal] = useState('');
+  const [savingGoal, setSavingGoal] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [progress, setProgress] = useState<SummaryProgress>({
+    overallProgress: 0,
+    completedCourses: 0,
+    earnedCertifications: 0,
+    coursesInProgress: 0,
+    enrolledCourses: 0,
+    assessmentsCompleted: 0,
+    jobApplications: 0,
+  });
+
+  const loadSummary = async (selectedPeriod: string) => {
+    setLoading(true);
+    setError('');
+    try {
+      const data = await skillDevelopmentService.getDashboardSummary(selectedPeriod);
+      if (data.progress) setProgress(data.progress);
+      if (data.selectedSkillGoal !== undefined) setSelectedGoal(data.selectedSkillGoal || '');
+    } catch (err: any) {
+      setError(err?.response?.data?.error || 'Could not load your learning records.');
+    } finally {
+      setLoading(false);
+    }
   };
 
+  useEffect(() => {
+    loadSummary(period);
+  }, [period]);
+
+  const handleGoalSelect = async (goalId: string) => {
+    if (savingGoal) return;
+    setSavingGoal(true);
+    try {
+      const res = await skillDevelopmentService.updateSkillGoal(goalId);
+      setSelectedGoal(res.selectedSkillGoal || goalId);
+    } catch {
+      // keep previous state on error
+    } finally {
+      setSavingGoal(false);
+    }
+  };
+
+  const activeGoalObj = SKILL_GOALS.find((g) => g.id === selectedGoal);
+
   return (
-    <div className={styles.dashboardWrapper}>
-      {/* TOP NAVIGATION BAR */}
-      <header className={styles.topNavBar}>
-        <div className={styles.navBrandArea}>
-          <img src="/assets/elaris-logo.png" alt="ELARIS Logo" className={styles.navLogo} />
-          <div
-            className={styles.portalTitlePill}
-            style={{ background: '#EDE9FE', color: '#4318FF', border: '1px solid #C7D2FE' }}
-          >
-            <span>⚡</span>
-            <span>Skill Development Portal</span>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+      {/* A. WELCOME BANNER */}
+      <section className={styles.heroBanner}>
+        <div>
+          <span className={styles.accentPill}>Explore Skills &rarr; Learn &rarr; Practise &rarr; Get Certified &rarr; Find Employment</span>
+          <h2 className={styles.heroTitle}>
+            Welcome, <span>Skill Learner!</span>
+          </h2>
+          <p className={styles.heroSubtitle}>
+            Build industry-ready skills, earn certifications and unlock better career opportunities.
+          </p>
+        </div>
+        <img
+          src="/assets/3rd dashboard elaris.png.jpeg"
+          alt="Skill Development Learning Journey"
+          style={{
+            width: '210px',
+            height: '115px',
+            objectFit: 'cover',
+            borderRadius: '14px',
+            border: '2px solid #FDBA74',
+            boxShadow: '0 6px 16px rgba(91, 22, 168, 0.14)',
+          }}
+        />
+      </section>
+
+      {error && <div className={styles.alertError}>{error}</div>}
+
+      {/* B. MY PROGRESS WITH TIME FILTER */}
+      <section className={styles.card}>
+        <div className={styles.sectionHeader}>
+          <div>
+            <h3 className={styles.sectionTitle}>My Progress</h3>
+            <p className={styles.sectionSub}>Calculated live from your enrolled courses, assessments, and issued certificates.</p>
+          </div>
+          <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+            {TIME_FILTERS.map((tf) => (
+              <button
+                key={tf.key}
+                type="button"
+                className={`${styles.filterPill} ${period === tf.key ? styles.filterPillActive : ''}`}
+                onClick={() => setPeriod(tf.key)}
+              >
+                {tf.label}
+              </button>
+            ))}
           </div>
         </div>
 
-        <div className={styles.navUserArea}>
-          <div className={styles.userInfoBox}>
-            <span className={styles.userName}>{user?.name || 'Skill Practitioner'}</span>
-            <span className={styles.userRoleBadge}>
-              ID: {user?.studentId || user?.portalLearnerId || 'SD-2026-ACTIVE'} &bull; Skill Learner
-            </span>
-          </div>
-          <button type="button" className={styles.logoutBtn} onClick={handleLogout}>
-            Sign Out
+        <div className={styles.grid4}>
+          <button type="button" className={styles.statTile} onClick={() => navigate('/skill-development/my-learning')}>
+            <span className={styles.statVal}>{loading ? '...' : `${progress.overallProgress}%`}</span>
+            <span className={styles.statLbl}>Overall Learning Progress</span>
+          </button>
+          <button type="button" className={styles.statTile} onClick={() => navigate('/skill-development/my-learning')}>
+            <span className={styles.statVal}>{loading ? '...' : progress.completedCourses}</span>
+            <span className={styles.statLbl}>Completed Courses</span>
+          </button>
+          <button type="button" className={styles.statTile} onClick={() => navigate('/skill-development/certifications')}>
+            <span className={styles.statVal}>{loading ? '...' : progress.earnedCertifications}</span>
+            <span className={styles.statLbl}>Earned Certifications</span>
+          </button>
+          <button type="button" className={styles.statTile} onClick={() => navigate('/skill-development/my-learning')}>
+            <span className={styles.statVal}>{loading ? '...' : progress.coursesInProgress}</span>
+            <span className={styles.statLbl}>Courses in Progress</span>
           </button>
         </div>
-      </header>
+      </section>
 
-      {/* MAIN DASHBOARD CONTENT */}
-      <main className={styles.mainContent}>
-        {/* WELCOME BANNER */}
-        <section
-          className={styles.welcomeBanner}
-          style={{
-            background: 'linear-gradient(135deg, #1E1B4B 0%, #312E81 50%, #1D4ED8 100%)',
-          }}
-        >
-          <div className={styles.bannerText}>
-            <div className={styles.bannerBadge} style={{ background: 'rgba(99, 102, 241, 0.25)', borderColor: '#818CF8' }}>
-              <span>🚀</span>
-              <span>Practical Skill Tracks Active</span>
-            </div>
-            <h1 className={styles.bannerTitle}>Welcome to Skill Hub, {user?.name || 'Learner'}!</h1>
-            <p className={styles.bannerSubtitle}>
-              Accelerate your industry readiness. Dive into interactive project labs, test your code and design implementations, and build an employer-verified credentials portfolio.
-            </p>
+      {/* C. MY SKILL PATH (4 SELECTABLE GOALS) */}
+      <section className={styles.card}>
+        <div className={styles.sectionHeader}>
+          <div>
+            <h3 className={styles.sectionTitle}>My Skill Path</h3>
+            <p className={styles.sectionSub}>Choose your goal and discover the right learning path.</p>
           </div>
-          <div className={styles.bannerVisual}>⚡</div>
-        </section>
-
-        {/* STATS OVERVIEW */}
-        <section className={styles.statsRow}>
-          <div className={styles.statCard}>
-            <div className={styles.statIconBox} style={{ background: '#EDE9FE', color: '#4318FF' }}>
-              💻
-            </div>
-            <div>
-              <div className={styles.statValue}>4 Tracks</div>
-              <div className={styles.statLabel}>Enrolled Bootcamps</div>
-            </div>
-          </div>
-
-          <div className={styles.statCard}>
-            <div className={styles.statIconBox} style={{ background: '#ECFDF5', color: '#059669' }}>
-              🛠️
-            </div>
-            <div>
-              <div className={styles.statValue}>7 Labs</div>
-              <div className={styles.statLabel}>Completed Practical Labs</div>
-            </div>
-          </div>
-
-          <div className={styles.statCard}>
-            <div className={styles.statIconBox} style={{ background: '#EFF6FF', color: '#2563EB' }}>
-              📜
-            </div>
-            <div>
-              <div className={styles.statValue}>2 Badges</div>
-              <div className={styles.statLabel}>Verified Micro-Credentials</div>
-            </div>
-          </div>
-
-          <div className={styles.statCard}>
-            <div className={styles.statIconBox} style={{ background: '#FFFBEB', color: '#D97706' }}>
-              💼
-            </div>
-            <div>
-              <div className={styles.statValue}>88%</div>
-              <div className={styles.statLabel}>Job Readiness Score</div>
-            </div>
-          </div>
-        </section>
-
-        {/* TWO COLUMN GRID */}
-        <div className={styles.gridTwoSection}>
-          {/* LEFT: Active Skill Bootcamps */}
-          <div className={styles.contentCard}>
-            <div className={styles.cardHeaderRow}>
-              <h2 className={styles.cardTitle}>
-                <span>🛠️</span>
-                <span>Active Practical Skill Bootcamps</span>
-              </h2>
-              <span className={styles.cardActionLink} style={{ color: '#4318FF' }}>Explore All Tracks &rarr;</span>
-            </div>
-
-            <div className={styles.itemList}>
-              <div className={styles.interactiveItem}>
-                <div className={styles.itemLeft}>
-                  <span className={styles.itemIcon}>🌐</span>
-                  <div>
-                    <h3 className={styles.itemTitle}>Modern Web & Full-Stack Cloud Engineering</h3>
-                    <p className={styles.itemDesc}>Module: REST APIs & MongoDB Integrations &bull; 80% Completed</p>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  className={styles.itemActionBtn}
-                  style={{ background: '#4318FF', color: '#FFF' }}
-                >
-                  Launch Lab
-                </button>
-              </div>
-
-              <div className={styles.interactiveItem}>
-                <div className={styles.itemLeft}>
-                  <span className={styles.itemIcon}>📊</span>
-                  <div>
-                    <h3 className={styles.itemTitle}>Data Analysis & Applied Machine Learning</h3>
-                    <p className={styles.itemDesc}>Module: Python Pandas & Data Wrangling &bull; 45% Completed</p>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  className={styles.itemActionBtn}
-                  style={{ background: '#EDE9FE', color: '#4318FF', border: '1px solid #C7D2FE' }}
-                >
-                  Continue Lab
-                </button>
-              </div>
-
-              <div className={styles.interactiveItem}>
-                <div className={styles.itemLeft}>
-                  <span className={styles.itemIcon}>💼</span>
-                  <div>
-                    <h3 className={styles.itemTitle}>Workplace Communication & Tech Interview Prep</h3>
-                    <p className={styles.itemDesc}>Mock Technical Rounds & Live Peer Pitch Sessions</p>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  className={styles.itemActionBtn}
-                  style={{ background: '#F1F5F9', color: '#475569' }}
-                >
-                  View Schedule
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* RIGHT: Portfolio & Industry Mentors */}
-          <div className={styles.contentCard}>
-            <div className={styles.cardHeaderRow}>
-              <h2 className={styles.cardTitle}>
-                <span>📁</span>
-                <span>Verified Project Portfolio</span>
-              </h2>
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-              <div style={{ background: '#F5F3FF', border: '1px solid #DDD6FE', borderRadius: '12px', padding: '14px' }}>
-                <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#4318FF' }}>
-                  ⭐ Live Capstone: Cloud Inventory API
-                </div>
-                <div style={{ fontSize: '0.78rem', color: '#64748B', marginTop: '4px', lineHeight: 1.4 }}>
-                  Verified by Senior Tech Architect. Meets industry production code security benchmarks.
-                </div>
-                <div style={{ display: 'flex', gap: '8px', marginTop: '10px' }}>
-                  <button
-                    type="button"
-                    style={{
-                      padding: '5px 12px',
-                      borderRadius: '16px',
-                      border: 'none',
-                      background: '#4318FF',
-                      color: '#FFF',
-                      fontSize: '0.74rem',
-                      fontWeight: 700,
-                      cursor: 'pointer',
-                    }}
-                  >
-                    View Project
-                  </button>
-                  <button
-                    type="button"
-                    style={{
-                      padding: '5px 12px',
-                      borderRadius: '16px',
-                      border: '1px solid #CBD5E1',
-                      background: '#FFF',
-                      color: '#475569',
-                      fontSize: '0.74rem',
-                      fontWeight: 700,
-                      cursor: 'pointer',
-                    }}
-                  >
-                    Share Credential
-                  </button>
-                </div>
-              </div>
-
-              <div style={{ background: '#F0FDF4', border: '1px solid #BBF7D0', borderRadius: '12px', padding: '14px' }}>
-                <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#166534' }}>
-                  🎯 Apprenticeship Placement Match
-                </div>
-                <div style={{ fontSize: '0.78rem', color: '#64748B', marginTop: '4px', lineHeight: 1.4 }}>
-                  3 hiring partners have opened applications matching your verified Digital Skills credentials.
-                </div>
-                <button
-                  type="button"
-                  style={{
-                    marginTop: '10px',
-                    padding: '6px 14px',
-                    borderRadius: '20px',
-                    border: '1px solid #86EFAC',
-                    background: '#FFF',
-                    color: '#166534',
-                    fontSize: '0.78rem',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                  }}
-                >
-                  View Matching Openings
-                </button>
-              </div>
-            </div>
-          </div>
+          {selectedGoal && (
+            <span className={styles.badgeOrange}>Selected Goal: {selectedGoal}</span>
+          )}
         </div>
-      </main>
+
+        <div className={styles.grid4}>
+          {SKILL_GOALS.map((g) => {
+            const isSelected = selectedGoal === g.id;
+            return (
+              <button
+                key={g.id}
+                type="button"
+                className={`${styles.goalCard} ${isSelected ? styles.goalCardActive : ''}`}
+                onClick={() => handleGoalSelect(g.id)}
+                disabled={savingGoal}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <span style={{ fontSize: '1.25rem' }}>{g.icon}</span>
+                  {isSelected && <span className={styles.badgeOrange}>Active</span>}
+                </div>
+                <strong style={{ fontSize: '0.92rem', color: '#35106F' }}>{g.id}</strong>
+                <span style={{ fontSize: '0.76rem', color: '#475569', lineHeight: 1.4 }}>{g.desc}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {activeGoalObj && (
+          <div style={{ marginTop: '12px', display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
+            <button type="button" className={styles.primaryBtn} onClick={() => navigate(activeGoalObj.route)}>
+              Open Recommended Path &rarr;
+            </button>
+            <button type="button" className={styles.secondaryBtn} onClick={() => navigate(activeGoalObj.secondaryRoute)}>
+              {activeGoalObj.secondaryLabel}
+            </button>
+          </div>
+        )}
+      </section>
+
+      {/* D. LEARNING SUMMARY CARDS (4 CARDS) */}
+      <section className={styles.grid4}>
+        <button type="button" className={styles.card} style={{ textAlign: 'left', cursor: 'pointer' }} onClick={() => navigate('/skill-development/my-learning')}>
+          <div style={{ fontSize: '1.3rem' }}>📚</div>
+          <div style={{ fontWeight: 800, color: '#35106F', marginTop: '4px' }}>My Learning</div>
+          <div style={{ fontSize: '1.35rem', fontWeight: 900, color: '#EA580C', marginTop: '4px' }}>{progress.enrolledCourses}</div>
+          <div style={{ fontSize: '0.76rem', color: '#64748B' }}>Enrolled courses</div>
+        </button>
+
+        <button type="button" className={styles.card} style={{ textAlign: 'left', cursor: 'pointer' }} onClick={() => navigate('/skill-development/my-learning')}>
+          <div style={{ fontSize: '1.3rem' }}>📈</div>
+          <div style={{ fontWeight: 800, color: '#35106F', marginTop: '4px' }}>Learning Progress</div>
+          <div style={{ fontSize: '1.35rem', fontWeight: 900, color: '#5B16A8', marginTop: '4px' }}>{progress.overallProgress}%</div>
+          <div style={{ fontSize: '0.76rem', color: '#64748B' }}>Actual completion rate</div>
+        </button>
+
+        <button type="button" className={styles.card} style={{ textAlign: 'left', cursor: 'pointer' }} onClick={() => navigate('/skill-development/certifications')}>
+          <div style={{ fontSize: '1.3rem' }}>🎓</div>
+          <div style={{ fontWeight: 800, color: '#35106F', marginTop: '4px' }}>Certifications</div>
+          <div style={{ fontSize: '1.35rem', fontWeight: 900, color: '#5B16A8', marginTop: '4px' }}>{progress.earnedCertifications}</div>
+          <div style={{ fontSize: '0.76rem', color: '#64748B' }}>Earned verified certificates</div>
+        </button>
+
+        <button type="button" className={styles.card} style={{ textAlign: 'left', cursor: 'pointer' }} onClick={() => navigate('/skill-development/jobs')}>
+          <div style={{ fontSize: '1.3rem' }}>📝</div>
+          <div style={{ fontWeight: 800, color: '#35106F', marginTop: '4px' }}>Job Applications</div>
+          <div style={{ fontSize: '1.35rem', fontWeight: 900, color: '#EA580C', marginTop: '4px' }}>{progress.jobApplications}</div>
+          <div style={{ fontSize: '0.76rem', color: '#64748B' }}>Submitted / tracked applications</div>
+        </button>
+      </section>
+
+      {/* E. FOUR MAIN DASHBOARD PANELS */}
+      <div className={styles.grid2}>
+        <section className={styles.card}>
+          <div className={styles.sectionHeader}>
+            <h3 className={styles.sectionTitle}>🛠️ Skill Courses</h3>
+            <button type="button" className={styles.secondaryBtn} onClick={() => navigate('/skill-development/skill-courses')}>
+              Browse All &rarr;
+            </button>
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            {['Technical Skills', 'Digital & AI Skills', 'Vocational Skills', 'Soft Skills'].map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                className={styles.panelItemBtn}
+                onClick={() => navigate(`/skill-development/skill-courses?category=${encodeURIComponent(cat)}`)}
+              >
+                <span>{cat}</span>
+                <span>&rarr;</span>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <section className={styles.card}>
+          <div className={styles.sectionHeader}>
+            <h3 className={styles.sectionTitle}>🇮🇳 Government &amp; NSDC Schemes</h3>
+            <button type="button" className={styles.secondaryBtn} onClick={() => navigate('/skill-development/schemes')}>
+              All Schemes &rarr;
+            </button>
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            {['NSDC Training Programmes', 'PMKVY / Skill India', 'DDU-GKY', 'NAPS Apprenticeship'].map((schemeCat) => (
+              <button
+                key={schemeCat}
+                type="button"
+                className={styles.panelItemBtn}
+                onClick={() => navigate(`/skill-development/schemes?category=${encodeURIComponent(schemeCat)}`)}
+              >
+                <span>{schemeCat}</span>
+                <span>&rarr;</span>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <section className={styles.card}>
+          <div className={styles.sectionHeader}>
+            <h3 className={styles.sectionTitle}>💼 Jobs &amp; Internships</h3>
+            <button type="button" className={styles.secondaryBtn} onClick={() => navigate('/skill-development/jobs')}>
+              View Opportunities &rarr;
+            </button>
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            {[
+              { label: 'Job Opportunities', type: 'Full-Time Job' },
+              { label: 'Internship Opportunities', type: 'Internship' },
+              { label: 'Apprenticeships', type: 'Apprenticeship' },
+              { label: 'Placement Support', type: 'Placement Support' },
+            ].map((item) => (
+              <button
+                key={item.label}
+                type="button"
+                className={styles.panelItemBtn}
+                onClick={() => navigate(`/skill-development/jobs?type=${encodeURIComponent(item.type)}`)}
+              >
+                <span>{item.label}</span>
+                <span>&rarr;</span>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <section className={styles.card}>
+          <div className={styles.sectionHeader}>
+            <h3 className={styles.sectionTitle}>🧰 Resources &amp; Tools</h3>
+            <button type="button" className={styles.secondaryBtn} onClick={() => navigate('/skill-development/resources')}>
+              Open Hub &rarr;
+            </button>
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            {[
+              { label: 'E-Library', tab: 'elibrary' },
+              { label: 'Learning Resources', tab: 'resources' },
+              { label: 'Learning Tools', tab: 'tools' },
+            ].map((item) => (
+              <button
+                key={item.tab}
+                type="button"
+                className={styles.panelItemBtn}
+                onClick={() => navigate(`/skill-development/resources?tab=${item.tab}`)}
+              >
+                <span>{item.label}</span>
+                <span>&rarr;</span>
+              </button>
+            ))}
+          </div>
+        </section>
+      </div>
     </div>
   );
 };

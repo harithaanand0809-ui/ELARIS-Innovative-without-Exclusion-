@@ -272,7 +272,11 @@ exports.downloadCertificatePdf = async (req, res) => {
         requestingUser.portalLearnerId,
         req.headers['x-student-id']
       ].filter(Boolean));
-      if (!allowedIds.has(cert.studentId)) {
+      const emailMatches =
+        requestingUser.email &&
+        cert.studentEmail &&
+        requestingUser.email.toLowerCase() === cert.studentEmail.toLowerCase();
+      if (!allowedIds.has(cert.studentId) && !emailMatches) {
         return res.status(403).json({ error: 'Unauthorized: You may only download certificates issued directly to your account.' });
       }
     }
@@ -1047,12 +1051,14 @@ exports.teacherIssueCertificate = async (req, res) => {
       });
     }
 
-    // 2. Locate Student
+    // 2. Locate Student (supports userId, id, studentId, portalLearnerId, or email)
     const studentUser = await User.findOne({
       $or: [
         { userId: studentId },
         { id: studentId },
-        { studentId: studentId }
+        { studentId: studentId },
+        { portalLearnerId: studentId },
+        { email: String(studentId).toLowerCase() }
       ]
     });
 
@@ -1175,12 +1181,20 @@ exports.teacherIssueCertificate = async (req, res) => {
     // 8. Save authoritative MongoDB record
     const createdCert = await Certificate.create(certData);
 
-    // 9. Send notification to student
+    // 9. Send portal-appropriate notification to learner
+    const certRouteByRole =
+      studentUser.role === 'skill_learner'
+        ? '/skill-development/certifications'
+        : studentUser.role === 'returning_learner'
+        ? '/returning-learner/certificates'
+        : studentUser.role === 'isl_student'
+        ? '/isl/dashboard'
+        : '/student/certificates';
     await sendNotification(
       actualStudentId,
       '🎓 Official Digital Certificate Awarded!',
-      `Congratulations! You have been awarded "${certTitle}" (${certNum}) by ${teacher.name}. Your verifiable credential is now active in your E-Certificates Wallet.`,
-      `/student/certificates`
+      `Congratulations! You have been awarded "${certTitle}" (${certNum}) by ${teacher.name}. Your verifiable credential is now active in your Certifications wallet.`,
+      certRouteByRole
     );
 
     // 10. Audit Log

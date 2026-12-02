@@ -101,6 +101,7 @@ const BookSchema = new mongoose.Schema({
     enum: ['Core Engineering', 'Textbook', 'Reference', 'Lab Manual', 'Lecture Notes', 'Competitive Exam', 'General', 'Ethics', 'School Education', 'Professional'],
     default: 'Core Engineering',
   },
+  skillCategory: { type: String, default: '', index: true },
 
   accessType: {
     type: String,

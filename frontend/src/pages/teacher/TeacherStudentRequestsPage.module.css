@@ -120,11 +120,10 @@
 /* TWO MAIN TABS */
 .mainTabsContainer {
   display: flex;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
   border-bottom: 2px solid #E2E8F0;
   margin-bottom: 24px;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;

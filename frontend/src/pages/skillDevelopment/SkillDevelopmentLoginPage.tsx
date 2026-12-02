@@ -78,63 +78,84 @@ export const SkillDevelopmentLoginPage: React.FC = () => {
           className={styles.heroSection}
           style={{
             background:
-              'linear-gradient(135deg, rgba(30, 27, 75, 0.94) 0%, rgba(67, 24, 255, 0.82) 50%, rgba(15, 23, 42, 0.96) 100%), url("/assets/campus-animation.gif") center/cover no-repeat',
+              'linear-gradient(135deg, rgba(53, 16, 111, 0.94) 0%, rgba(91, 22, 168, 0.88) 58%, rgba(234, 88, 12, 0.28) 100%), linear-gradient(180deg, rgba(18, 3, 36, 0.55) 0%, rgba(53, 16, 111, 0.92) 100%), url("/assets/campus-animation.gif") center/cover no-repeat',
           }}
         >
           <div className={styles.heroTop}>
             <div className={styles.brandBadge}>
-              <img src="/assets/elaris-logo.png" alt="ELARIS Logo" className={styles.heroLogo} />
-              <div className={styles.heroTagline}>Innovation Without Exclusion</div>
+              <div style={{ background: 'rgba(255, 255, 255, 0.95)', padding: '6px 12px', borderRadius: '12px', display: 'flex', alignItems: 'center', boxShadow: '0 4px 12px rgba(18, 3, 36, 0.22)' }}>
+                <img src="/assets/elaris-logo.png" alt="ELARIS Logo" className={styles.heroLogo} style={{ filter: 'none' }} />
+              </div>
+              <div className={styles.heroTagline} style={{ color: '#FED7AA' }}>Innovation Without Exclusion</div>
             </div>
-            <div className={styles.portalBadge}>
+            <div
+              className={styles.portalBadge}
+              style={{
+                background: 'linear-gradient(135deg, rgba(91, 22, 168, 0.85) 0%, rgba(124, 24, 212, 0.85) 100%)',
+                border: '1px solid #FB923C',
+                color: '#FFFFFF',
+              }}
+            >
               <span>⚡</span>
               <span>Skill Development Portal</span>
             </div>
           </div>
 
           <div className={styles.heroContent}>
-            <h1 className={styles.heroMainTitle}>Master Industry Skills.<br />Build Practical Careers.</h1>
-            <p className={styles.heroSubtitle}>
+            <h1 className={styles.heroMainTitle} style={{ color: '#FFFFFF' }}>
+              Master Industry Skills.<br />
+              <span style={{ color: '#FED7AA' }}>Build Practical Careers.</span>
+            </h1>
+            <p className={styles.heroSubtitle} style={{ color: '#F3EEFF' }}>
               Empowering youth, career switchers, and ambitious learners with hands-on technical certifications, digital competencies, vocational masterclasses, and portfolio projects.
             </p>
 
             <div className={styles.heroFeaturesList}>
-              <div className={styles.heroFeatureItem}>
-                <span className={styles.featureIcon}>💻</span>
+              <div
+                className={styles.heroFeatureItem}
+                style={{ background: 'rgba(243, 238, 255, 0.95)', border: '1px solid #D8B4FE', color: '#1E1B4B' }}
+              >
+                <span className={styles.featureIcon} style={{ background: '#EDE9FE', color: '#5B16A8', padding: '6px 9px', borderRadius: '10px', border: '1px solid #DDD6FE' }}>💻</span>
                 <span>Job-ready digital skills: Cloud, Web, AI, Data & Design</span>
               </div>
-              <div className={styles.heroFeatureItem}>
-                <span className={styles.featureIcon}>🛠️</span>
+              <div
+                className={styles.heroFeatureItem}
+                style={{ background: 'rgba(243, 238, 255, 0.95)', border: '1px solid #D8B4FE', color: '#1E1B4B' }}
+              >
+                <span className={styles.featureIcon} style={{ background: '#FFF7ED', color: '#EA580C', padding: '6px 9px', borderRadius: '10px', border: '1px solid #FDBA74' }}>🛠️</span>
                 <span>Hands-on vocational labs with industry mentor code reviews</span>
               </div>
-              <div className={styles.heroFeatureItem}>
-                <span className={styles.featureIcon}>📜</span>
+              <div
+                className={styles.heroFeatureItem}
+                style={{ background: 'rgba(243, 238, 255, 0.95)', border: '1px solid #D8B4FE', color: '#1E1B4B' }}
+              >
+                <span className={styles.featureIcon} style={{ background: '#EDE9FE', color: '#5B16A8', padding: '6px 9px', borderRadius: '10px', border: '1px solid #DDD6FE' }}>📜</span>
                 <span>Recognized micro-credentials & verified digital project portfolios</span>
               </div>
             </div>
           </div>
 
-          <div className={styles.heroFooterNote}>
+          <div className={styles.heroFooterNote} style={{ color: '#EDE9FE' }}>
             ELARIS Practical Skills & Vocational Acceleration Hub
           </div>
         </div>
 
         {/* RIGHT AUTH CARD */}
-        <div className={styles.authPanelSection}>
-          <div className={styles.authCard}>
+        <div className={styles.authPanelSection} style={{ background: '#FAF8FF' }}>
+          <div className={styles.authCard} style={{ background: '#FFFFFF', borderColor: '#E9D5FF', boxShadow: '0 12px 32px rgba(91, 22, 168, 0.1)' }}>
             <div className={styles.authTopBar}>
               <Link to="/login" className={styles.backLink}>
                 &larr; Back to Portal Selection
               </Link>
-              <div className={styles.portalIndicator}>
-                <span className={styles.portalIconBadge} style={{ background: '#EDE9FE', color: '#4318FF' }}>⚡</span>
+              <div className={styles.portalIndicator} style={{ color: '#35106F' }}>
+                <span className={styles.portalIconBadge} style={{ background: '#F3EEFF', color: '#5B16A8', border: '1px solid #FDBA74' }}>⚡</span>
                 <span>Skill Development</span>
               </div>
             </div>
 
             <div className={styles.authHeader}>
-              <h2 className={styles.authTitle}>Skill Development Sign In</h2>
-              <p className={styles.authSubtitle}>
+              <h2 className={styles.authTitle} style={{ color: '#35106F' }}>Skill Development Sign In</h2>
+              <p className={styles.authSubtitle} style={{ color: '#334155' }}>
                 Access your interactive skill bootcamps, practical labs, and project certifications.
               </p>
             </div>
@@ -143,12 +164,12 @@ export const SkillDevelopmentLoginPage: React.FC = () => {
 
             <form onSubmit={handleSubmit} className={styles.authForm}>
               <div className={styles.formGroup}>
-                <label className={styles.formLabel}>
+                <label className={styles.formLabel} style={{ color: '#1E1B4B' }}>
                   <span>Email Address or Mobile Number</span>
-                  <span className={styles.requiredMark}>*</span>
+                  <span className={styles.requiredMark} style={{ color: '#EA580C' }}>*</span>
                 </label>
                 <div className={styles.inputWrap}>
-                  <svg className={styles.inputIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <svg className={styles.inputIcon} style={{ color: '#7C18D4' }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
                     <polyline points="22,6 12,13 2,6"/>
                   </svg>
@@ -156,6 +177,7 @@ export const SkillDevelopmentLoginPage: React.FC = () => {
                     type="text"
                     required
                     className={styles.formInput}
+                    style={{ borderColor: '#D8B4FE', color: '#1E1B4B' }}
                     placeholder="e.g. skill.candidate@elaris.edu or 9876543210"
                     value={identifier}
                     onChange={(e) => setIdentifier(e.target.value)}
@@ -165,20 +187,21 @@ export const SkillDevelopmentLoginPage: React.FC = () => {
 
               <div className={styles.formGroup}>
                 <div className={styles.actionRow}>
-                  <label className={styles.formLabel}>
+                  <label className={styles.formLabel} style={{ color: '#1E1B4B' }}>
                     <span>Password</span>
-                    <span className={styles.requiredMark}>*</span>
+                    <span className={styles.requiredMark} style={{ color: '#EA580C' }}>*</span>
                   </label>
                   <button
                     type="button"
                     className={styles.forgotLink}
+                    style={{ color: '#EA580C' }}
                     onClick={() => setForgotModalOpen(true)}
                   >
                     Forgot Password?
                   </button>
                 </div>
                 <div className={styles.inputWrap}>
-                  <svg className={styles.inputIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <svg className={styles.inputIcon} style={{ color: '#7C18D4' }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
                     <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
                   </svg>
@@ -186,6 +209,7 @@ export const SkillDevelopmentLoginPage: React.FC = () => {
                     type={showPassword ? 'text' : 'password'}
                     required
                     className={styles.formInput}
+                    style={{ borderColor: '#D8B4FE', color: '#1E1B4B' }}
                     placeholder="••••••••"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
@@ -201,7 +225,7 @@ export const SkillDevelopmentLoginPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className={styles.checkboxRow}>
+              <div className={styles.checkboxRow} style={{ color: '#334155' }}>
                 <input
                   type="checkbox"
                   id="rememberSkillSession"
@@ -215,14 +239,19 @@ export const SkillDevelopmentLoginPage: React.FC = () => {
                 type="submit"
                 className={styles.submitBtn}
                 disabled={loading}
-                style={{ background: 'linear-gradient(135deg, #4318FF 0%, #3B82F6 100%)' }}
+                style={{
+                  background: 'linear-gradient(135deg, #5B16A8 0%, #7C18D4 100%)',
+                  color: '#FFFFFF',
+                  border: '1px solid #EA580C',
+                  boxShadow: '0 6px 18px rgba(91, 22, 168, 0.25)',
+                }}
               >
                 {loading ? 'Authenticating...' : 'Sign In to Skill Development Hub →'}
               </button>
 
-              <div className={styles.toggleAuthRow}>
+              <div className={styles.toggleAuthRow} style={{ color: '#334155' }}>
                 <span>New to Skill Development?</span>
-                <Link to="/skill-development/register" className={styles.toggleAuthBtn} style={{ color: '#4318FF' }}>
+                <Link to="/skill-development/register" className={styles.toggleAuthBtn} style={{ color: '#5B16A8' }}>
                   Register for Skill Tracks
                 </Link>
               </div>
@@ -234,9 +263,9 @@ export const SkillDevelopmentLoginPage: React.FC = () => {
       {/* FORGOT PASSWORD MODAL */}
       {forgotModalOpen && (
         <div className={styles.modalBackdrop}>
-          <div className={styles.modalBox}>
+          <div className={styles.modalBox} style={{ border: '1.5px solid #E9D5FF' }}>
             <div className={styles.modalHeader}>
-              <h3>Reset Password</h3>
+              <h3 style={{ color: '#35106F' }}>Reset Password</h3>
               <button
                 type="button"
                 className={styles.modalClose}
@@ -245,7 +274,7 @@ export const SkillDevelopmentLoginPage: React.FC = () => {
                 &times;
               </button>
             </div>
-            <p className={styles.authSubtitle} style={{ marginBottom: '14px' }}>
+            <p className={styles.authSubtitle} style={{ marginBottom: '14px', color: '#334155' }}>
               Enter your registered email address to receive password recovery instructions.
             </p>
             {forgotResult && <div className={styles.successAlert} style={{ marginBottom: '12px' }}>{forgotResult}</div>}
@@ -256,7 +285,7 @@ export const SkillDevelopmentLoginPage: React.FC = () => {
                   required
                   placeholder="name@example.com"
                   className={styles.formInput}
-                  style={{ paddingLeft: '14px' }}
+                  style={{ paddingLeft: '14px', borderColor: '#D8B4FE', color: '#1E1B4B' }}
                   value={forgotEmail}
                   onChange={(e) => setForgotEmail(e.target.value)}
                 />
@@ -267,8 +296,9 @@ export const SkillDevelopmentLoginPage: React.FC = () => {
                   style={{
                     padding: '8px 16px',
                     borderRadius: '20px',
-                    border: '1px solid #CBD5E1',
-                    background: '#F1F5F9',
+                    border: '1px solid #DDD6FE',
+                    background: '#F5F3FF',
+                    color: '#5B16A8',
                     cursor: 'pointer',
                     fontWeight: 700,
                   }}
@@ -281,8 +311,8 @@ export const SkillDevelopmentLoginPage: React.FC = () => {
                   style={{
                     padding: '8px 18px',
                     borderRadius: '20px',
-                    border: 'none',
-                    background: 'linear-gradient(135deg, #4318FF 0%, #3B82F6 100%)',
+                    border: '1px solid #EA580C',
+                    background: 'linear-gradient(135deg, #5B16A8 0%, #7C18D4 100%)',
                     color: '#FFF',
                     cursor: 'pointer',
                     fontWeight: 700,

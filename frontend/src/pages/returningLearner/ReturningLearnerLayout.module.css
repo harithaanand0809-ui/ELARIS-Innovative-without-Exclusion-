@@ -86,7 +86,7 @@
 .navList {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -96,11 +96,15 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  width: 100%;
   padding: 7px 12px;
   border-radius: var(--radius-pill, 9999px);
+  background: transparent;
   color: #475569;
+  font-family: inherit;
   font-size: 0.82rem;
   font-weight: 600;
+  text-align: left;
   text-decoration: none;
   transition: all 0.2s ease;
   cursor: pointer;

@@ -9,13 +9,14 @@ import {
   doubtClearingService,
   DoubtConversation,
 } from '../../services/doubtClearingService';
+import { TeacherSkillRequestsTab } from '../../components/teacher/TeacherSkillRequestsTab';
 import styles from './TeacherStudentRequestsPage.module.css';
 
 export const TeacherStudentRequestsPage: React.FC = () => {
   const location = useLocation();
 
-  // Main Tab State: 'PUBLIC' | 'PRIVATE' | 'DOUBTS'
-  const [activeTab, setActiveTab] = useState<'PUBLIC' | 'PRIVATE' | 'DOUBTS'>('PUBLIC');
+  // Main Tab State: 'PUBLIC' | 'PRIVATE' | 'DOUBTS' | 'SKILL'
+  const [activeTab, setActiveTab] = useState<'PUBLIC' | 'PRIVATE' | 'DOUBTS' | 'SKILL'>('PUBLIC');
 
   // Loading States
   const [loading, setLoading] = useState<boolean>(true);
@@ -334,12 +335,21 @@ export const TeacherStudentRequestsPage: React.FC = () => {
             <span className={styles.tabBadge}>{doubts.length}</span>
           )}
         </button>
+
+        <button
+          className={`${styles.mainTabBtn} ${activeTab === 'SKILL' ? styles.mainTabBtnActive : ''}`}
+          onClick={() => setActiveTab('SKILL')}
+        >
+          <span>⚡ Paid Skill Tutor Requests</span>
+        </button>
       </div>
 
       {/* ─────────────────────────────────────────────────────────────
-          4. CONTENT AREA: ACADEMIC DOUBTS OR REQUEST TABLE
+          4. CONTENT AREA: ACADEMIC DOUBTS, SKILL REQUESTS OR REQUEST TABLE
           ───────────────────────────────────────────────────────────── */}
-      {activeTab === 'DOUBTS' ? (
+      {activeTab === 'SKILL' ? (
+        <TeacherSkillRequestsTab />
+      ) : activeTab === 'DOUBTS' ? (
         <div className={styles.tableCard}>
           <div className={styles.tableHeaderBar}>
             <div>

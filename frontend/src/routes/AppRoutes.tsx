@@ -86,7 +86,19 @@ import { DoubtClearingPage } from '../pages/returningLearner/DoubtClearingPage';
 
 import { SkillDevelopmentLoginPage } from '../pages/skillDevelopment/SkillDevelopmentLoginPage';
 import { SkillDevelopmentRegisterPage } from '../pages/skillDevelopment/SkillDevelopmentRegisterPage';
+import { SkillDevelopmentLayout } from '../pages/skillDevelopment/SkillDevelopmentLayout';
 import { SkillDevelopmentDashboardPage } from '../pages/skillDevelopment/SkillDevelopmentDashboardPage';
+import { SkillPublicClassroomPage, SkillPrivateClassroomPage } from '../pages/skillDevelopment/SkillClassroomsPages';
+import { SkillCoursesPage } from '../pages/skillDevelopment/SkillCoursesPage';
+import { SkillMyLearningPage } from '../pages/skillDevelopment/SkillMyLearningPage';
+import { SkillUpgradePage } from '../pages/skillDevelopment/SkillUpgradePage';
+import { SkillPracticePage } from '../pages/skillDevelopment/SkillPracticePage';
+import { SkillCertificationsPage } from '../pages/skillDevelopment/SkillCertificationsPage';
+import { SkillSchemesPage } from '../pages/skillDevelopment/SkillSchemesPage';
+import { SkillJobsPage } from '../pages/skillDevelopment/SkillJobsPage';
+import { SkillCareerGuidancePage } from '../pages/skillDevelopment/SkillCareerGuidancePage';
+import { SkillResourcesPage } from '../pages/skillDevelopment/SkillResourcesPage';
+import { SkillProfilePage, SkillSettingsPage } from '../pages/skillDevelopment/SkillAccountPages';
 
 import { IslLoginPage } from '../pages/islPortal/IslLoginPage';
 import { IslRegisterPage } from '../pages/islPortal/IslRegisterPage';
@@ -178,6 +190,7 @@ export const AppRoutes: React.FC = () => {
         <Route path="credentials/intern-trainee" element={<TeacherRegistrationPage defaultTrack="intern_trainee" />} />
         <Route path="credentials/:track" element={<TeacherRegistrationPage />} />
         <Route path="profile" element={<TeacherProfilePage />} />
+        <Route path="settings" element={<TeacherProfilePage />} />
         <Route path="earnings" element={<TeacherEarningsPage />} />
         <Route path="payments" element={<TeacherEarningsPage />} />
         <Route path="student-requests" element={<TeacherStudentRequestsPage />} />
@@ -276,14 +289,29 @@ export const AppRoutes: React.FC = () => {
       <Route path="/skill-development/login" element={<SkillDevelopmentLoginPage />} />
       <Route path="/skill-development/register" element={<SkillDevelopmentRegisterPage />} />
       <Route
-        path="/skill-development/dashboard"
+        path="/skill-development"
         element={
           <ProtectedRoute allowedRoles={['skill_learner', 'primary_admin', 'admin']}>
-            <SkillDevelopmentDashboardPage />
+            <SkillDevelopmentLayout />
           </ProtectedRoute>
         }
-      />
-      <Route path="/skill-development" element={<Navigate to="/skill-development/dashboard" replace />} />
+      >
+        <Route index element={<Navigate to="/skill-development/dashboard" replace />} />
+        <Route path="dashboard" element={<SkillDevelopmentDashboardPage />} />
+        <Route path="public-classroom" element={<SkillPublicClassroomPage />} />
+        <Route path="private-classroom" element={<SkillPrivateClassroomPage />} />
+        <Route path="skill-courses" element={<SkillCoursesPage />} />
+        <Route path="my-learning" element={<SkillMyLearningPage />} />
+        <Route path="upgrade-skills" element={<SkillUpgradePage />} />
+        <Route path="practice" element={<SkillPracticePage />} />
+        <Route path="certifications" element={<SkillCertificationsPage />} />
+        <Route path="schemes" element={<SkillSchemesPage />} />
+        <Route path="jobs" element={<SkillJobsPage />} />
+        <Route path="career-guidance" element={<SkillCareerGuidancePage />} />
+        <Route path="resources" element={<SkillResourcesPage />} />
+        <Route path="profile" element={<SkillProfilePage />} />
+        <Route path="settings" element={<SkillSettingsPage />} />
+      </Route>
 
       {/* ───────────────────────────────────────────────────────────── */}
       {/* 3. ISL (INDIAN SIGN LANGUAGE) PORTAL ROUTES */}

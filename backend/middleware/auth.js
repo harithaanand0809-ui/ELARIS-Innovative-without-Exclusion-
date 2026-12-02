@@ -122,8 +122,38 @@ const requireVerified = (req, res, next) => {
   next();
 };
 
+/**
+ * Strict JWT-only Authentication Middleware (no dev header fallback).
+ * Required for model training, label modification, and sensitive user mutations.
+ */
+const authenticateStrict = async (req, res, next) => {
+  try {
+    const authHeader = req.headers.authorization;
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+      return res.status(401).json({ error: 'Valid Bearer token authentication required.' });
+    }
+    const token = authHeader.split(' ')[1];
+    const decoded = verifyAccessToken(token);
+    if (!decoded || !decoded.userId) {
+      return res.status(401).json({ error: 'Invalid or expired authentication token.' });
+    }
+    const user = await User.findOne({ userId: decoded.userId });
+    if (!user) {
+      return res.status(401).json({ error: 'Authenticated user account not found.' });
+    }
+    if (['suspended', 'rejected', 'deactivated'].includes(user.status)) {
+      return res.status(403).json({ error: `Account is ${user.status}. Access denied.` });
+    }
+    req.user = user;
+    next();
+  } catch (err) {
+    return res.status(401).json({ error: 'Authentication verification failed.' });
+  }
+};
+
 module.exports = {
   authenticate,
+  authenticateStrict,
   requireRole,
   requireVerified,
 };

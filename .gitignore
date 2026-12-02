@@ -2,4 +2,10 @@ node_modules/
 dist/
 uploads/
 .env
+.env.*
 data/
+credentials/
+backups/
+*.pem
+*elaris-isl-reader*.json
+!.env.example

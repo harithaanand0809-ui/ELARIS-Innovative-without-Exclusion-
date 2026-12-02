@@ -169,8 +169,8 @@ export const ReturningLearnerDashboardPage: React.FC = () => {
             </div>
           </section>
 
-          {/* 2. CONTINUE YOUR EDUCATION (5 CARDS) */}
-          <div className={styles.categorySection} id="resume-learning-card">
+          {/* 2. CONTINUE YOUR EDUCATION (3 CARDS) */}
+          <div className={styles.categorySection} id="continue-education-card">
             <div className={styles.categoryHeader}>
               <span className={styles.categoryIcon}>🔄</span>
               <h3 className={styles.categoryTitle}>Continue Your Education</h3>
@@ -183,24 +183,7 @@ export const ReturningLearnerDashboardPage: React.FC = () => {
               </button>
             </div>
             <div className={styles.cardsRow}>
-              {/* Card 1: Resume Learning */}
-              <div
-                className={styles.actionCard}
-                onClick={() => {
-                  if (continueReading?.book) {
-                    navigate(
-                      `/student/ebooks?openBook=${continueReading.book.bookId}&page=${continueReading.progress?.currentPage || 1}`
-                    );
-                  } else {
-                    navigate('/student/ebooks');
-                  }
-                }}
-              >
-                <span className={styles.cardEmoji}>📖</span>
-                <span className={styles.cardName}>Resume Learning</span>
-              </div>
-
-              {/* Card 2: Public Classroom */}
+              {/* Card 1: Public Classroom */}
               <div
                 className={styles.actionCard}
                 onClick={() => navigate('/returning-learner/public-classroom')}
@@ -209,7 +192,7 @@ export const ReturningLearnerDashboardPage: React.FC = () => {
                 <span className={styles.cardName}>Public Classroom</span>
               </div>
 
-              {/* Card 3: Private Classroom */}
+              {/* Card 2: Private Classroom */}
               <div
                 className={styles.actionCard}
                 onClick={() => navigate('/returning-learner/private-classroom')}
@@ -218,7 +201,7 @@ export const ReturningLearnerDashboardPage: React.FC = () => {
                 <span className={styles.cardName}>Private Classroom</span>
               </div>
 
-              {/* Card 4: My Learning Plan */}
+              {/* Card 3: My Learning Plan */}
               <div
                 className={styles.actionCard}
                 id="progress-card"
@@ -226,16 +209,6 @@ export const ReturningLearnerDashboardPage: React.FC = () => {
               >
                 <span className={styles.cardEmoji}>📚</span>
                 <span className={styles.cardName}>My Learning Plan</span>
-              </div>
-
-              {/* Card 5: Tutor Assignment */}
-              <div
-                className={styles.actionCard}
-                id="tutor-card"
-                onClick={() => navigate('/returning-learner/tutor-assignment')}
-              >
-                <span className={styles.cardEmoji}>🎓</span>
-                <span className={styles.cardName}>Tutor Assignment</span>
               </div>
             </div>
           </div>
@@ -288,7 +261,6 @@ export const ReturningLearnerDashboardPage: React.FC = () => {
               {/* Card 2: Re-enrollment Guidance */}
               <div
                 className={styles.actionCard}
-                id="opportunities-card"
                 onClick={() =>
                   handleOpenInfo(
                     'Re-Enrollment Guidance',

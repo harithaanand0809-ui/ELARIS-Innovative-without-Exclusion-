@@ -61,21 +61,72 @@ export const IslRegisterPage: React.FC = () => {
     setErrorMsg('');
     setSuccessMsg('');
 
+    const fullName = form.fullName.trim();
+    const dateOfBirth = form.dateOfBirth.trim();
+    const cleanEmail = form.email.trim().toLowerCase();
+    const cleanPhone = form.phone.trim();
+    const stateVal = form.state.trim();
+    const districtVal = form.district.trim();
+
     if (
-      !form.fullName ||
-      !form.dateOfBirth ||
-      !form.email ||
-      !form.phone ||
+      !fullName ||
+      !dateOfBirth ||
+      !cleanEmail ||
+      !cleanPhone ||
       !form.password ||
       !form.confirmPassword ||
       !form.preferredCommunicationLanguage ||
       !form.islLearningExperience ||
       !form.learningLevel ||
       !form.preferredLearningMode ||
-      !form.state ||
-      !form.district
+      !stateVal ||
+      !districtVal
     ) {
       setErrorMsg('Please complete all required registration fields.');
+      return;
+    }
+
+    if (fullName.length < 2 || fullName.length > 100 || !/[A-Za-z\u0900-\u0D7F]/.test(fullName)) {
+      setErrorMsg('Please enter a valid Full Name (at least 2 letters).');
+      return;
+    }
+
+    const dobMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateOfBirth);
+    if (!dobMatch) {
+      setErrorMsg('Please enter a valid Date of Birth.');
+      return;
+    }
+    const [year, month, day] = [Number(dobMatch[1]), Number(dobMatch[2]), Number(dobMatch[3])];
+    const parsedDob = new Date(Date.UTC(year, month - 1, day));
+    const now = new Date();
+    const todayUtc = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+    if (
+      parsedDob.getUTCFullYear() !== year ||
+      parsedDob.getUTCMonth() !== month - 1 ||
+      parsedDob.getUTCDate() !== day ||
+      parsedDob > todayUtc
+    ) {
+      setErrorMsg('Please enter a valid Date of Birth that is not in the future.');
+      return;
+    }
+    let age = todayUtc.getUTCFullYear() - year;
+    const monthDiff = todayUtc.getUTCMonth() - (month - 1);
+    if (monthDiff < 0 || (monthDiff === 0 && todayUtc.getUTCDate() < day)) {
+      age -= 1;
+    }
+    if (age < 4 || age > 110) {
+      setErrorMsg('Please enter a valid Date of Birth (learner age must be between 4 and 110 years).');
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanEmail)) {
+      setErrorMsg('Please enter a valid Email Address.');
+      return;
+    }
+
+    const phoneDigits = cleanPhone.replace(/\D/g, '');
+    if (!/^[+\d\s()-]+$/.test(cleanPhone) || phoneDigits.length < 10 || phoneDigits.length > 15) {
+      setErrorMsg('Please enter a valid 10 to 15 digit Mobile Number.');
       return;
     }
 
@@ -89,6 +140,11 @@ export const IslRegisterPage: React.FC = () => {
       return;
     }
 
+    if (stateVal.length < 2 || districtVal.length < 2) {
+      setErrorMsg('Please enter a valid State and District.');
+      return;
+    }
+
     if (!form.termsAccepted) {
       setErrorMsg('Please accept the Terms and Accessibility guidelines to proceed.');
       return;
@@ -96,14 +152,29 @@ export const IslRegisterPage: React.FC = () => {
 
     setLoading(true);
     try {
-      const res = await islLearnerRegister(form);
-      setSuccessMsg(res.message || 'Registration successful! Opening ISL Visual Portal...');
+      const payload = {
+        ...form,
+        fullName,
+        dateOfBirth,
+        email: cleanEmail,
+        phone: cleanPhone,
+        state: stateVal,
+        district: districtVal,
+      };
+      const res = await islLearnerRegister(payload);
+      setSuccessMsg(res.message || 'Registration successful! Redirecting to ISL Learner Login...');
       setTimeout(() => {
-        navigate('/isl/dashboard');
+        navigate('/isl/login', {
+          state: {
+            registrationSuccess:
+              res.message || 'ISL Portal account created successfully! Please sign in to continue.',
+            registeredEmail: cleanEmail,
+          },
+        });
       }, 1200);
     } catch (err: any) {
       console.error('ISL learner registration error:', err);
-      setErrorMsg(err.message || 'Registration failed. An account with this email/phone may already exist.');
+      setErrorMsg(err.message || 'Registration failed. Please verify your details and try again.');
     } finally {
       setLoading(false);
     }
@@ -119,7 +190,7 @@ export const IslRegisterPage: React.FC = () => {
           className={styles.heroSection}
           style={{
             background:
-              'linear-gradient(135deg, rgba(6, 78, 59, 0.94) 0%, rgba(13, 148, 136, 0.84) 50%, rgba(18, 3, 36, 0.96) 100%), url("/assets/campus-animation.gif") center/cover no-repeat',
+              'linear-gradient(135deg, rgba(53, 16, 111, 0.94) 0%, rgba(91, 22, 168, 0.86) 50%, rgba(18, 3, 36, 0.96) 100%), url("/assets/campus-animation.gif") center/cover no-repeat',
           }}
         >
           <div className={styles.heroTop}>
@@ -127,7 +198,7 @@ export const IslRegisterPage: React.FC = () => {
               <img src="/assets/elaris-logo.png" alt="ELARIS Logo" className={styles.heroLogo} />
               <div className={styles.heroTagline}>Innovation Without Exclusion</div>
             </div>
-            <div className={styles.portalBadge} style={{ background: 'rgba(20, 184, 166, 0.25)', borderColor: '#2DD4BF' }}>
+            <div className={styles.portalBadge} style={{ background: 'rgba(124, 58, 237, 0.28)', borderColor: '#D8B4FE' }}>
               <span>🤟</span>
               <span>ISL Registration</span>
             </div>
@@ -168,13 +239,13 @@ export const IslRegisterPage: React.FC = () => {
                 &larr; Back to ISL Login
               </Link>
               <div className={styles.portalIndicator}>
-                <span className={styles.portalIconBadge} style={{ background: '#CCFBF1', color: '#0D9488' }}>🤟</span>
+                <span className={styles.portalIconBadge} style={{ background: '#F3EEFF', color: '#5B16A8' }}>🤟</span>
                 <span>ISL Portal</span>
               </div>
             </div>
 
             <div className={styles.authHeader}>
-              <h2 className={styles.authTitle} style={{ color: '#0F766E' }}>ISL Learner Registration</h2>
+              <h2 className={styles.authTitle} style={{ color: '#35106F' }}>ISL Learner Registration</h2>
               <p className={styles.authSubtitle}>
                 Create your visual learning profile and customize your communication preferences.
               </p>
@@ -212,6 +283,7 @@ export const IslRegisterPage: React.FC = () => {
                     type="date"
                     name="dateOfBirth"
                     required
+                    max={new Date().toISOString().split('T')[0]}
                     className={styles.formInput}
                     style={{ paddingLeft: '14px' }}
                     value={form.dateOfBirth}
@@ -426,44 +498,44 @@ export const IslRegisterPage: React.FC = () => {
               </div>
 
               {/* Accessibility Preferences (Optional) */}
-              <div style={{ background: '#F0FDFA', border: '1px solid #CCFBF1', borderRadius: '12px', padding: '12px 14px', marginTop: '4px' }}>
-                <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#0F766E', marginBottom: '8px' }}>
+              <div style={{ background: '#FAF8FF', border: '1px solid #EDE9FE', borderRadius: '12px', padding: '12px 14px', marginTop: '4px' }}>
+                <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#5B16A8', marginBottom: '8px' }}>
                   ♿ Accessibility & Visual Preferences (Optional)
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '8px' }}>
-                  <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.76rem', color: '#134E4A', cursor: 'pointer' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.76rem', color: '#35106F', cursor: 'pointer' }}>
                     <input
                       type="checkbox"
                       checked={form.accessibilityPreferences.subtitlesCaptionsAlways}
                       onChange={(e) => handleAccessPrefChange('subtitlesCaptionsAlways', e.target.checked)}
-                      style={{ accentColor: '#0D9488' }}
+                      style={{ accentColor: '#5B16A8' }}
                     />
                     <span>Always Display Captions</span>
                   </label>
-                  <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.76rem', color: '#134E4A', cursor: 'pointer' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.76rem', color: '#35106F', cursor: 'pointer' }}>
                     <input
                       type="checkbox"
                       checked={form.accessibilityPreferences.avatarMirrorAssistance}
                       onChange={(e) => handleAccessPrefChange('avatarMirrorAssistance', e.target.checked)}
-                      style={{ accentColor: '#0D9488' }}
+                      style={{ accentColor: '#5B16A8' }}
                     />
                     <span>3D Sign Avatar Mirror</span>
                   </label>
-                  <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.76rem', color: '#134E4A', cursor: 'pointer' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.76rem', color: '#35106F', cursor: 'pointer' }}>
                     <input
                       type="checkbox"
                       checked={form.accessibilityPreferences.highContrastVisuals}
                       onChange={(e) => handleAccessPrefChange('highContrastVisuals', e.target.checked)}
-                      style={{ accentColor: '#0D9488' }}
+                      style={{ accentColor: '#5B16A8' }}
                     />
                     <span>High Contrast Visuals</span>
                   </label>
-                  <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.76rem', color: '#134E4A', cursor: 'pointer' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.76rem', color: '#35106F', cursor: 'pointer' }}>
                     <input
                       type="checkbox"
                       checked={form.accessibilityPreferences.hapticFeedbackEnabled}
                       onChange={(e) => handleAccessPrefChange('hapticFeedbackEnabled', e.target.checked)}
-                      style={{ accentColor: '#0D9488' }}
+                      style={{ accentColor: '#5B16A8' }}
                     />
                     <span>Haptic Vibration Prompts</span>
                   </label>
@@ -489,14 +561,14 @@ export const IslRegisterPage: React.FC = () => {
                 type="submit"
                 className={styles.submitBtn}
                 disabled={loading}
-                style={{ background: 'linear-gradient(135deg, #0D9488 0%, #059669 100%)' }}
+                style={{ background: 'linear-gradient(135deg, #5B16A8 0%, #7C3AED 100%)' }}
               >
                 {loading ? 'Creating Your Account...' : 'Create ISL Portal Account →'}
               </button>
 
               <div className={styles.toggleAuthRow}>
                 <span>Already have an ISL account?</span>
-                <Link to="/isl/login" className={styles.toggleAuthBtn} style={{ color: '#0D9488' }}>
+                <Link to="/isl/login" className={styles.toggleAuthBtn} style={{ color: '#5B16A8' }}>
                   Sign In Here
                 </Link>
               </div>

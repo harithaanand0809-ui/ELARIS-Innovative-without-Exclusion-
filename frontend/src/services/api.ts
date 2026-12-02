@@ -44,7 +44,14 @@ api.interceptors.request.use(
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    const message = error.response?.data?.error || error.message || 'Network request failed';
+    const serverMsg = error.response?.data?.error || error.response?.data?.message;
+    const status = error.response?.status;
+    const message =
+      serverMsg ||
+      (status && status >= 500
+        ? `Server error (HTTP ${status}). Please verify the ELARIS backend server is running and try again.`
+        : error.message) ||
+      'Network request failed';
     console.error('[API Error]:', message);
     return Promise.reject(new Error(message));
   }

@@ -1,4 +1,5 @@
 const crypto = require('crypto');
+const mongoose = require('mongoose');
 const User = require('../models/User');
 const StudentProfile = require('../models/StudentProfile');
 const ReturningLearner = require('../models/ReturningLearner');
@@ -1090,30 +1091,90 @@ exports.skillLearnerLogin = async (req, res) => {
 // ─────────────────────────────────────────────────────────────
 // 15. ISL PORTAL REGISTRATION
 // ─────────────────────────────────────────────────────────────
+const ISL_EXPERIENCE_LEVELS = new Set([
+  'None / First Time',
+  'Under 1 Year',
+  '1-3 Years',
+  'Native / Fluent Signer',
+]);
+const ISL_LEARNING_LEVELS = new Set([
+  'Beginner',
+  'Intermediate',
+  'Advanced',
+  'Returning ISL Learner',
+]);
+const ISL_LEARNING_MODES = new Set([
+  'Visual Interactive AI',
+  'Video Sign Modules',
+  'Live Deaf Educator Sessions',
+  'Blended Classroom',
+]);
+
+const asTrimmedString = (value) => (typeof value === 'string' ? value.trim() : '');
+
+const validateIslDateOfBirth = (dobStr) => {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dobStr);
+  if (!match) {
+    return { valid: false, error: 'Please enter a valid Date of Birth (YYYY-MM-DD).' };
+  }
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const parsed = new Date(Date.UTC(year, month - 1, day));
+  if (
+    Number.isNaN(parsed.getTime()) ||
+    parsed.getUTCFullYear() !== year ||
+    parsed.getUTCMonth() !== month - 1 ||
+    parsed.getUTCDate() !== day
+  ) {
+    return { valid: false, error: 'Please enter a valid calendar Date of Birth.' };
+  }
+
+  const now = new Date();
+  const todayUtc = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  if (parsed > todayUtc) {
+    return { valid: false, error: 'Date of Birth cannot be in the future.' };
+  }
+
+  let age = todayUtc.getUTCFullYear() - year;
+  const monthDiff = todayUtc.getUTCMonth() - (month - 1);
+  if (monthDiff < 0 || (monthDiff === 0 && todayUtc.getUTCDate() < day)) {
+    age -= 1;
+  }
+  if (age < 4 || age > 110) {
+    return { valid: false, error: 'Please enter a valid Date of Birth (learner age must be between 4 and 110 years).' };
+  }
+  return { valid: true };
+};
+
 exports.islLearnerRegister = async (req, res) => {
   try {
-    const {
-      fullName,
-      dateOfBirth,
-      email,
-      phone,
-      password,
-      confirmPassword,
-      preferredCommunicationLanguage,
-      islLearningExperience,
-      learningLevel,
-      preferredLearningMode,
-      state,
-      district,
-      accessibilityPreferences,
-      termsAccepted,
-    } = req.body;
+    if (mongoose.connection.readyState !== 1) {
+      return res.status(503).json({
+        error: 'Database service is currently unavailable. Please try again in a moment.',
+      });
+    }
+
+    const body = req.body && typeof req.body === 'object' ? req.body : {};
+    const fullName = asTrimmedString(body.fullName);
+    const dateOfBirth = asTrimmedString(body.dateOfBirth);
+    const cleanEmail = asTrimmedString(body.email).toLowerCase();
+    const cleanPhone = asTrimmedString(body.phone);
+    const password = typeof body.password === 'string' ? body.password : '';
+    const confirmPassword = typeof body.confirmPassword === 'string' ? body.confirmPassword : '';
+    const preferredCommunicationLanguage = asTrimmedString(body.preferredCommunicationLanguage);
+    const islLearningExperience = asTrimmedString(body.islLearningExperience);
+    const learningLevel = asTrimmedString(body.learningLevel);
+    const preferredLearningMode = asTrimmedString(body.preferredLearningMode);
+    const state = asTrimmedString(body.state);
+    const district = asTrimmedString(body.district);
+    const termsAccepted = body.termsAccepted === true || body.termsAccepted === 'true';
 
     if (
       !fullName ||
       !dateOfBirth ||
-      !email ||
-      !phone ||
+      !cleanEmail ||
+      !cleanPhone ||
       !password ||
       !confirmPassword ||
       !preferredCommunicationLanguage ||
@@ -1123,87 +1184,149 @@ exports.islLearnerRegister = async (req, res) => {
       !state ||
       !district
     ) {
-      return res.status(400).json({ error: 'Please fill in all required registration fields.' });
+      return res.status(400).json({ error: 'Please complete all required registration fields.' });
     }
 
-    if (!termsAccepted) {
-      return res.status(400).json({ error: 'You must accept the terms and conditions to proceed.' });
+    if (fullName.length < 2 || fullName.length > 100 || !/[A-Za-z\u0900-\u0D7F]/.test(fullName)) {
+      return res.status(400).json({ error: 'Please enter a valid Full Name (at least 2 letters).' });
+    }
+
+    const dobCheck = validateIslDateOfBirth(dateOfBirth);
+    if (!dobCheck.valid) {
+      return res.status(400).json({ error: dobCheck.error });
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanEmail)) {
+      return res.status(400).json({ error: 'Please enter a valid Email Address.' });
+    }
+
+    const phoneDigits = cleanPhone.replace(/\D/g, '');
+    if (!/^[+\d\s()-]+$/.test(cleanPhone) || phoneDigits.length < 10 || phoneDigits.length > 15) {
+      return res.status(400).json({ error: 'Please enter a valid 10 to 15 digit Mobile Number.' });
+    }
+
+    if (password.length < 6 || password.length > 128) {
+      return res.status(400).json({ error: 'Password must be between 6 and 128 characters long.' });
     }
 
     if (password !== confirmPassword) {
-      return res.status(400).json({ error: 'Passwords do not match.' });
+      return res.status(400).json({ error: 'Password and Confirm Password do not match.' });
     }
 
-    if (password.length < 6) {
-      return res.status(400).json({ error: 'Password must be at least 6 characters long.' });
+    if (!ISL_LEARNING_LEVELS.has(learningLevel)) {
+      return res.status(400).json({ error: 'Please select a valid Learning Level.' });
     }
 
-    const cleanEmail = email.toLowerCase().trim();
-    const cleanPhone = phone.trim();
+    if (!ISL_EXPERIENCE_LEVELS.has(islLearningExperience)) {
+      return res.status(400).json({ error: 'Please select a valid ISL Learning Experience option.' });
+    }
 
-    const existingUser = await User.findOne({
-      $or: [{ email: cleanEmail }, { phone: cleanPhone }],
-    });
-    if (existingUser) {
+    if (!ISL_LEARNING_MODES.has(preferredLearningMode)) {
+      return res.status(400).json({ error: 'Please select a valid Preferred Learning Mode.' });
+    }
+
+    if (state.length < 2 || district.length < 2) {
+      return res.status(400).json({ error: 'Please enter a valid State and District.' });
+    }
+
+    if (!termsAccepted) {
+      return res.status(400).json({ error: 'Please accept the Terms and Accessibility guidelines to proceed.' });
+    }
+
+    const last10 = phoneDigits.slice(-10);
+    const phoneVariantsRegex = new RegExp(`^(?:\\+?\\d{1,3}[\\s-]*)?${last10.split('').join('[\\s-]*')}$`);
+
+    const existingEmailUser = await User.findOne({ email: cleanEmail });
+    if (existingEmailUser) {
       return res.status(409).json({
-        error: 'An account with this email address or phone number is already registered in ELARIS.',
+        error: 'An account with this email address is already registered in ELARIS.',
+      });
+    }
+
+    const existingPhoneUser = await User.findOne({
+      $or: [{ phone: cleanPhone }, { phone: phoneVariantsRegex }],
+    });
+    if (existingPhoneUser) {
+      return res.status(409).json({
+        error: 'An account with this mobile number is already registered in ELARIS.',
+      });
+    }
+
+    const existingIslProfile = await IslLearnerProfile.findOne({
+      $or: [{ email: cleanEmail }, { phone: cleanPhone }, { phone: phoneVariantsRegex }],
+    });
+    if (existingIslProfile) {
+      return res.status(409).json({
+        error: 'An ISL Learner profile with this email address or mobile number already exists.',
       });
     }
 
     const hashedPassword = await hashPassword(password);
-    const userId = `isl-${Date.now()}`;
-    const portalLearnerId = `ISL-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+    const uniqueSuffix = crypto.randomBytes(3).toString('hex');
+    const userId = `isl-${Date.now()}-${uniqueSuffix}`;
+    const portalLearnerId = `ISL-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}-${uniqueSuffix.slice(0, 2).toUpperCase()}`;
+
+    const rawPrefs =
+      body.accessibilityPreferences && typeof body.accessibilityPreferences === 'object'
+        ? body.accessibilityPreferences
+        : {};
+    const normalizedAccessibilityPreferences = {
+      highContrastVisuals: Boolean(rawPrefs.highContrastVisuals),
+      subtitlesCaptionsAlways:
+        rawPrefs.subtitlesCaptionsAlways === undefined ? true : Boolean(rawPrefs.subtitlesCaptionsAlways),
+      avatarMirrorAssistance:
+        rawPrefs.avatarMirrorAssistance === undefined ? true : Boolean(rawPrefs.avatarMirrorAssistance),
+      hapticFeedbackEnabled: Boolean(rawPrefs.hapticFeedbackEnabled),
+      customNotes: asTrimmedString(rawPrefs.customNotes).slice(0, 500),
+    };
 
     const newUser = await User.create({
       userId,
       studentId: portalLearnerId,
       portalLearnerId,
-      name: fullName.trim(),
+      name: fullName,
       email: cleanEmail,
       phone: cleanPhone,
       password: hashedPassword,
       role: 'isl_student',
       status: 'active',
       verificationStatus: 'verified',
-      dateOfBirth: dateOfBirth.trim(),
-      state: state.trim(),
-      district: district.trim(),
-      preferredLanguage: preferredCommunicationLanguage.trim(),
+      dateOfBirth,
+      state,
+      district,
+      preferredLanguage: preferredCommunicationLanguage,
       department: 'Indian Sign Language Academy',
-      designation: learningLevel.trim(),
+      designation: learningLevel,
       avatar: '/assets/student -icons.png.jpeg',
       registeredAt: new Date(),
       lastLogin: new Date(),
     });
 
-    const profile = await IslLearnerProfile.create({
-      userId,
-      portalLearnerId,
-      fullName: fullName.trim(),
-      email: cleanEmail,
-      phone: cleanPhone,
-      dateOfBirth: dateOfBirth.trim(),
-      preferredCommunicationLanguage: preferredCommunicationLanguage.trim(),
-      islLearningExperience: islLearningExperience.trim(),
-      learningLevel: learningLevel.trim(),
-      preferredLearningMode: preferredLearningMode.trim(),
-      state: state.trim(),
-      district: district.trim(),
-      accessibilityPreferences: accessibilityPreferences || {
-        highContrastVisuals: false,
-        subtitlesCaptionsAlways: true,
-        avatarMirrorAssistance: true,
-        hapticFeedbackEnabled: false,
-      },
-      status: 'ACTIVE',
-    });
-
-    const { accessToken, refreshToken } = generateTokens(newUser);
-    newUser.refreshToken = refreshToken;
-    await newUser.save();
+    let profile;
+    try {
+      profile = await IslLearnerProfile.create({
+        userId,
+        portalLearnerId,
+        fullName,
+        email: cleanEmail,
+        phone: cleanPhone,
+        dateOfBirth,
+        preferredCommunicationLanguage,
+        islLearningExperience,
+        learningLevel,
+        preferredLearningMode,
+        state,
+        district,
+        accessibilityPreferences: normalizedAccessibilityPreferences,
+        status: 'ACTIVE',
+      });
+    } catch (profileErr) {
+      await User.deleteOne({ _id: newUser._id }).catch(() => {});
+      throw profileErr;
+    }
 
     await AuditLog.create({
-      logId: `log-${Date.now()}`,
+      logId: `log-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`,
       action: 'ISL_LEARNER_REGISTERED',
       resourceType: 'User',
       resourceId: userId,
@@ -1212,19 +1335,30 @@ exports.islLearnerRegister = async (req, res) => {
       actorRole: 'isl_student',
       reason: `New ISL Learner registered with ID: ${portalLearnerId}.`,
       timestamp: new Date(),
+    }).catch((auditErr) => {
+      console.warn('ISL registration audit log warning:', auditErr.message);
     });
 
-    res.status(201).json({
+    return res.status(201).json({
       success: true,
-      message: 'ISL Portal account successfully created! Welcome to accessible visual learning.',
-      token: accessToken,
-      refreshToken,
+      message: 'ISL Portal account created successfully! Please sign in to continue.',
       user: sanitizeUser(newUser),
       portalProfile: profile,
     });
   } catch (err) {
     console.error('ISL learner registration error:', err);
-    res.status(500).json({ error: 'Failed to complete registration: ' + err.message });
+    if (err.code === 11000) {
+      return res.status(409).json({
+        error: 'An account with this email address or learner ID is already registered in ELARIS.',
+      });
+    }
+    if (err.name === 'ValidationError') {
+      const firstValidationMsg = Object.values(err.errors || {})[0]?.message;
+      return res.status(400).json({
+        error: firstValidationMsg || 'Invalid registration data submitted.',
+      });
+    }
+    return res.status(500).json({ error: 'Failed to complete registration: ' + err.message });
   }
 };
 
